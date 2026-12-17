@@ -1,0 +1,23 @@
+name: universialfakedetection
+root_dir: /nvmestore/ssalehi/SynthScope/universialfakedetection
+source_url: https://drive.google.com/file/d/1FXlGIRh_Ud3cScMgSVDbEWmPDmjcrm1t/view
+train_batch_size: 512
+val_batch_size: 2048
+test_batch_size: 2048
+num_workers: 8
+persistent_workers: true
+pin_memory: true
+prefetch: true
+train_transform_list:
+  - resize_short_256
+  - gaussian_blur
+  - jpeg_compression
+  - random_crop_224
+  - random_horizontal_flip
+  - to_dtype
+  - normalize_clip
+eval_transform_list:
+  - resize_short_256
+  - center_crop_224
+  - to_dtype
+  - normalize_clip

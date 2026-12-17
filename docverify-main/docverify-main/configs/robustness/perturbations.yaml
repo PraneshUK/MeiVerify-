@@ -1,0 +1,73 @@
+# Inference-time perturbations only — never mixed into training.
+# Each entry: name, severity levels, parameters for the op.
+
+seed: 42
+target_fpr: 0.01
+
+perturbations:
+  jpeg_recompress:
+    severities:
+      - { quality: 90 }
+      - { quality: 75 }
+      - { quality: 60 }
+      - { quality: 45 }
+      - { quality: 30 }
+
+  downscale_upscale:
+    severities:
+      - { scale: 0.75 }
+      - { scale: 0.50 }
+      - { scale: 0.35 }
+
+  gaussian_blur:
+    severities:
+      - { sigma: 0.5 }
+      - { sigma: 1.0 }
+      - { sigma: 1.5 }
+
+  motion_blur:
+    severities:
+      - { kernel: 5 }
+      - { kernel: 9 }
+
+  brightness_contrast:
+    severities:
+      - { brightness: 0.20, contrast: 0.20 }
+      - { brightness: -0.20, contrast: -0.20 }
+      - { brightness: 0.30, contrast: 0.30 }
+      - { brightness: -0.30, contrast: -0.30 }
+
+  noise:
+    severities:
+      - { gaussian_std: 5, poisson_scale: 0.0 }
+      - { gaussian_std: 10, poisson_scale: 0.02 }
+      - { gaussian_std: 20, poisson_scale: 0.05 }
+
+  screenshot:
+    severities:
+      - { dpi: 72 }
+      - { dpi: 96 }
+      - { dpi: 150 }
+
+  print_scan:
+    severities:
+      - { rotation_deg: 1.5, paper_texture: 0.05, moire: 0.03, resample: 0.9 }
+      - { rotation_deg: 3.0, paper_texture: 0.10, moire: 0.06, resample: 0.8 }
+
+  realistic_upload:
+    severities:
+      - { downscale: 0.7, jpeg_quality: 60, blur_sigma: 0.8 }
+
+  # Optional adversarial (Phase 3)
+  fgsm:
+    enabled: true
+    severities:
+      - { eps: 1 }    # /255
+      - { eps: 2 }
+      - { eps: 4 }
+
+  pgd:
+    enabled: true
+    severities:
+      - { eps: 2, steps: 10, step_size: 0.5 }
+      - { eps: 4, steps: 10, step_size: 1.0 }

@@ -1,0 +1,17 @@
+experiment: baseline_scratch_cnn
+model:
+  type: scratch_cnn
+  name: resnet50_scratch
+  num_classes: 1
+  pretrained: false
+  segmentation: false
+
+train:
+  # inherits epochs/batch from profile; can override here
+  loss:
+    cls: focal
+    focal_gamma: 2.0
+  optimizer: adamw
+
+eval:
+  target_fpr: 0.01

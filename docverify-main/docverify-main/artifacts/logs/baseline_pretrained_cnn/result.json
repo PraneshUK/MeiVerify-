@@ -1,0 +1,64 @@
+{
+  "experiment": "baseline_pretrained_cnn",
+  "params": {
+    "total": 23510081,
+    "trainable": 23510081
+  },
+  "train_seconds": 1153.1694269180298,
+  "epochs_ran": 9,
+  "best_val_score": 0.37101249999999997,
+  "test": {
+    "auc": 0.36191249999999997,
+    "ap": 0.5657098577387607,
+    "n": 400.0,
+    "pixel_iou": NaN,
+    "pixel_f1": NaN
+  },
+  "history_tail": [
+    {
+      "epoch": 6,
+      "train_loss": 0.07000218995288014,
+      "train_loss_cls": 0.07000218995288014,
+      "train_loss_seg": 0.0,
+      "train_loss_bce": 0.0,
+      "train_loss_dice": 0.0,
+      "val_auc": 0.354475,
+      "val_ap": 0.5073790755373748,
+      "val_n": 400.0,
+      "val_pixel_iou": NaN,
+      "val_pixel_f1": NaN,
+      "lr": 5e-06
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.06989264087751508,
+      "train_loss_cls": 0.06989264087751508,
+      "train_loss_seg": 0.0,
+      "train_loss_bce": 0.0,
+      "train_loss_dice": 0.0,
+      "val_auc": 0.3457875,
+      "val_ap": 0.4891777639566503,
+      "val_n": 400.0,
+      "val_pixel_iou": NaN,
+      "val_pixel_f1": NaN,
+      "lr": 3.0865828381745515e-06
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.06939110978320241,
+      "train_loss_cls": 0.06939110978320241,
+      "train_loss_seg": 0.0,
+      "train_loss_bce": 0.0,
+      "train_loss_dice": 0.0,
+      "val_auc": 0.32153750000000003,
+      "val_ap": 0.4488110447792224,
+      "val_n": 400.0,
+      "val_pixel_iou": NaN,
+      "val_pixel_f1": NaN,
+      "lr": 1.4644660940672628e-06
+    }
+  ],
+  "checkpoint": "C:\\Users\\Ibteshamul Haque\\docverify\\artifacts\\checkpoints\\baseline_pretrained_cnn\\best.pt",
+  "seed": 42,
+  "profile": "t4"
+}

@@ -1,0 +1,25 @@
+# Core
+torch>=2.0
+torchvision>=0.15
+numpy>=1.23
+opencv-python-headless>=4.7
+Pillow>=9.0
+pandas>=1.5
+
+# Stage C OCR backend (word/line detection + recognition). Tuned in this
+# project via width_ths=0.2 in attribution.detect_text_easyocr to keep
+# retyped values from merging with their field labels.
+easyocr>=1.7
+
+# Alternative OCR back-end - untested in this project, not currently used by
+# any tuned defaults. detect_text(backend="auto") tries it before easyocr.
+# paddleocr>=2.7
+# paddlepaddle>=2.5
+
+# Fake/true field detector (Data/d1Certificate forgery detection) - a
+# YOLOv8-bbox dataset, kept as its own detection task rather than converted
+# into Stage B's tamper-mask CSV: its images were resized 640x640 (stretch)
+# and re-JPEG'd by Roboflow's export, which per the augmentation caveat above
+# destroys/fabricates the ELA/SRM signal Stage A/B depend on. AGPL-3.0
+# licensed - review before shipping in a closed-source product.
+ultralytics>=8.4

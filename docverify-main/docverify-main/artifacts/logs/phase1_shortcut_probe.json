@@ -1,0 +1,22 @@
+{
+  "auc": 0.5363745794623291,
+  "ap": 0.5250641289799639,
+  "n_samples": 1200,
+  "n_test": 360,
+  "split": "train",
+  "seed": 42,
+  "features": [
+    "file_size_q70",
+    "size_ratio_30_90",
+    "size_ratio_50_90",
+    "lap_var",
+    "mean_luma",
+    "std_luma",
+    "pixels",
+    "aspect",
+    "disk_file_size",
+    "size_q70_over_disk"
+  ],
+  "verdict": "PASS \u2014 compression-metadata probe cannot separate classes well",
+  "threshold_auc": 0.7
+}

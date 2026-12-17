@@ -1,0 +1,50 @@
+# Compute profile: A100 / high-end full scale
+name: a100
+hardware:
+  target_vram_gb: 40
+  min_vram_gb: 24
+  allow_cpu: false
+
+model:
+  backbone: swin_base_patch4_window12_384
+  image_size: 512
+  crop_size: 512
+  tile_size: 512
+  tile_overlap: 96
+
+data:
+  casia_max_images: null      # use all
+  doctamper_max_images: null
+  synthetic_per_split:
+    train: 20000
+    val: 2000
+    test: 2000
+  authentic_sources:
+    - cord
+    - sroie
+    - funsd
+    - rvl_cdip
+    - doclaynet
+  max_authentic_docs: null
+
+train:
+  batch_size: 16
+  grad_accum_steps: 1
+  num_workers: 8
+  epochs: 40
+  lr_head: 1.0e-4
+  lr_backbone: 1.0e-5
+  weight_decay: 0.05
+  warmup_epochs: 3
+  amp: true
+  grad_checkpointing: false
+  ema_decay: 0.999
+  early_stop_patience: 8
+  early_stop_metric: val_pixel_f1
+
+vlm:
+  model_name: Qwen/Qwen2-VL-2B-Instruct
+  fallback_model_name: HuggingFaceTB/SmolVLM-Instruct
+  batch_size: 4
+  max_seq_len: 2048
+  lora_r: 32

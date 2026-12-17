@@ -1,0 +1,77 @@
+{
+  "experiment": "rgb_only_vit",
+  "params": {
+    "total": 28655676,
+    "trainable": 28655676
+  },
+  "train_seconds": 2594.5486137866974,
+  "epochs_ran": 12,
+  "best_val_score": 1.1417280768312477,
+  "test": {
+    "auc": 0.9686500000000001,
+    "ap": 0.9729199024054205,
+    "n": 400.0,
+    "pixel_iou": 0.6107009370679033,
+    "pixel_f1": 0.7246140436791175,
+    "pixel_thr": 0.6,
+    "seg_prob_mean": 0.02041539944446413,
+    "seg_prob_p99": 0.5387990784225986,
+    "score_polarity_flipped": false
+  },
+  "history_tail": [
+    {
+      "epoch": 9,
+      "train_loss": 1.5677632183153183,
+      "train_loss_cls": 0.036739363715751094,
+      "train_loss_seg": 0.7746967681990936,
+      "train_loss_bce": 0.22333073568437248,
+      "train_loss_dice": 0.27568301682168384,
+      "val_auc": 0.9600750000000001,
+      "val_ap": 0.968698650319919,
+      "val_n": 400.0,
+      "val_pixel_iou": 0.6067714770905535,
+      "val_pixel_f1": 0.7183861935896815,
+      "val_pixel_thr": 0.6,
+      "val_seg_prob_mean": 0.021551760193542577,
+      "val_seg_prob_p99": 0.5386071701499168,
+      "lr": 2.061073738537635e-05
+    },
+    {
+      "epoch": 10,
+      "train_loss": 1.5790772797819228,
+      "train_loss_cls": 0.03454863133002072,
+      "train_loss_seg": 0.7809014825457707,
+      "train_loss_bce": 0.2312057526819408,
+      "train_loss_dice": 0.27484786533139416,
+      "val_auc": 0.946225,
+      "val_ap": 0.9579535020076304,
+      "val_n": 400.0,
+      "val_pixel_iou": 0.5887580593844661,
+      "val_pixel_f1": 0.7058348878081157,
+      "val_pixel_thr": 0.6,
+      "val_seg_prob_mean": 0.0204357068776153,
+      "val_seg_prob_p99": 0.527633532754844,
+      "lr": 9.549150281252633e-06
+    },
+    {
+      "epoch": 11,
+      "train_loss": 1.5518019982725382,
+      "train_loss_cls": 0.03313733939337544,
+      "train_loss_seg": 0.767616665402893,
+      "train_loss_bce": 0.2174368523801677,
+      "train_loss_dice": 0.275089905728295,
+      "val_auc": 0.9504,
+      "val_ap": 0.9614065538811024,
+      "val_n": 400.0,
+      "val_pixel_iou": 0.6117752849435167,
+      "val_pixel_f1": 0.7223189379331677,
+      "val_pixel_thr": 0.6,
+      "val_seg_prob_mean": 0.020128246410458815,
+      "val_seg_prob_p99": 0.524866422190098,
+      "lr": 2.4471741852423237e-06
+    }
+  ],
+  "checkpoint": "C:\\Users\\Ibteshamul Haque\\docverify\\artifacts\\checkpoints\\rgb_only_vit\\best.pt",
+  "seed": 42,
+  "profile": "t4"
+}

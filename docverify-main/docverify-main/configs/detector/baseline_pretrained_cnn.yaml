@@ -1,0 +1,16 @@
+experiment: baseline_pretrained_cnn
+model:
+  type: pretrained_cnn
+  name: resnet50
+  num_classes: 1
+  pretrained: true
+  segmentation: false
+
+train:
+  loss:
+    cls: focal
+    focal_gamma: 2.0
+  optimizer: adamw
+
+eval:
+  target_fpr: 0.01

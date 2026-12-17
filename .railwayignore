@@ -1,0 +1,28 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.git/
+*/.git/
+*/*/.git/
+.venv/
+venv/
+node_modules/
+*/node_modules/
+*/*/node_modules/
+ai image/
+ai-image-detector-main/
+Awesome-Deepfakes-Detection-main/
+Deepfake_detection_using_deep_learning-master/Deepfake_detection_using_deep_learning-master/Documentation/
+Deepfake_detection_using_deep_learning-master/Deepfake_detection_using_deep_learning-master/Model Creation/Helpers/
+Deepfake_detection_using_deep_learning-master/Deepfake_detection_using_deep_learning-master/Django Application/static/
+Deepfake_detection_using_deep_learning-master/Deepfake_detection_using_deep_learning-master/github_assets/*.gif
+SynthScope-main/SynthScope-main/models/
+SynthScope-main/SynthScope-main/repro/
+unified-platform/data/scans.db
+unified-platform/data/samples/sample_face_*.mp4
+*.zip
+*.pptx
+*.pdf
+*.ipynb
+*.log

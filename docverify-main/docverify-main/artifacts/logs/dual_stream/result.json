@@ -1,0 +1,77 @@
+{
+  "experiment": "dual_stream",
+  "params": {
+    "total": 43153937,
+    "trainable": 43153937
+  },
+  "train_seconds": 2785.6569950580597,
+  "epochs_ran": 12,
+  "best_val_score": 1.1567680519020251,
+  "test": {
+    "auc": 0.9721875,
+    "ap": 0.9779607064024761,
+    "n": 400.0,
+    "pixel_iou": 0.6568114043653945,
+    "pixel_f1": 0.7608507852709638,
+    "pixel_thr": 0.6,
+    "seg_prob_mean": 0.015394421665987465,
+    "seg_prob_p99": 0.4331471527507529,
+    "score_polarity_flipped": false
+  },
+  "history_tail": [
+    {
+      "epoch": 9,
+      "train_loss": 1.4332853269595653,
+      "train_loss_cls": 0.04079431226942688,
+      "train_loss_seg": 0.7064440854042768,
+      "train_loss_bce": 0.18714931396022438,
+      "train_loss_dice": 0.25964738488500005,
+      "val_auc": 0.9419875,
+      "val_ap": 0.9554621977296783,
+      "val_n": 400.0,
+      "val_pixel_iou": 0.6361371202738962,
+      "val_pixel_f1": 0.7461017062802159,
+      "val_pixel_thr": 0.6,
+      "val_seg_prob_mean": 0.020281725221284432,
+      "val_seg_prob_p99": 0.5337366288079647,
+      "lr": 2.061073738537635e-05
+    },
+    {
+      "epoch": 10,
+      "train_loss": 1.3099729220103473,
+      "train_loss_cls": 0.03847857453301549,
+      "train_loss_seg": 0.6453668167507276,
+      "train_loss_bce": 0.169604329764843,
+      "train_loss_dice": 0.23788124397723004,
+      "val_auc": 0.96385,
+      "val_ap": 0.973449936279051,
+      "val_n": 400.0,
+      "val_pixel_iou": 0.6588816729843999,
+      "val_pixel_f1": 0.7620866372707046,
+      "val_pixel_thr": 0.6,
+      "val_seg_prob_mean": 0.01668309901142493,
+      "val_seg_prob_p99": 0.4387591624236666,
+      "lr": 9.549150281252633e-06
+    },
+    {
+      "epoch": 11,
+      "train_loss": 1.3523751875571906,
+      "train_loss_cls": 0.03987814171961509,
+      "train_loss_seg": 0.666218059851788,
+      "train_loss_bce": 0.1824496710812673,
+      "train_loss_dice": 0.24188419441052247,
+      "val_auc": 0.9528625,
+      "val_ap": 0.9642159279444471,
+      "val_n": 400.0,
+      "val_pixel_iou": 0.6477537076626342,
+      "val_pixel_f1": 0.7554716741152167,
+      "val_pixel_thr": 0.6,
+      "val_seg_prob_mean": 0.0187360717113188,
+      "val_seg_prob_p99": 0.48177928309130946,
+      "lr": 2.4471741852423237e-06
+    }
+  ],
+  "checkpoint": "C:\\Users\\Ibteshamul Haque\\docverify\\artifacts\\checkpoints\\dual_stream\\best.pt",
+  "seed": 42,
+  "profile": "t4"
+}

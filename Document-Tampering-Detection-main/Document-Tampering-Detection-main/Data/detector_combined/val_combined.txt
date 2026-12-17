@@ -1,0 +1,70 @@
+D:\kenen\Documents\Projects\Fraud Detection\Data\second dataset d1Certificate forgery detection\train\images\f6_jpg.rf.48648083ea5879b2774df2f7700aa524.jpg
+D:\kenen\Documents\Projects\Fraud Detection\Data\second dataset d1Certificate forgery detection\train\images\f6_jpg.rf.572422bea0308f75b94b8571b019e434.jpg
+D:\kenen\Documents\Projects\Fraud Detection\Data\second dataset d1Certificate forgery detection\train\images\f6_jpg.rf.57d0a6b8dc13d3ed0e43c82be9cf4f0b.jpg
+D:\kenen\Documents\Projects\Fraud Detection\Data\second dataset d1Certificate forgery detection\train\images\f6_jpg.rf.71e80fcefb13f8811dbfcf2456b51188.jpg
+D:\kenen\Documents\Projects\Fraud Detection\Data\second dataset d1Certificate forgery detection\train\images\f6_jpg.rf.87b669fda5536ba8efc365266d388c2b.jpg
+D:\kenen\Documents\Projects\Fraud Detection\Data\second dataset d1Certificate forgery detection\train\images\f6_jpg.rf.ab2bcba8fb7f6051677f732d22e56184.jpg
+D:\kenen\Documents\Projects\Fraud Detection\Data\second dataset d1Certificate forgery detection\train\images\f7_jpg.rf.0a6379f1c44b1d3f88a4473aba56487b.jpg
+D:\kenen\Documents\Projects\Fraud Detection\Data\second dataset d1Certificate forgery detection\train\images\f7_jpg.rf.31877366e5d38b21c9743a9de66da136.jpg
+D:\kenen\Documents\Projects\Fraud Detection\Data\second dataset d1Certificate forgery detection\train\images\f7_jpg.rf.4e5e45bc4d973b36400d9e83a0207bfb.jpg
+D:\kenen\Documents\Projects\Fraud Detection\Data\second dataset d1Certificate forgery detection\train\images\f7_jpg.rf.70cd19b60e3d117ab704746f9453172b.jpg
+D:\kenen\Documents\Projects\Fraud Detection\Data\second dataset d1Certificate forgery detection\train\images\f7_jpg.rf.7431c08a535f580692a5f22176e4c9d9.jpg
+D:\kenen\Documents\Projects\Fraud Detection\Data\second dataset d1Certificate forgery detection\train\images\f7_jpg.rf.7ea040011fd23af4c3db14649e04163f.jpg
+D:\kenen\Documents\Projects\Fraud Detection\Data\second dataset d1Certificate forgery detection\train\images\f7_jpg.rf.8382d186c88e32b6481c1ab80d4ec8bf.jpg
+D:\kenen\Documents\Projects\Fraud Detection\Data\second dataset d1Certificate forgery detection\train\images\f7_jpg.rf.98c3ece47b4d3efe1cd790a233392d60.jpg
+D:\kenen\Documents\Projects\Fraud Detection\Data\second dataset d1Certificate forgery detection\train\images\f7_jpg.rf.a9ddbcdfbdbcf12efca5c8936c27fa8e.jpg
+D:\kenen\Documents\Projects\Fraud Detection\Data\second dataset d1Certificate forgery detection\train\images\f7_jpg.rf.eee4f3760adcd91a51cca1b416493b8f.jpg
+D:\kenen\Documents\Projects\Fraud Detection\Data\second dataset d1Certificate forgery detection\valid\images\f6_jpg.rf.185d8a1fe50b7030e840781b7a2292e0.jpg
+D:\kenen\Documents\Projects\Fraud Detection\Data\second dataset d1Certificate forgery detection\valid\images\f6_jpg.rf.5c1ca126b32ecc3671c35a9b825c8107.jpg
+D:\kenen\Documents\Projects\Fraud Detection\Data\second dataset d1Certificate forgery detection\valid\images\f6_jpg.rf.6ddeae72b8e8d78f55a6c24495f465cf.jpg
+D:\kenen\Documents\Projects\Fraud Detection\Data\second dataset d1Certificate forgery detection\valid\images\f6_jpg.rf.7cddcbb4fad439106e1727b15ab49674.jpg
+D:\kenen\Documents\Projects\Fraud Detection\Data\second dataset d1Certificate forgery detection\valid\images\f6_jpg.rf.bb136f0283656c8a2e73384e8ecc9436.jpg
+D:\kenen\Documents\Projects\Fraud Detection\Data\second dataset d1Certificate forgery detection\valid\images\f6_jpg.rf.c1366bff199ec0a24766e0e7ef257f29.jpg
+D:\kenen\Documents\Projects\Fraud Detection\Data\second dataset d1Certificate forgery detection\valid\images\f7_jpg.rf.2002234163e1573d234b12074fbdef5b.jpg
+D:\kenen\Documents\Projects\Fraud Detection\Data\second dataset d1Certificate forgery detection\valid\images\f7_jpg.rf.7fcbd7adb6547c2afdcb7c69c07a1396.jpg
+D:\kenen\Documents\Projects\Fraud Detection\Data\second dataset d1Certificate forgery detection\valid\images\f7_jpg.rf.940c5bb7e1d0077a5a1be9eff2379fae.jpg
+D:\kenen\Documents\Projects\Fraud Detection\Data\second dataset d1Certificate forgery detection\test\images\f6_jpg.rf.b0d776c22b761efb5940f0ea0ac3bfe8.jpg
+D:\kenen\Documents\Projects\Fraud Detection\Data\detector_combined\firstds\val\images\authentic_degree_auth_10.jpg
+D:\kenen\Documents\Projects\Fraud Detection\Data\detector_combined\firstds\val\images\tampered_degree_tamp_10.jpg
+D:\kenen\Documents\Projects\Fraud Detection\Data\detector_combined\firstds\val\images\authentic_degree_auth_11.jpg
+D:\kenen\Documents\Projects\Fraud Detection\Data\detector_combined\firstds\val\images\tampered_degree_tamp_11.jpg
+D:\kenen\Documents\Projects\Fraud Detection\Data\detector_combined\firstds\val\images\authentic_degree_auth_12.jpg
+D:\kenen\Documents\Projects\Fraud Detection\Data\detector_combined\firstds\val\images\tampered_degree_tamp_12.jpg
+D:\kenen\Documents\Projects\Fraud Detection\Data\detector_combined\firstds\val\images\authentic_degree_auth_27.jpg
+D:\kenen\Documents\Projects\Fraud Detection\Data\detector_combined\firstds\val\images\tampered_degree_tamp_27.jpg
+D:\kenen\Documents\Projects\Fraud Detection\Data\detector_combined\firstds\val\images\authentic_degree_auth_30.jpg
+D:\kenen\Documents\Projects\Fraud Detection\Data\detector_combined\firstds\val\images\tampered_degree_tamp_30.jpg
+D:\kenen\Documents\Projects\Fraud Detection\Data\detector_combined\firstds\val\images\authentic_degree_auth_31.jpg
+D:\kenen\Documents\Projects\Fraud Detection\Data\detector_combined\firstds\val\images\tampered_degree_tamp_31.jpg
+D:\kenen\Documents\Projects\Fraud Detection\Data\detector_combined\firstds\val\images\authentic_degree_auth_6.jpg
+D:\kenen\Documents\Projects\Fraud Detection\Data\detector_combined\firstds\val\images\tampered_degree_tamp_6.jpg
+D:\kenen\Documents\Projects\Fraud Detection\Data\detector_combined\firstds\val\images\authentic_marksheet_auth_0.jpg
+D:\kenen\Documents\Projects\Fraud Detection\Data\detector_combined\firstds\val\images\tampered_marksheet_tamp_0.jpg
+D:\kenen\Documents\Projects\Fraud Detection\Data\detector_combined\firstds\val\images\authentic_marksheet_auth_6.jpg
+D:\kenen\Documents\Projects\Fraud Detection\Data\detector_combined\firstds\val\images\tampered_marksheet_tamp_6.jpg
+D:\kenen\Documents\Projects\Fraud Detection\Data\detector_combined\firstds\val\images\authentic_offer_letter_auth_13.jpg
+D:\kenen\Documents\Projects\Fraud Detection\Data\detector_combined\firstds\val\images\tampered_offer_letter_tamp_13.jpg
+D:\kenen\Documents\Projects\Fraud Detection\Data\detector_combined\firstds\val\images\authentic_offer_letter_auth_15.jpg
+D:\kenen\Documents\Projects\Fraud Detection\Data\detector_combined\firstds\val\images\tampered_offer_letter_tamp_15.jpg
+D:\kenen\Documents\Projects\Fraud Detection\Data\detector_combined\firstds\val\images\authentic_offer_letter_auth_19.jpg
+D:\kenen\Documents\Projects\Fraud Detection\Data\detector_combined\firstds\val\images\tampered_offer_letter_tamp_19.jpg
+D:\kenen\Documents\Projects\Fraud Detection\Data\detector_combined\firstds\val\images\authentic_offer_letter_auth_37.jpg
+D:\kenen\Documents\Projects\Fraud Detection\Data\detector_combined\firstds\val\images\tampered_offer_letter_tamp_37.jpg
+D:\kenen\Documents\Projects\Fraud Detection\Data\detector_combined\firstds\val\images\authentic_offer_letter_auth_9.jpg
+D:\kenen\Documents\Projects\Fraud Detection\Data\detector_combined\firstds\val\images\tampered_offer_letter_tamp_9.jpg
+D:\kenen\Documents\Projects\Fraud Detection\Data\detector_combined\firstds\val\images\authentic_payslip_auth_16.jpg
+D:\kenen\Documents\Projects\Fraud Detection\Data\detector_combined\firstds\val\images\tampered_payslip_tamp_16.jpg
+D:\kenen\Documents\Projects\Fraud Detection\Data\detector_combined\firstds\val\images\authentic_payslip_auth_19.jpg
+D:\kenen\Documents\Projects\Fraud Detection\Data\detector_combined\firstds\val\images\tampered_payslip_tamp_19.jpg
+D:\kenen\Documents\Projects\Fraud Detection\Data\detector_combined\firstds\val\images\authentic_payslip_auth_2.jpg
+D:\kenen\Documents\Projects\Fraud Detection\Data\detector_combined\firstds\val\images\tampered_payslip_tamp_2.jpg
+D:\kenen\Documents\Projects\Fraud Detection\Data\detector_combined\firstds\val\images\authentic_payslip_auth_20.jpg
+D:\kenen\Documents\Projects\Fraud Detection\Data\detector_combined\firstds\val\images\tampered_payslip_tamp_20.jpg
+D:\kenen\Documents\Projects\Fraud Detection\Data\detector_combined\firstds\val\images\authentic_payslip_auth_24.jpg
+D:\kenen\Documents\Projects\Fraud Detection\Data\detector_combined\firstds\val\images\tampered_payslip_tamp_24.jpg
+D:\kenen\Documents\Projects\Fraud Detection\Data\detector_combined\firstds\val\images\authentic_payslip_auth_25.jpg
+D:\kenen\Documents\Projects\Fraud Detection\Data\detector_combined\firstds\val\images\tampered_payslip_tamp_25.jpg
+D:\kenen\Documents\Projects\Fraud Detection\Data\detector_combined\firstds\val\images\authentic_payslip_auth_29.jpg
+D:\kenen\Documents\Projects\Fraud Detection\Data\detector_combined\firstds\val\images\tampered_payslip_tamp_29.jpg
+D:\kenen\Documents\Projects\Fraud Detection\Data\detector_combined\firstds\val\images\authentic_payslip_auth_37.jpg
+D:\kenen\Documents\Projects\Fraud Detection\Data\detector_combined\firstds\val\images\tampered_payslip_tamp_37.jpg

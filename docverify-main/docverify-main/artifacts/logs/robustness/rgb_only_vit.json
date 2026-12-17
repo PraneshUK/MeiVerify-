@@ -1,0 +1,364 @@
+{
+  "experiment": "rgb_only_vit",
+  "checkpoint": "C:\\Users\\Ibteshamul Haque\\docverify\\artifacts\\checkpoints\\rgb_only_vit\\best.pt",
+  "clean": {
+    "auc": 0.9687624999999999,
+    "ap": 0.9730301901856256,
+    "pixel_iou": 0.6106429557656021,
+    "pixel_f1": 0.7245406873593288,
+    "n": 400.0
+  },
+  "perturbations": {
+    "jpeg_recompress[quality=90]": {
+      "auc": 0.9619125,
+      "ap": 0.9663179899984673,
+      "pixel_iou": 0.6147060827485337,
+      "pixel_f1": 0.7268372647213677,
+      "n": 400.0,
+      "family": "jpeg_recompress",
+      "params": {
+        "quality": 90
+      },
+      "delta_auc": -0.006849999999999912
+    },
+    "jpeg_recompress[quality=75]": {
+      "auc": 0.9529000000000001,
+      "ap": 0.9604710255851358,
+      "pixel_iou": 0.5970288637903345,
+      "pixel_f1": 0.7060473920380752,
+      "n": 400.0,
+      "family": "jpeg_recompress",
+      "params": {
+        "quality": 75
+      },
+      "delta_auc": -0.01586249999999978
+    },
+    "jpeg_recompress[quality=60]": {
+      "auc": 0.9474750000000001,
+      "ap": 0.9570151160667869,
+      "pixel_iou": 0.5966019820893681,
+      "pixel_f1": 0.7108501688390345,
+      "n": 400.0,
+      "family": "jpeg_recompress",
+      "params": {
+        "quality": 60
+      },
+      "delta_auc": -0.021287499999999793
+    },
+    "jpeg_recompress[quality=45]": {
+      "auc": 0.9484625,
+      "ap": 0.954121489872267,
+      "pixel_iou": 0.5881052975869687,
+      "pixel_f1": 0.7019113335838882,
+      "n": 400.0,
+      "family": "jpeg_recompress",
+      "params": {
+        "quality": 45
+      },
+      "delta_auc": -0.020299999999999874
+    },
+    "jpeg_recompress[quality=30]": {
+      "auc": 0.8983125000000001,
+      "ap": 0.921295970508935,
+      "pixel_iou": 0.5657755322345165,
+      "pixel_f1": 0.6780361464193138,
+      "n": 400.0,
+      "family": "jpeg_recompress",
+      "params": {
+        "quality": 30
+      },
+      "delta_auc": -0.07044999999999979
+    },
+    "downscale_upscale[scale=0.75]": {
+      "auc": 0.963675,
+      "ap": 0.973457699054756,
+      "pixel_iou": 0.5945710677628621,
+      "pixel_f1": 0.7098600637781652,
+      "n": 400.0,
+      "family": "downscale_upscale",
+      "params": {
+        "scale": 0.75
+      },
+      "delta_auc": -0.0050874999999999115
+    },
+    "downscale_upscale[scale=0.5]": {
+      "auc": 0.8548125,
+      "ap": 0.8799636052715065,
+      "pixel_iou": 0.51523106595028,
+      "pixel_f1": 0.6370322669437595,
+      "n": 400.0,
+      "family": "downscale_upscale",
+      "params": {
+        "scale": 0.5
+      },
+      "delta_auc": -0.11394999999999988
+    },
+    "downscale_upscale[scale=0.35]": {
+      "auc": 0.48924999999999996,
+      "ap": 0.5354872489918521,
+      "pixel_iou": 0.36102792863193267,
+      "pixel_f1": 0.49129618036440303,
+      "n": 400.0,
+      "family": "downscale_upscale",
+      "params": {
+        "scale": 0.35
+      },
+      "delta_auc": -0.4795124999999999
+    },
+    "gaussian_blur[sigma=0.5]": {
+      "auc": 0.9759875,
+      "ap": 0.9821553341690841,
+      "pixel_iou": 0.6012764471213222,
+      "pixel_f1": 0.715606528856772,
+      "n": 400.0,
+      "family": "gaussian_blur",
+      "params": {
+        "sigma": 0.5
+      },
+      "delta_auc": 0.007225000000000148
+    },
+    "gaussian_blur[sigma=1]": {
+      "auc": 0.88145,
+      "ap": 0.9099167043829205,
+      "pixel_iou": 0.5394748687977502,
+      "pixel_f1": 0.6610944654025088,
+      "n": 400.0,
+      "family": "gaussian_blur",
+      "params": {
+        "sigma": 1.0
+      },
+      "delta_auc": -0.0873124999999999
+    },
+    "gaussian_blur[sigma=1.5]": {
+      "auc": 0.528875,
+      "ap": 0.5962336197968313,
+      "pixel_iou": 0.36683915128341754,
+      "pixel_f1": 0.4936049671747174,
+      "n": 400.0,
+      "family": "gaussian_blur",
+      "params": {
+        "sigma": 1.5
+      },
+      "delta_auc": -0.4398874999999999
+    },
+    "motion_blur[kernel=5]": {
+      "auc": 0.8433875,
+      "ap": 0.8717355455890552,
+      "pixel_iou": 0.4712468492190041,
+      "pixel_f1": 0.5966445663243093,
+      "n": 400.0,
+      "family": "motion_blur",
+      "params": {
+        "kernel": 5
+      },
+      "delta_auc": -0.1253749999999999
+    },
+    "motion_blur[kernel=9]": {
+      "auc": 0.6081125000000001,
+      "ap": 0.6748321450538031,
+      "pixel_iou": 0.2647253241248892,
+      "pixel_f1": 0.38622543739099113,
+      "n": 400.0,
+      "family": "motion_blur",
+      "params": {
+        "kernel": 9
+      },
+      "delta_auc": -0.3606499999999998
+    },
+    "brightness_contrast[brightness=0.2,contrast=0.2]": {
+      "auc": 0.507575,
+      "ap": 0.6607777699674063,
+      "pixel_iou": 0.40013199007868167,
+      "pixel_f1": 0.47177289246557635,
+      "n": 400.0,
+      "family": "brightness_contrast",
+      "params": {
+        "brightness": 0.2,
+        "contrast": 0.2
+      },
+      "delta_auc": -0.46118749999999986
+    },
+    "brightness_contrast[brightness=-0.2,contrast=-0.2]": {
+      "auc": 0.9668124999999999,
+      "ap": 0.9724225753567451,
+      "pixel_iou": 0.6149498411455311,
+      "pixel_f1": 0.7271629070757458,
+      "n": 400.0,
+      "family": "brightness_contrast",
+      "params": {
+        "brightness": -0.2,
+        "contrast": -0.2
+      },
+      "delta_auc": -0.0019500000000000073
+    },
+    "brightness_contrast[brightness=0.3,contrast=0.3]": {
+      "auc": 0.47205,
+      "ap": 0.6270956748588068,
+      "pixel_iou": 0.36878718067608957,
+      "pixel_f1": 0.44632093845356247,
+      "n": 400.0,
+      "family": "brightness_contrast",
+      "params": {
+        "brightness": 0.3,
+        "contrast": 0.3
+      },
+      "delta_auc": -0.49671249999999983
+    },
+    "brightness_contrast[brightness=-0.3,contrast=-0.3]": {
+      "auc": 0.96815,
+      "ap": 0.974391268003233,
+      "pixel_iou": 0.6076241030400665,
+      "pixel_f1": 0.720480415169827,
+      "n": 400.0,
+      "family": "brightness_contrast",
+      "params": {
+        "brightness": -0.3,
+        "contrast": -0.3
+      },
+      "delta_auc": -0.0006124999999999048
+    },
+    "noise[gaussian_std=5,poisson_scale=0]": {
+      "auc": 0.9234875,
+      "ap": 0.9407295770038757,
+      "pixel_iou": 0.5995208092955153,
+      "pixel_f1": 0.7036416236899018,
+      "n": 400.0,
+      "family": "noise",
+      "params": {
+        "gaussian_std": 5,
+        "poisson_scale": 0.0
+      },
+      "delta_auc": -0.04527499999999984
+    },
+    "noise[gaussian_std=10,poisson_scale=0.02]": {
+      "auc": 0.8550625000000001,
+      "ap": 0.8967549248058672,
+      "pixel_iou": 0.5330290485200284,
+      "pixel_f1": 0.6276481597696091,
+      "n": 400.0,
+      "family": "noise",
+      "params": {
+        "gaussian_std": 10,
+        "poisson_scale": 0.02
+      },
+      "delta_auc": -0.1136999999999998
+    },
+    "noise[gaussian_std=20,poisson_scale=0.05]": {
+      "auc": 0.7343625,
+      "ap": 0.8195050974742513,
+      "pixel_iou": 0.41535439267339164,
+      "pixel_f1": 0.49936167139698384,
+      "n": 400.0,
+      "family": "noise",
+      "params": {
+        "gaussian_std": 20,
+        "poisson_scale": 0.05
+      },
+      "delta_auc": -0.23439999999999983
+    },
+    "screenshot[dpi=72]": {
+      "auc": 0.8004999999999999,
+      "ap": 0.818840218462719,
+      "pixel_iou": 0.47913509051424424,
+      "pixel_f1": 0.6036804099823102,
+      "n": 400.0,
+      "family": "screenshot",
+      "params": {
+        "dpi": 72
+      },
+      "delta_auc": -0.16826249999999998
+    },
+    "screenshot[dpi=96]": {
+      "auc": 0.9220750000000001,
+      "ap": 0.9405139935342891,
+      "pixel_iou": 0.5579031231799617,
+      "pixel_f1": 0.6753495531682987,
+      "n": 400.0,
+      "family": "screenshot",
+      "params": {
+        "dpi": 96
+      },
+      "delta_auc": -0.04668749999999977
+    },
+    "screenshot[dpi=150]": {
+      "auc": 0.9687624999999999,
+      "ap": 0.9730301901856256,
+      "pixel_iou": 0.6106429557656021,
+      "pixel_f1": 0.7245406873593288,
+      "n": 400.0,
+      "family": "screenshot",
+      "params": {
+        "dpi": 150
+      },
+      "delta_auc": 0.0
+    },
+    "print_scan[rotation_deg=1.5,paper_texture=0.05,moire=0.03,resample=0.9]": {
+      "auc": 0.36387499999999995,
+      "ap": 0.46181715744609214,
+      "pixel_iou": 0.12002530319159103,
+      "pixel_f1": 0.19900669011015254,
+      "n": 400.0,
+      "family": "print_scan",
+      "params": {
+        "rotation_deg": 1.5,
+        "paper_texture": 0.05,
+        "moire": 0.03,
+        "resample": 0.9
+      },
+      "delta_auc": -0.6048874999999999
+    },
+    "print_scan[rotation_deg=3,paper_texture=0.1,moire=0.06,resample=0.8]": {
+      "auc": 0.353875,
+      "ap": 0.4552284536034725,
+      "pixel_iou": 0.06497798741828975,
+      "pixel_f1": 0.11689237638483906,
+      "n": 400.0,
+      "family": "print_scan",
+      "params": {
+        "rotation_deg": 3.0,
+        "paper_texture": 0.1,
+        "moire": 0.06,
+        "resample": 0.8
+      },
+      "delta_auc": -0.6148874999999998
+    },
+    "realistic_upload[downscale=0.7,jpeg_quality=60,blur_sigma=0.8]": {
+      "auc": 0.72375,
+      "ap": 0.7699525076458152,
+      "pixel_iou": 0.4860864924028169,
+      "pixel_f1": 0.6110601875120719,
+      "n": 400.0,
+      "family": "realistic_upload",
+      "params": {
+        "downscale": 0.7,
+        "jpeg_quality": 60,
+        "blur_sigma": 0.8
+      },
+      "delta_auc": -0.24501249999999986
+    }
+  },
+  "adversarial": {},
+  "worst_case": {
+    "label": "print_scan[rotation_deg=3,paper_texture=0.1,moire=0.06,resample=0.8]",
+    "auc": 0.353875,
+    "gap_from_clean": 0.6148874999999998,
+    "metrics": {
+      "auc": 0.353875,
+      "ap": 0.4552284536034725,
+      "pixel_iou": 0.06497798741828975,
+      "pixel_f1": 0.11689237638483906,
+      "n": 400.0,
+      "family": "print_scan",
+      "params": {
+        "rotation_deg": 3.0,
+        "paper_texture": 0.1,
+        "moire": 0.06,
+        "resample": 0.8
+      },
+      "delta_auc": -0.6148874999999998
+    }
+  },
+  "clean_auc": 0.9687624999999999,
+  "worst_auc": 0.353875,
+  "robustness_gap": 0.6148874999999998
+}

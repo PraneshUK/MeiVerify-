@@ -1,0 +1,21 @@
+defaults:
+  - trainer@TrainerConfig: default
+  - model@ModelConfig: default
+  - dataset@DatasetConfig: image/genimage
+  - _self_
+
+hydra:
+  job:
+    chdir: false
+
+metrics:
+  - real_accuracy
+  - fake_accuracy
+
+logger:
+  mode: offline
+  type: wandb
+  project: SynthScope
+  name: SynthScope
+  tags:
+    - SynthScope

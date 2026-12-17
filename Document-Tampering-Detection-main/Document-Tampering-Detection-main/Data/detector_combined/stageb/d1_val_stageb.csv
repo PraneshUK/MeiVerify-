@@ -1,0 +1,27 @@
+Path,Polygon,Doctype
+second dataset d1Certificate forgery detection/train/images/f6_jpg.rf.48648083ea5879b2774df2f7700aa524.jpg,"[[[317, 561], [403, 561], [403, 609], [317, 609]]]",d1_cert
+second dataset d1Certificate forgery detection/train/images/f6_jpg.rf.572422bea0308f75b94b8571b019e434.jpg,"[[[314, 561], [399, 561], [399, 609], [314, 609]]]",d1_cert
+second dataset d1Certificate forgery detection/train/images/f6_jpg.rf.57d0a6b8dc13d3ed0e43c82be9cf4f0b.jpg,"[[[320, 560], [404, 560], [404, 614], [320, 614]]]",d1_cert
+second dataset d1Certificate forgery detection/train/images/f6_jpg.rf.71e80fcefb13f8811dbfcf2456b51188.jpg,"[[[314, 561], [399, 561], [399, 609], [314, 609]]]",d1_cert
+second dataset d1Certificate forgery detection/train/images/f6_jpg.rf.87b669fda5536ba8efc365266d388c2b.jpg,"[[[320, 556], [394, 556], [394, 614], [320, 614]]]",d1_cert
+second dataset d1Certificate forgery detection/train/images/f6_jpg.rf.ab2bcba8fb7f6051677f732d22e56184.jpg,"[[[320, 556], [394, 556], [394, 614], [320, 614]]]",d1_cert
+second dataset d1Certificate forgery detection/train/images/f7_jpg.rf.0a6379f1c44b1d3f88a4473aba56487b.jpg,"[[[316, 555], [398, 555], [398, 604], [316, 604]], [[433, 564], [602, 564], [602, 598], [433, 598]]]",d1_cert
+second dataset d1Certificate forgery detection/train/images/f7_jpg.rf.31877366e5d38b21c9743a9de66da136.jpg,"[[[317, 561], [403, 561], [403, 609], [317, 609]], [[428, 568], [608, 568], [608, 599], [428, 599]]]",d1_cert
+second dataset d1Certificate forgery detection/train/images/f7_jpg.rf.4e5e45bc4d973b36400d9e83a0207bfb.jpg,"[[[314, 561], [399, 561], [399, 609], [314, 609]], [[426, 569], [606, 569], [606, 600], [426, 600]]]",d1_cert
+second dataset d1Certificate forgery detection/train/images/f7_jpg.rf.70cd19b60e3d117ab704746f9453172b.jpg,"[[[312, 561], [397, 561], [397, 609], [312, 609]], [[423, 568], [603, 568], [603, 599], [423, 599]]]",d1_cert
+second dataset d1Certificate forgery detection/train/images/f7_jpg.rf.7431c08a535f580692a5f22176e4c9d9.jpg,"[[[319, 561], [404, 561], [404, 609], [319, 609]], [[424, 565], [604, 565], [604, 596], [424, 596]]]",d1_cert
+second dataset d1Certificate forgery detection/train/images/f7_jpg.rf.7ea040011fd23af4c3db14649e04163f.jpg,"[[[317, 563], [403, 563], [403, 611], [317, 611]], [[424, 567], [604, 567], [604, 598], [424, 598]]]",d1_cert
+second dataset d1Certificate forgery detection/train/images/f7_jpg.rf.8382d186c88e32b6481c1ab80d4ec8bf.jpg,"[[[317, 563], [403, 563], [403, 611], [317, 611]], [[424, 567], [604, 567], [604, 598], [424, 598]]]",d1_cert
+second dataset d1Certificate forgery detection/train/images/f7_jpg.rf.98c3ece47b4d3efe1cd790a233392d60.jpg,"[[[320, 556], [394, 556], [394, 614], [320, 614]], [[424, 567], [594, 567], [594, 599], [424, 599]]]",d1_cert
+second dataset d1Certificate forgery detection/train/images/f7_jpg.rf.a9ddbcdfbdbcf12efca5c8936c27fa8e.jpg,"[[[320, 556], [394, 556], [394, 614], [320, 614]], [[424, 567], [594, 567], [594, 599], [424, 599]]]",d1_cert
+second dataset d1Certificate forgery detection/train/images/f7_jpg.rf.eee4f3760adcd91a51cca1b416493b8f.jpg,"[[[317, 563], [403, 563], [403, 611], [317, 611]], [[424, 567], [604, 567], [604, 598], [424, 598]]]",d1_cert
+second dataset d1Certificate forgery detection/valid/images/f6_jpg.rf.185d8a1fe50b7030e840781b7a2292e0.jpg,"[[[317, 563], [403, 563], [403, 611], [317, 611]]]",d1_cert
+second dataset d1Certificate forgery detection/valid/images/f6_jpg.rf.5c1ca126b32ecc3671c35a9b825c8107.jpg,"[[[319, 561], [404, 561], [404, 609], [319, 609]]]",d1_cert
+second dataset d1Certificate forgery detection/valid/images/f6_jpg.rf.6ddeae72b8e8d78f55a6c24495f465cf.jpg,"[[[317, 563], [403, 563], [403, 611], [317, 611]]]",d1_cert
+second dataset d1Certificate forgery detection/valid/images/f6_jpg.rf.7cddcbb4fad439106e1727b15ab49674.jpg,"[[[317, 563], [403, 563], [403, 611], [317, 611]]]",d1_cert
+second dataset d1Certificate forgery detection/valid/images/f6_jpg.rf.bb136f0283656c8a2e73384e8ecc9436.jpg,"[[[310, 561], [403, 561], [403, 609], [310, 609]]]",d1_cert
+second dataset d1Certificate forgery detection/valid/images/f6_jpg.rf.c1366bff199ec0a24766e0e7ef257f29.jpg,"[[[312, 562], [397, 562], [397, 610], [312, 610]]]",d1_cert
+second dataset d1Certificate forgery detection/valid/images/f7_jpg.rf.2002234163e1573d234b12074fbdef5b.jpg,"[[[426, 565], [604, 565], [604, 598], [426, 598]], [[316, 556], [400, 556], [400, 610], [316, 610]]]",d1_cert
+second dataset d1Certificate forgery detection/valid/images/f7_jpg.rf.7fcbd7adb6547c2afdcb7c69c07a1396.jpg,"[[[310, 561], [403, 561], [403, 609], [310, 609]], [[426, 566], [605, 566], [605, 597], [426, 597]]]",d1_cert
+second dataset d1Certificate forgery detection/valid/images/f7_jpg.rf.940c5bb7e1d0077a5a1be9eff2379fae.jpg,"[[[314, 561], [399, 561], [399, 609], [314, 609]], [[426, 569], [606, 569], [606, 600], [426, 600]]]",d1_cert
+second dataset d1Certificate forgery detection/test/images/f6_jpg.rf.b0d776c22b761efb5940f0ea0ac3bfe8.jpg,"[[[319, 564], [400, 564], [400, 613], [319, 613]]]",d1_cert

@@ -1,0 +1,2418 @@
+{
+  "adb_full": [
+    {
+      "benchmark": "WildRF (Facebook, Reddit, Twitter test sets), full data, 2,503 images",
+      "metric": "balanced accuracy per platform, and their mean",
+      "paper": "acc=92.9",
+      "ours": "acc=93.01 / AUROC=99.47 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "acc=93.01 / AUROC=99.47",
+      "status": "official",
+      "note": "Full data, VLM bf16 greedy on RTX A5000 (the cf168db request) OR dda: 93.01 balanced acc [bootstrap 95% CI 91.87, 94.17] (facebook 93.44 / reddit 92.2 / twitter 93.4), AUROC 99.47 (+0.11 vs the paper; Twitter -2.10). VLM alone 95.96, DDA alone 90.2. With the earlier request (upstream f4b4794): 91.22; the paired change is +1.79 [0.98, 2.65]."
+    },
+    {
+      "benchmark": "BFree-Online, all held images (269 real + 538 fake still online of the 1,111 listed)",
+      "metric": "balanced accuracy",
+      "paper": "acc=97.5",
+      "ours": "acc=96.84 / AUROC=99.41 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "acc=96.84 / AUROC=99.41",
+      "status": "reference",
+      "note": "807 of the paper's 1,111 images (the rest are offline): 96.84 balanced acc [95.44, 98.05], AUROC 99.41 (-0.66); VLM alone 81.69, DDA alone 94.98; VLM bf16 on RTX A5000, the cf168db request. Earlier request: 96.93 (paired change -0.09 [-1.02, 0.84]). Not the paper's full set, so reference."
+    },
+    {
+      "benchmark": "AIGI-Bench CommunityAI + SocialRF, full data (12,000 + 6,000 images)",
+      "metric": "balanced accuracy per subset, and their mean",
+      "paper": "acc=88.8",
+      "ours": "acc=89.22 / AUROC=98.03 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "acc=89.22 / AUROC=98.03",
+      "status": "official",
+      "note": "Full data (18,000), VLM bf16 on RTX A5000, the cf168db request: 89.22 balanced acc [88.75, 89.69] (CommunityAI 92.75 / SocialRF 85.68), AUROC 98.03 (+0.42); VLM alone 88.81, DDA alone 83.18. 96 VLM answers unparsed (Real, as predict.py). On the earlier 9,000-image selection (SocialRF full + CommunityAI first 1,500 + 1,500): 89.49, vs 87.52 with the earlier request (paired change +1.97 [1.50\u2026"
+    },
+    {
+      "benchmark": "GenImage (8 generators), the first 625 real + 625 fake per generator of GenImage val (10,000), fakes JPEG q96",
+      "metric": "balanced accuracy (mean over generators)",
+      "paper": "acc=91.7",
+      "ours": "acc=88.86 / AUROC=96.47 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "acc=88.86 / AUROC=96.47",
+      "status": "reference",
+      "note": "10,000 images (a tenth of GenImage val), VLM bf16 on RTX A5000, the cf168db request: 88.86 balanced acc [88.32, 89.38], AUROC 96.47 (-2.84 vs the paper); VLM alone 59.5, DDA alone 89.35 (DDA on the full data: 89.37; fused - DDA = -0.49 [-0.73, -0.27]). Earlier request: 86.70 (paired change +2.16 [1.77, 2.53]). A sample, so reference."
+    },
+    {
+      "benchmark": "AIGCDetectBenchmark (17 generators), sample of 100 real + 100 fake per generator (3,400), fakes JPEG q96",
+      "metric": "balanced accuracy (mean over generators)",
+      "paper": "acc=87.7",
+      "ours": "acc=84.76 / AUROC=92.93 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "acc=84.76 / AUROC=92.93",
+      "status": "reference",
+      "note": "3,400 images, VLM bf16 on RTX A5000, the cf168db request: 84.76 balanced acc [83.82, 85.74], AUROC 92.93 (-2.94); VLM alone 59.06, DDA alone 85.94 (DDA on the full data: 87.84). On the earlier 1,020-image subset (a prefix): 84.71 vs 83.82 with the earlier request (paired change +0.88 [-0.29, 2.06]). A sample, so reference."
+    },
+    {
+      "benchmark": "CO-SPY-Bench in-the-wild (Civitai, DALL-E 3, instavibe.ai, Lexica, Midjourney-v6)",
+      "metric": "balanced accuracy",
+      "paper": "acc=94.3",
+      "ours": "",
+      "ours_synthscope": "",
+      "ours_official": "",
+      "status": "missing",
+      "note": "Not held (only the synthetic part of Co-Spy-Bench is downloaded)."
+    }
+  ],
+  "adb_vlm": [
+    {
+      "benchmark": "WildRF (Facebook, Reddit, Twitter test sets), full data, 2,503 images",
+      "metric": "balanced accuracy per platform, and their mean",
+      "paper": "\u2014",
+      "ours": "acc=95.96 / AUROC=99.08 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "acc=95.96 / AUROC=99.08",
+      "status": "reference",
+      "note": "cf168db request (the upstream sync), full data, VLM branch alone, bf16 greedy on RTX A5000 (job 301129): 95.96 balanced acc (Facebook 96.25 / Reddit 96.6 / Twitter 95.02), AUROC 99.08; the paired change from the f4b4794 request on the same images is +1.98 [0.89, 3.12]. With the f4b4794 request: VLM branch alone, official adapter, greedy, full data: 93.98 balanced acc (Facebook 93.13 / Reddit\u2026"
+    },
+    {
+      "benchmark": "BFree-Online, subset of 269 real + 500 fake (769 images)",
+      "metric": "balanced accuracy",
+      "paper": "\u2014",
+      "ours": "acc=87.96 / AUROC=98.36 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "acc=87.96 / AUROC=98.36",
+      "status": "reference",
+      "note": "Upstream f4b4794 request (before the cf168db sync; cf168db VLM-alone numbers in models/image/adb_vlm/README.md): Subset (the benchmark folder holds only 269 reals), VLM branch alone, greedy: 87.96 balanced acc, AUROC 98.36 (real 98.5, fake 77.4). Ranks 6th of 28 detectors on the same images. Paper: no VLM-only number; full method (VLM OR the DDA expert, adb_full) 97.5, context only."
+    },
+    {
+      "benchmark": "AIGI-Bench CommunityAI + SocialRF, subset slice (20 real + 20 fake each)",
+      "metric": "balanced accuracy per subset, and their mean",
+      "paper": "\u2014",
+      "ours": "acc=82.5 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "acc=82.5",
+      "status": "reference",
+      "note": "Upstream f4b4794 request (before the cf168db sync; cf168db VLM-alone numbers in models/image/adb_vlm/README.md): A 40-image slice of each subset (the full sets are 12,000 + 6,000 images, not run), VLM branch alone, greedy: 82.50 (CommunityAI 85.0 / SocialRF 80.0). Paper: no VLM-only number; full method (VLM OR the DDA expert, adb_full) 88.8, context only."
+    },
+    {
+      "benchmark": "GenImage (8 generators), subset of 63 real + 63 fake per generator, fakes JPEG q96",
+      "metric": "balanced accuracy (mean over generators)",
+      "paper": "\u2014",
+      "ours": "acc=65.97 / AUROC=79.18 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "acc=65.97 / AUROC=79.18",
+      "status": "reference",
+      "note": "Upstream f4b4794 request (before the cf168db sync; cf168db VLM-alone numbers in models/image/adb_vlm/README.md): Subset, fakes JPEG q96 (bench_eval --jpeg-fakes 96, reals untouched), VLM branch alone, greedy: 65.97 balanced acc, AUROC 79.18; clean subset 68.05. Paper: no VLM-only number; full method (VLM OR the DDA expert, adb_full) 91.7, context only."
+    },
+    {
+      "benchmark": "AIGCDetectBenchmark (17 generators), subset of 30 real + 30 fake per generator, fakes JPEG q96 (the official protocol: upstream tools/jpeg96.py @ cf168db)",
+      "metric": "balanced accuracy (mean over generators)",
+      "paper": "\u2014",
+      "ours": "acc=63.92 / AUROC=70.55 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "acc=63.92 / AUROC=70.55",
+      "status": "reference",
+      "note": "Upstream f4b4794 request (before the cf168db sync; cf168db VLM-alone numbers in models/image/adb_vlm/README.md): Subset, fakes JPEG q96 (the official protocol since upstream cf168db, tools/jpeg96.py), VLM branch alone, greedy: 63.92 balanced acc, AUROC 70.55; clean subset 65.20. Paper: no VLM-only number; full method (VLM OR the DDA expert, adb_full) 87.7, context only."
+    },
+    {
+      "benchmark": "CO-SPY-Bench in-the-wild (Civitai, DALL-E 3, instavibe.ai, Lexica, Midjourney-v6)",
+      "metric": "balanced accuracy",
+      "paper": "\u2014",
+      "ours": "",
+      "ours_synthscope": "",
+      "ours_official": "",
+      "status": "missing",
+      "note": "Not held: only Co-Spy-Bench's synthetic part is downloaded (its subset gives 78.36 in the 15-benchmark row), so there is no comparable number."
+    },
+    {
+      "benchmark": "15 held benchmarks, subsampled (L = ceil(500 / generators)), vs Veritas++ and 27 detectors on identical images",
+      "metric": "balanced accuracy (mean over generators) and AUROC of the verdict-token logit gap (at the word the official parser read)",
+      "paper": "\u2014",
+      "ours": "acc=76.58 / AUROC=84.11 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "acc=76.58 / AUROC=84.11",
+      "status": "reference",
+      "note": "Upstream f4b4794 request (before the cf168db sync; cf168db VLM-alone numbers in models/image/adb_vlm/README.md): Subsampled, official adapter, greedy, 0 unparsed, 0 unscored; mean of the 15 accuracies 76.58, AUROC 84.11 (Veritas++ 84.70 / 91.33). 5th-8th of 28 on WildRF, EvalGEN, BFree-Online, SynthWildX, RRDataset and RealChain; last on UFD-8 (52.88). JPEG95: DiTFake +0.30, UFD-8 -0.70 acc."
+    }
+  ],
+  "aide": [
+    {
+      "benchmark": "AIGCDetectBenchmark (B1, Setting-I, ProGAN-trained)",
+      "metric": "acc",
+      "paper": "acc=92.77",
+      "ours": "mAP=97.94 / acc=91.89 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "mAP=97.94 / acc=91.89",
+      "status": "official",
+      "note": "SynthScope metric is mAP/mean-AP over the 17 on-disk AIGCDetect generators (adds sd_xl); acc 91.89 ~ paper 92.77. tag=aide_official_aigcdetect 2026-06-05, official progan_train.pth in vendored faithful eval."
+    },
+    {
+      "benchmark": "GenImage (B2, Setting-I, SDv1.4-trained)",
+      "metric": "acc",
+      "paper": "acc=86.88",
+      "ours": "SynthScope mAP=93.9 / acc=80.73 / AUROC=91.66 \u00b7 official mAP=97.12 / acc=85.91",
+      "ours_synthscope": "mAP=93.9 / acc=80.73 / AUROC=91.66",
+      "ours_official": "mAP=97.12 / acc=85.91",
+      "status": "official",
+      "note": "official sd14_train.pth, faithful vendored eval; acc 85.91 ~ paper 86.88 (tag aide_official_genimage8, full GenImage_full/test: 1500 real + 1500 fake per generator, 6000 + 6000 for sdv1.4). SYNTHSCOPE-TRAINED (the official recipe through experiments/image/aide.sh, train job 281041 on 4x A6000, model_best = epoch 4, val acc 0.9984): full GenImage-8 93.90 mAP / 91.66 mAUROC / 80.73 acc (tag\u2026"
+    },
+    {
+      "benchmark": "Chameleon (B3, Setting-II, in-the-wild)",
+      "metric": "acc",
+      "paper": "acc_ProGAN_trained=58.37 / acc_SDv14_trained=62.6 / acc_AllGenImage_trained=65.77",
+      "ours": "",
+      "ours_synthscope": "",
+      "ours_official": "",
+      "status": "missing",
+      "note": "GATED dataset \u2014 not on disk and not openly downloadable. README: 'If you need the Chameleon dataset, please send an email to tattoo.ysl@gmail.com'; license 'academic research only, commercial use prohibited'. No HF/gdrive mirror; access is by author email request only. find over /hddstore and home dirs returned no chameleon path."
+    }
+  ],
+  "bfree": [
+    {
+      "benchmark": "SynthWildX (3 generators, images on X)",
+      "metric": "balanced accuracy at logit 0",
+      "paper": "acc=95.6",
+      "ours": "mAP=99.02 / acc=95.64 / AUROC=98.93 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "mAP=99.02 / acc=95.64 / AUROC=98.93",
+      "status": "official",
+      "note": "95.64 (mAP 99.02) with the official checkpoint, one image at a time at native resolution (tag bfree_synthwildx, job 267861)."
+    },
+    {
+      "benchmark": "WildRF (Facebook, Reddit, Twitter)",
+      "metric": "balanced accuracy at logit 0",
+      "paper": "acc=93.0",
+      "ours": "mAP=98.55 / acc=93.15 / AUROC=98.23 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "mAP=98.55 / acc=93.15 / AUROC=98.23",
+      "status": "official",
+      "note": "95.31 / 86.47 / 97.66, mean 93.15 (tag bfree_wildrf, job 267861)."
+    },
+    {
+      "benchmark": "Synthbuster (Midjourney, SDXL, DALL-E 2, DALL-E 3, Firefly)",
+      "metric": "balanced accuracy at logit 0",
+      "paper": "acc=98.58",
+      "ours": "",
+      "ours_synthscope": "",
+      "ours_official": "",
+      "status": "missing",
+      "note": "RAISE-1k reals not downloaded yet."
+    },
+    {
+      "benchmark": "New generators (FLUX, SD 3.5)",
+      "metric": "balanced accuracy at logit 0",
+      "paper": "acc=95.6",
+      "ours": "",
+      "ours_synthscope": "",
+      "ours_official": "",
+      "status": "missing",
+      "note": "The paper's own images; not released as a benchmark."
+    },
+    {
+      "benchmark": "GenImage (unbiased)",
+      "metric": "balanced accuracy at logit 0",
+      "paper": "acc=89.3",
+      "ours": "",
+      "ours_synthscope": "",
+      "ours_official": "",
+      "status": "missing",
+      "note": "Subset not released."
+    },
+    {
+      "benchmark": "FakeInversion",
+      "metric": "balanced accuracy at logit 0",
+      "paper": "acc=86.2",
+      "ours": "",
+      "ours_synthscope": "",
+      "ours_official": "",
+      "status": "missing",
+      "note": "Not in SynthScope yet."
+    },
+    {
+      "benchmark": "BFree-Online (viral images still online)",
+      "metric": "balanced accuracy",
+      "paper": "\u2014",
+      "ours": "mAP=98.65 / acc=91.54 / AUROC=96.93 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "mAP=98.65 / acc=91.54 / AUROC=96.93",
+      "status": "reference",
+      "note": "91.54 (mAP 98.65; tag bfree_bfree_online)."
+    },
+    {
+      "benchmark": "RealChain (7 generators, full data)",
+      "metric": "balanced accuracy",
+      "paper": "\u2014",
+      "ours": "mAP=74.83 / acc=67.59 / AUROC=70.07 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "mAP=74.83 / acc=67.59 / AUROC=70.07",
+      "status": "reference",
+      "note": "67.59 (mAP 74.83; tag bfree_realchain)."
+    },
+    {
+      "benchmark": "EvalGEN",
+      "metric": "balanced accuracy",
+      "paper": "\u2014",
+      "ours": "mAP=99.52 / acc=95.18 / AUROC=98.94 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "mAP=99.52 / acc=95.18 / AUROC=98.94",
+      "status": "reference",
+      "note": "95.18 (mAP 99.52; tag bfree_evalgen, job 268052)."
+    },
+    {
+      "benchmark": "RRDataset (original / transfer / redigital)",
+      "metric": "balanced accuracy",
+      "paper": "\u2014",
+      "ours": "mAP=80.34 / acc=72.33 / AUROC=74.34 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "mAP=80.34 / acc=72.33 / AUROC=74.34",
+      "status": "reference",
+      "note": "72.33 (mAP 80.34; tag bfree_rrdataset, job 267861)."
+    }
+  ],
+  "clip": [
+    {
+      "benchmark": "ForenSynths GAN/low-level test (11 of the paper's 19 models; from Wang et al.)",
+      "metric": "AP (Table 2) and acc@0.5 (Table 3); paper also reports best-threshold acc",
+      "paper": "\u2014",
+      "ours": "SynthScope mAP=92.83 / acc=85.39 \u00b7 official mAP=92.33 / acc=80.58",
+      "ours_synthscope": "mAP=92.83 / acc=85.39",
+      "ours_official": "mAP=92.33 / acc=80.58",
+      "status": "reference",
+      "note": "On the 11 ForenSynths generators: SynthScope 92.83 mAP (acc 85.39), official weights 92.33 (acc 80.58), recomputed from the per-generator entries. SynthScope ForenSynths-8 mAP 97.22 (official-weights-in-SynthScope 96.95); ForenSynths-13 92.99 (official 93.14). SynthScope-trained head matches the official fc_weights.pth."
+    },
+    {
+      "benchmark": "UniversalFakeDetect diffusion/autoregressive test (the other 8 of the 19 models)",
+      "metric": "AP and acc@0.5",
+      "paper": "map=95.0",
+      "ours": "SynthScope mAP=96.44 / acc=87.23 \u00b7 official mAP=95.66",
+      "ours_synthscope": "mAP=96.44 / acc=87.23",
+      "ours_official": "mAP=95.66",
+      "status": "reproduced",
+      "note": "SynthScope UFD-8 mAP 96.44, official-weights 95.66, both \u2248 paper LC diffusion AP ~95."
+    }
+  ],
+  "cnn": [
+    {
+      "benchmark": "ForenSynths test set (CVPR paper Table 2 = 11 generators; released repo set = 13)",
+      "metric": "AP and acc@0.5",
+      "paper": "map=90.8",
+      "ours": "SynthScope mAP=90.44 / acc=74.57 \u00b7 official mAP=90.77 / acc=75.82",
+      "ours_synthscope": "mAP=90.44 / acc=74.57",
+      "ours_official": "mAP=90.77 / acc=75.82",
+      "status": "reproduced",
+      "note": "On the paper's 11 generators: SynthScope 90.44 mAP (acc 74.57), official Blur+JPEG(0.5) weights 90.77 (acc 75.82), recomputed from the per-generator entries. SynthScope ForenSynths-13 mAP 91.05 \u2248 official-vendored 91.15; SynthScope FS-8 94.42 \u2265 official 92.67. Matches the paper's Blur+JPEG(0.5) headline ~90.8."
+    }
+  ],
+  "co_spy": [
+    {
+      "benchmark": "Co-Spy-Bench",
+      "metric": "AP",
+      "paper": "map=96.02 / acc=87.06",
+      "ours": "SynthScope mAP=96.7 / acc=90.28 \u00b7 official mAP=86.65 / acc=83.88",
+      "ours_synthscope": "mAP=96.7 / acc=90.28",
+      "ours_official": "mAP=86.65 / acc=83.88",
+      "status": "reproduced",
+      "note": "Reproduced and BEATS official-weights-in-SynthScope (86.65). Earlier SynthScope checkpoint (72.81) was below due to a deleted-reals/wrong-flickr-source data bug; after the full-SD-v1.4 retrain it matches paper 96.0."
+    },
+    {
+      "benchmark": "AIGCDetectionBenchmark (AIGCDetect)",
+      "metric": "AP",
+      "paper": "map=95.21 / acc=90.58",
+      "ours": "SynthScope mAP=84.91 \u00b7 official mAP=94.59 / acc=89.25",
+      "ours_synthscope": "mAP=84.91",
+      "ours_official": "mAP=94.59 / acc=89.25",
+      "status": "official",
+      "note": "Official-weights-in-SynthScope reproduces (94.59 vs paper 95.21). The SynthScope *from-scratch* checkpoint trails (84.91) on the non-SD adm/vqdm/biggan GAN generators because it is the SD-v1.4-trained Co-Spy, not the ProGAN-trained one; the cross-generator gap is the residual retrain target."
+    },
+    {
+      "benchmark": "GenImage",
+      "metric": "AP",
+      "paper": "\u2014",
+      "ours": "SynthScope mAP=90.59 / acc=76.23 \u00b7 official mAP=92.41",
+      "ours_synthscope": "mAP=90.59 / acc=76.23",
+      "ours_official": "mAP=92.41",
+      "status": "reference",
+      "note": "SynthScope retrain (90.59) below official-weights-in-SynthScope (92.41) by ~1.8 mAP, concentrated on non-SD generators adm/biggan/vqdm (fake_acc collapses: official wts adm fake_acc 9.6, biggan 22.3). The SD-v1.4-trained Co-Spy generalizes weakly to GAN/ADM generators; this is a cross-generator transfer gap, not a code defect."
+    },
+    {
+      "benchmark": "ForenSynths (CNNDetection test)",
+      "metric": "AP",
+      "paper": "\u2014",
+      "ours": "SynthScope mAP=96.17 \u00b7 official mAP=87.97",
+      "ours_synthscope": "mAP=96.17",
+      "ours_official": "mAP=87.97",
+      "status": "reference",
+      "note": "SynthScope retrain (96.17) beats official-weights-in-SynthScope (87.97) on ForenSynths-13; no gap."
+    },
+    {
+      "benchmark": "In-the-wild (Co-Spy-Bench in-the-wild)",
+      "metric": "AP",
+      "paper": "map=84.65 / acc=77.41",
+      "ours": "",
+      "ours_synthscope": "",
+      "ours_official": "",
+      "status": "missing",
+      "note": "Dataset NOT on disk and not reproducible end-to-end. /hddstore/.../Co-Spy/data/in_the_wild/ contains only README.md + urls/ (flux.txt, lexica.txt). Per the official README & Issue #6, several samples (instavibe.ai) are deliberately NOT redistributed for IP reasons; sources (1),(2),(5) are downloadable but the curated 50k set itself is not released as a single artifact."
+    }
+  ],
+  "cure": [
+    {
+      "benchmark": "AIGIBench (20 full-image-synthesis subsets, full test data)",
+      "metric": "balanced accuracy / AUROC",
+      "paper": "acc=92.8 / auroc=97.5",
+      "ours": "SynthScope mAP=96.72 / acc=91.12 / AUROC=97.1 \u00b7 official mAP=97.0 / acc=92.85 / AUROC=97.48",
+      "ours_synthscope": "mAP=96.72 / acc=91.12 / AUROC=97.1",
+      "ours_official": "mAP=97.0 / acc=92.85 / AUROC=97.48",
+      "status": "reproduced",
+      "note": "Reproduced by the SynthScope-trained r3e0 ONLY with the unstated augmentation assumption (pre-registered non-benchmark selection; single seed; the paper-settings-only r1e0 gives 88.85 acc, not reproduced); the served cure model is the official adapter. Official adapter through SynthScope reproduces every one of the 20 subsets within 0.10 pt (92.85 acc / 97.48 AUROC). SynthScope-trained: r3e0\u2026"
+    },
+    {
+      "benchmark": "UniversalFakeDetect (UFD-8, diffusion and DALL-E half)",
+      "metric": "balanced accuracy",
+      "paper": "\u2014",
+      "ours": "SynthScope mAP=98.73 / acc=93.89 / AUROC=98.31 \u00b7 official mAP=99.19 / acc=93.94",
+      "ours_synthscope": "mAP=98.73 / acc=93.89 / AUROC=98.31",
+      "ours_official": "mAP=99.19 / acc=93.94",
+      "status": "reference",
+      "note": "UFD-8 mean balanced accuracy 93.94; 16-generator union 89.27 (aggregation differs from the paper). SynthScope-trained: r3e0, the best checkpoint by the pre-registered non-benchmark selection rule (paper recipe + DDA-style augmentation, stage-1 epoch 0; tag cure_trained_r3e0_ufd): acc 93.89 / AUROC 98.31 (reference); the recipe's last epoch (tag cure_trained_ufd): acc 82.69 / AUROC 93.85."
+    },
+    {
+      "benchmark": "ForenSynths (13 GAN generators)",
+      "metric": "balanced accuracy",
+      "paper": "\u2014",
+      "ours": "SynthScope mAP=97.22 / acc=89.36 / AUROC=96.58 \u00b7 official mAP=94.05 / acc=81.95",
+      "ours_synthscope": "mAP=97.22 / acc=89.36 / AUROC=96.58",
+      "ours_official": "mAP=94.05 / acc=81.95",
+      "status": "reference",
+      "note": "Mean balanced accuracy 81.95 (low scores are fake-recall; AP/AUROC are 95-99 on those generators). SynthScope-trained: r3e0, the best checkpoint by the pre-registered non-benchmark selection rule (paper recipe + DDA-style augmentation, stage-1 epoch 0; tag cure_trained_r3e0_forensynths): acc 89.36 / AUROC 96.58 (reference); the recipe's last epoch (tag cure_trained_forensynths): acc 75.83 /\u2026"
+    },
+    {
+      "benchmark": "GenImage-8 (CuRe's training set, in-distribution sanity check)",
+      "metric": "balanced accuracy",
+      "paper": "\u2014",
+      "ours": "SynthScope mAP=97.56 / acc=86.22 / AUROC=97.59 \u00b7 official mAP=97.3 / acc=85.18",
+      "ours_synthscope": "mAP=97.56 / acc=86.22 / AUROC=97.59",
+      "ours_official": "mAP=97.3 / acc=85.18",
+      "status": "reference",
+      "note": "SD-v1.4 99.73, SD-v1.5 99.80, Wukong 99.87; weaker on ADM/BigGAN/VQDM at the fixed 0.5 threshold. SynthScope-trained: r3e0, the best checkpoint by the pre-registered non-benchmark selection rule (paper recipe + DDA-style augmentation, stage-1 epoch 0; tag cure_trained_r3e0_genimage8): acc 86.22 / AUROC 97.59 (reference); the recipe's last epoch (tag cure_trained_genimage8): acc 77.7 / AUROC 87.88."
+    },
+    {
+      "benchmark": "AIGCDetectBenchmark (17 generators, full data)",
+      "metric": "balanced accuracy",
+      "paper": "acc=89.3 / auroc=98.0",
+      "ours": "SynthScope mAP=98.59 / acc=92.01 / AUROC=98.38 \u00b7 official mAP=98.08 / acc=89.3 / AUROC=98.02",
+      "ours_synthscope": "mAP=98.59 / acc=92.01 / AUROC=98.38",
+      "ours_official": "mAP=98.08 / acc=89.3 / AUROC=98.02",
+      "status": "reproduced",
+      "note": "Reproduced by the SynthScope-trained r3e0 (pre-registered non-benchmark selection; single seed) and, without the augmentation assumption, by the paper-settings-only r1e0 (92.25 acc); the served cure model is the official adapter. Official adapter through SynthScope: 89.30 balanced acc / 98.02 AUROC (mAP 98.08) on all 17 generators, full test data, 76,299 real / 76,299 fake (tag cure_aigcdetect\u2026"
+    },
+    {
+      "benchmark": "EvalGEN (5 generators, full data)",
+      "metric": "balanced accuracy",
+      "paper": "acc=98.1",
+      "ours": "SynthScope mAP=99.47 / acc=93.32 / AUROC=98.85 \u00b7 official mAP=99.86 / acc=98.14 / AUROC=99.66",
+      "ours_synthscope": "mAP=99.47 / acc=93.32 / AUROC=98.85",
+      "ours_official": "mAP=99.86 / acc=98.14 / AUROC=99.66",
+      "status": "official",
+      "note": "Trained r3e0 not reproduced (-4.8 acc); the served cure model is the official adapter. Official adapter through SynthScope: 98.14 balanced acc (mAP 99.86, AUROC 99.66) on all 55,298 fakes vs MSCOCO val2017 (5000 reals; our choice of pool) (tag cure_evalgen, job 251412). SynthScope-trained: r3e0, the best checkpoint by the pre-registered non-benchmark selection rule (paper recipe + DDA-style\u2026"
+    },
+    {
+      "benchmark": "SynthWildX (3 generators, images still online on X)",
+      "metric": "balanced accuracy",
+      "paper": "acc=92.7",
+      "ours": "SynthScope mAP=97.12 / acc=91.76 / AUROC=97.09 \u00b7 official mAP=95.61 / acc=92.69 / AUROC=96.5",
+      "ours_synthscope": "mAP=97.12 / acc=91.76 / AUROC=97.09",
+      "ours_official": "mAP=95.61 / acc=92.69 / AUROC=96.5",
+      "status": "reproduced",
+      "note": "Reproduced by the SynthScope-trained r3e0 (pre-registered non-benchmark selection; single seed) and, without the augmentation assumption, by the paper-settings-only r1e0 (90.99 acc); the served cure model is the official adapter. Official adapter through SynthScope: 92.69 balanced acc (mAP 95.61, AUROC 96.50) on the 1713 of 2000 images still online on X (413 real; 392/473/435 fake) (tag\u2026"
+    },
+    {
+      "benchmark": "WildRF (Facebook, Reddit, Twitter test sets)",
+      "metric": "balanced accuracy",
+      "paper": "acc=95.8",
+      "ours": "SynthScope mAP=99.3 / acc=95.58 / AUROC=99.25 \u00b7 official mAP=99.13 / acc=95.89 / AUROC=99.14",
+      "ours_synthscope": "mAP=99.3 / acc=95.58 / AUROC=99.25",
+      "ours_official": "mAP=99.13 / acc=95.89 / AUROC=99.14",
+      "status": "reproduced",
+      "note": "Reproduced by the SynthScope-trained r3e0 (pre-registered non-benchmark selection; single seed) and, without the augmentation assumption, by the paper-settings-only r1e0 (95.23 acc); the served cure model is the official adapter. Official adapter through SynthScope: 95.89 balanced acc (mAP 99.13, AUROC 99.14) on the full test split, 1251 real / 1252 fake (tag cure_wildrf, job 251440).\u2026"
+    },
+    {
+      "benchmark": "BFree-Online (viral images still online)",
+      "metric": "balanced accuracy",
+      "paper": "acc=90.9",
+      "ours": "SynthScope mAP=89.48 / acc=71.19 / AUROC=79.51 \u00b7 official mAP=99.06 / acc=91.64 / AUROC=98.08",
+      "ours_synthscope": "mAP=89.48 / acc=71.19 / AUROC=79.51",
+      "ours_official": "mAP=99.06 / acc=91.64 / AUROC=98.08",
+      "status": "reference",
+      "note": "Trained r3e0 not reproduced (-19.7 acc); the served cure model is the official adapter. Official adapter through SynthScope: 91.64 balanced acc (mAP 99.06, AUROC 98.08) on the 807 of 1111 listed images still online (269 real / 538 fake), about 58% of the paper's set, so not a like-for-like comparison (tag cure_bfree_online, job 251449). SynthScope-trained: r3e0, the best checkpoint by the\u2026"
+    },
+    {
+      "benchmark": "RRDataset (original / transfer / redigital)",
+      "metric": "balanced accuracy",
+      "paper": "acc=81.5",
+      "ours": "SynthScope mAP=84.91 / acc=73.46 / AUROC=85.32 \u00b7 official mAP=90.4 / acc=82.04 / AUROC=88.88",
+      "ours_synthscope": "mAP=84.91 / acc=73.46 / AUROC=85.32",
+      "ours_official": "mAP=90.4 / acc=82.04 / AUROC=88.88",
+      "status": "official",
+      "note": "Trained r3e0 not reproduced (-8.0 acc); the served cure model is the official adapter. Official adapter through SynthScope: 82.04 balanced acc (mAP 90.40, AUROC 88.88) on the public test archive, 25,499 real / 25,500 fake (original 91.08, transfer 85.52, redigital 69.51) (tag cure_rrdataset, job 251476). SynthScope-trained: r3e0, the best checkpoint by the pre-registered non-benchmark selection\u2026"
+    },
+    {
+      "benchmark": "RealChain (7 generators, full data)",
+      "metric": "balanced accuracy",
+      "paper": "acc=79.7",
+      "ours": "SynthScope mAP=83.67 / acc=72.75 / AUROC=84.7 \u00b7 official mAP=87.39 / acc=79.69 / AUROC=85.47",
+      "ours_synthscope": "mAP=83.67 / acc=72.75 / AUROC=84.7",
+      "ours_official": "mAP=87.39 / acc=79.69 / AUROC=85.47",
+      "status": "official",
+      "note": "Trained r3e0 not reproduced (-7.0 acc); the served cure model is the official adapter. Official adapter through SynthScope: 79.69 balanced acc (mAP 87.39, AUROC 85.47) on the full released set (tag cure_realchain, job 251412). The release is one JPEG-q60 image set; the 7000 unpaired reals are split into 7 disjoint slices, so the mean per-generator balanced accuracy equals the pooled one.\u2026"
+    },
+    {
+      "benchmark": "Chameleon",
+      "metric": "balanced accuracy",
+      "paper": "acc=93.8",
+      "ours": "",
+      "ours_synthscope": "",
+      "ours_official": "",
+      "status": "missing",
+      "note": "Dataset is not part of SynthScope yet; add it with conf/dataset/image/<name>.yaml (see docs/BENCHMARKS.md)."
+    }
+  ],
+  "d3": [
+    {
+      "benchmark": "GenVideo (DeMamba GenVideo-Val, Table 1)",
+      "metric": "AP",
+      "paper": "mAP=98.46",
+      "ours": "SynthScope mAP=98.95 / acc=95.68 / AUROC=98.23 \u00b7 official mAP=97.93 / AUROC=97.04",
+      "ours_synthscope": "mAP=98.95 / acc=95.68 / AUROC=98.23",
+      "ours_official": "mAP=97.93 / AUROC=97.04",
+      "status": "reproduced",
+      "note": "D3 protocol (--limit 1000: first 1000 clips per class per generator; AP with real as the positive class). SynthScope engine 98.95 AP (AUROC 98.23, balanced acc 95.68 at the refitted calibration; tag d3_genvideo, job 270428, after the GIF decode fix: WildScrape 96.33 vs paper 96.49, was 98.21 when GIFs decoded as black clips). Official D3 code end to end: 97.93 (tag d3_official_genvideo, job\u2026"
+    },
+    {
+      "benchmark": "EvalCrafter (Table 2, 14 generators, fake-only)",
+      "metric": "AP",
+      "paper": "mAP=98.87",
+      "ours": "SynthScope mAP=99.3 / acc=96.59 / AUROC=98.62 \u00b7 official mAP=98.7 / AUROC=97.81",
+      "ours_synthscope": "mAP=99.3 / acc=96.59 / AUROC=98.62",
+      "ours_official": "mAP=98.7 / AUROC=97.81",
+      "status": "reproduced",
+      "note": "D3 protocol, paired with the first 1000 GenVideo-Val MSR-VTT reals. SynthScope engine 99.30 (AUROC 98.62, acc 96.59; tag d3_evalcrafter, job 252292). Official D3 code: 98.70 (tag d3_official_evalcrafter, job 252293), every generator within 0.25 of the paper."
+    },
+    {
+      "benchmark": "VideoPhy (Table 3; 8 of 10 generators still downloadable)",
+      "metric": "AP",
+      "paper": "mAP=99.16",
+      "ours": "SynthScope mAP=99.45 / acc=95.19 / AUROC=98.09 \u00b7 official mAP=98.84 / AUROC=96.28",
+      "ours_synthscope": "mAP=99.45 / acc=95.19 / AUROC=98.09",
+      "ours_official": "mAP=98.84 / AUROC=96.28",
+      "status": "reproduced",
+      "note": "Only 8 of the 10 generators can still be downloaded (both CogVideoX sets are offline); the paper's values for those 8 average 99.22. SynthScope engine 99.45 (AUROC 98.09, acc 95.19; tag d3_videophy, job 252250). Official D3 code: 98.84 (tag d3_official_videophy, job 252251)."
+    },
+    {
+      "benchmark": "VidProM (Table 4; 4 of 6 generators, first 1000 clips each)",
+      "metric": "AP",
+      "paper": "mAP=88.46",
+      "ours": "SynthScope mAP=92.15 / acc=84.86 / AUROC=90.86 \u00b7 official mAP=84.91 / AUROC=82.83",
+      "ours_synthscope": "mAP=92.15 / acc=84.86 / AUROC=90.86",
+      "ours_official": "mAP=84.91 / AUROC=82.83",
+      "status": "reference",
+      "note": "Subsample: the first 1000 clips of tar part 1 for the 4 generators on Hugging Face (ModelScope, Pika, Text2Video-Zero, VideoCrafter2); OpenSora and StreamingT2V are not released there. The paper's values for those 4 average 84.95; the official D3 code gives 84.91 (MS 96.30, Pika 98.79, T2VZ 46.36, VC2 98.21; tag d3_official_vidprom, job 252291). SynthScope's engine gives 92.15 (T2VZ 71.28\u2026"
+    }
+  ],
+  "d3qe": [
+    {
+      "benchmark": "ARForensics (7 autoregressive generators, full test set)",
+      "metric": "accuracy / AP (mean over generators)",
+      "paper": "acc=82.11 / map=92.07",
+      "ours": "SynthScope mAP=91.73 / acc=79.83 / AUROC=91.49 \u00b7 official mAP=92.22 / acc=81.74 / AUROC=91.91",
+      "ours_synthscope": "mAP=91.73 / acc=79.83 / AUROC=91.49",
+      "ours_official": "mAP=92.22 / acc=81.74 / AUROC=91.91",
+      "status": "official",
+      "note": "Official checkpoint through SynthScope: 81.74 acc / 92.22 AP (AUROC 91.91) on all 84,000 images; LlamaGen 97.16/99.58, VAR 84.46/95.16, Infinity 63.06/80.26, Janus-Pro 92.39/97.85, RAR 91.70/97.88, Switti 74.23/88.71, Open-MAGVIT2 69.21/86.12, every generator within 1.1 pt acc (tag d3qe_arforensics, job 264795)."
+    },
+    {
+      "benchmark": "ForenSynths (paper's 7 GANs, cross-paradigm)",
+      "metric": "accuracy / AP (mean over generators)",
+      "paper": "acc=83.73 / map=92.23",
+      "ours": "SynthScope mAP=91.35 / acc=82.14 / AUROC=90.29 \u00b7 official mAP=92.23 / acc=83.45 / AUROC=90.65",
+      "ours_synthscope": "mAP=91.35 / acc=82.14 / AUROC=90.29",
+      "ours_official": "mAP=92.23 / acc=83.45 / AUROC=90.65",
+      "status": "reproduced",
+      "note": "Official checkpoint through SynthScope (bench_eval --dataset cnndetection --select the 7 GANs): 83.45 acc / 92.23 AP (AUROC 90.65); ProGAN 95.10, StyleGAN 76.21, StyleGAN2 75.08, BigGAN 86.07, CycleGAN 83.27, StarGAN 73.64, GauGAN 94.76, every GAN within 1.5 pt (tag d3qe_cnndetection, job 264795)."
+    },
+    {
+      "benchmark": "GenImage (paper's 6 diffusion subsets, cross-paradigm)",
+      "metric": "accuracy / AP (mean over generators)",
+      "paper": "acc=78.61 / map=89.6",
+      "ours": "SynthScope mAP=90.11 / acc=77.01 / AUROC=89.63 \u00b7 official mAP=90.94 / acc=79.44 / AUROC=90.49",
+      "ours_synthscope": "mAP=90.11 / acc=77.01 / AUROC=89.63",
+      "ours_official": "mAP=90.94 / acc=79.44 / AUROC=90.49",
+      "status": "reproduced",
+      "note": "Official checkpoint through SynthScope (bench_eval --dataset genimage_full --select the 6 subsets): 79.44 acc / 90.94 AP (AUROC 90.49), the mean within 0.9 pt; per subset the gaps are larger (ADM 63.67, -6.8; GLIDE 91.13; Midjourney 63.80; SD-v1.4 82.21; SD-v1.5 85.10; Wukong 90.73, +6.3), so the paper's GenImage test sample probably differs from ours (tag d3qe_genimage_full, job 264795)."
+    },
+    {
+      "benchmark": "SynthWildX (3 generators, images still online on X)",
+      "metric": "balanced accuracy",
+      "paper": "\u2014",
+      "ours": "mAP=49.3 / acc=49.58 / AUROC=45.47 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "mAP=49.3 / acc=49.58 / AUROC=45.47",
+      "status": "reference",
+      "note": "Official checkpoint through SynthScope: 49.58 (mAP 49.30, AUROC 45.47); fake recall 2-10% (tag d3qe_synthwildx, job 264796)."
+    },
+    {
+      "benchmark": "WildRF (Facebook, Reddit, Twitter test sets)",
+      "metric": "balanced accuracy",
+      "paper": "\u2014",
+      "ours": "mAP=63.65 / acc=53.03 / AUROC=63.89 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "mAP=63.65 / acc=53.03 / AUROC=63.89",
+      "status": "reference",
+      "note": "Official checkpoint through SynthScope: 53.03 (mAP 63.65, AUROC 63.89) (tag d3qe_wildrf, job 264796)."
+    },
+    {
+      "benchmark": "BFree-Online (viral images still online)",
+      "metric": "balanced accuracy",
+      "paper": "\u2014",
+      "ours": "mAP=68.77 / acc=47.03 / AUROC=64.0 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "mAP=68.77 / acc=47.03 / AUROC=64.0",
+      "status": "reference",
+      "note": "Official checkpoint through SynthScope: 47.03 (mAP 68.77, AUROC 64.00); fake recall 1.9% (tag d3qe_bfree_online, job 264796)."
+    },
+    {
+      "benchmark": "RealChain (7 generators, full data)",
+      "metric": "balanced accuracy",
+      "paper": "\u2014",
+      "ours": "mAP=47.24 / acc=49.49 / AUROC=43.49 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "mAP=47.24 / acc=49.49 / AUROC=43.49",
+      "status": "reference",
+      "note": "Official checkpoint through SynthScope: 49.49 (mAP 47.24, AUROC 43.49) (tag d3qe_realchain, job 264796)."
+    },
+    {
+      "benchmark": "EvalGEN (5 generators, MSCOCO val2017 reals)",
+      "metric": "balanced accuracy",
+      "paper": "\u2014",
+      "ours": "mAP=91.48 / acc=62.21 / AUROC=83.94 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "mAP=91.48 / acc=62.21 / AUROC=83.94",
+      "status": "reference",
+      "note": "Official checkpoint through SynthScope: 62.21 balanced acc (mAP 91.48, AUROC 83.94); mean fake recall 26.1% (tag d3qe_evalgen, job 264796)."
+    },
+    {
+      "benchmark": "RRDataset (original / transfer / redigital)",
+      "metric": "balanced accuracy",
+      "paper": "\u2014",
+      "ours": "mAP=59.25 / acc=54.95 / AUROC=55.11 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "mAP=59.25 / acc=54.95 / AUROC=55.11",
+      "status": "reference",
+      "note": "Official checkpoint through SynthScope: 54.95 (mAP 59.25, AUROC 55.11) (tag d3qe_rrdataset, job 264796)."
+    }
+  ],
+  "dda": [
+    {
+      "benchmark": "GenImage (1G + 7D, fakes JPEG q96)",
+      "metric": "accuracy (mean over subsets)",
+      "paper": "acc=91.7",
+      "ours": "SynthScope mAP=98.07 / acc=91.35 / AUROC=98.42 \u00b7 official mAP=97.74 / acc=89.37 / AUROC=98.21",
+      "ours_synthscope": "mAP=98.07 / acc=91.35 / AUROC=98.42",
+      "ours_official": "mAP=97.74 / acc=89.37 / AUROC=98.21",
+      "status": "reproduced",
+      "note": "Official checkpoint through SynthScope, fakes JPEG q96 (bench_eval --dataset genimage_full --jpeg-fakes 96): 89.37 +- 11.08 (mAP 97.74, AUROC 98.21), 2.3 pt below the paper; ADM 85.40, BigGAN 82.77, GLIDE 88.17, Midjourney 95.17, SD-v1.4 98.72, SD-v1.5 98.87, VQDM 67.03, Wukong 98.80. VQDM and BigGAN are the weak subsets. The same JPEG step reproduces AIGCDetect and ForenSynths exactly, so the\u2026"
+    },
+    {
+      "benchmark": "DRCT-2M (16D)",
+      "metric": "accuracy (mean over subsets)",
+      "paper": "acc=98.1",
+      "ours": "",
+      "ours_synthscope": "",
+      "ours_official": "",
+      "status": "missing",
+      "note": "DRCT-2M is not in SynthScope yet."
+    },
+    {
+      "benchmark": "DDA-COCO (5D)",
+      "metric": "accuracy (mean over subsets)",
+      "paper": "acc=92.2",
+      "ours": "",
+      "ours_synthscope": "",
+      "ours_official": "",
+      "status": "missing",
+      "note": "DDA-COCO is not in SynthScope yet."
+    },
+    {
+      "benchmark": "EvalGEN (3D + 2AR, fake-only accuracy)",
+      "metric": "accuracy on the fakes (mean over generators)",
+      "paper": "acc=97.2",
+      "ours": "SynthScope mAP=99.89 / acc=96.79 / AUROC=99.76 \u00b7 official mAP=99.93 / acc=96.86 / AUROC=99.85",
+      "ours_synthscope": "mAP=99.89 / acc=96.79 / AUROC=99.76",
+      "ours_official": "mAP=99.93 / acc=96.86 / AUROC=99.85",
+      "status": "reproduced",
+      "note": "Official checkpoint through SynthScope: mean fake accuracy 96.86 +- 4.62 on all 55,298 fakes (Flux 88.68, GoT 99.14, Infinity 97.73, NOVA 99.53, OmniGen 99.20), the paper's metric. With the MSCOCO val2017 reals (real acc 98.98): balanced acc 97.92, mAP 99.93, AUROC 99.85 (tag dda_evalgen, job 264311)."
+    },
+    {
+      "benchmark": "Synthbuster (9D)",
+      "metric": "accuracy (mean over subsets)",
+      "paper": "acc=90.1",
+      "ours": "",
+      "ours_synthscope": "",
+      "ours_official": "",
+      "status": "missing",
+      "note": "Not run yet: the RAISE-1k reals are a separate download."
+    },
+    {
+      "benchmark": "ForenSynths (paper: 11G; all 13 CNNDetection test sets match, fakes JPEG q96)",
+      "metric": "accuracy (mean over subsets)",
+      "paper": "acc=81.4",
+      "ours": "SynthScope mAP=92.8 / acc=80.79 / AUROC=93.7 \u00b7 official mAP=91.13 / acc=81.43 / AUROC=92.11",
+      "ours_synthscope": "mAP=92.8 / acc=80.79 / AUROC=93.7",
+      "ours_official": "mAP=91.13 / acc=81.43 / AUROC=92.11",
+      "status": "reproduced",
+      "note": "Official checkpoint through SynthScope, fakes JPEG q96: 81.43 +- 13.84 (mAP 91.13, AUROC 92.11) over all 13 CNNDetection test generators, matching the paper's 81.4 +- 13.9, so the paper's '11G' most likely covers the same 13 sets. Our guess of the 11 UnivFD GAN subsets (without StyleGAN2 and WhichFaceIsReal) gives 83.30 +- 11.51 instead. Without the JPEG step: 79.71 (tags\u2026"
+    },
+    {
+      "benchmark": "AIGCDetectBenchmark (7G + 10D, fakes JPEG q96)",
+      "metric": "accuracy (mean over subsets)",
+      "paper": "acc=87.8",
+      "ours": "SynthScope mAP=96.93 / acc=89.58 / AUROC=96.95 \u00b7 official mAP=96.35 / acc=87.84 / AUROC=96.65",
+      "ours_synthscope": "mAP=96.93 / acc=89.58 / AUROC=96.95",
+      "ours_official": "mAP=96.35 / acc=87.84 / AUROC=96.65",
+      "status": "reproduced",
+      "note": "Official checkpoint through SynthScope, fakes JPEG q96: 87.84 +- 12.56 (mAP 96.35, AUROC 96.65) over all 17 generators, full test data, matching the paper's 87.8 +- 12.6. Without the JPEG step: 85.35 (tags dda_aigcdetect_jpeg96, dda_aigcdetect, job 264312)."
+    },
+    {
+      "benchmark": "Chameleon",
+      "metric": "accuracy",
+      "paper": "acc=82.4",
+      "ours": "",
+      "ours_synthscope": "",
+      "ours_official": "",
+      "status": "missing",
+      "note": "Chameleon is released by email request only."
+    },
+    {
+      "benchmark": "SynthWildX (3D, images still online on X)",
+      "metric": "balanced accuracy (mean over subsets)",
+      "paper": "acc=90.9",
+      "ours": "SynthScope mAP=96.99 / acc=88.0 / AUROC=96.88 \u00b7 official mAP=96.47 / acc=90.8 / AUROC=96.4",
+      "ours_synthscope": "mAP=96.99 / acc=88.0 / AUROC=96.88",
+      "ours_official": "mAP=96.47 / acc=90.8 / AUROC=96.4",
+      "status": "official",
+      "note": "Official checkpoint through SynthScope: 90.80 +- 3.13 (mAP 96.47, AUROC 96.40) on the 1713 of 2000 images still online (413 real; DALL-E 3 92.28, Firefly 87.21, Midjourney v5 92.92) (tag dda_synthwildx, job 264310)."
+    },
+    {
+      "benchmark": "WildRF (Facebook, Reddit, Twitter test sets)",
+      "metric": "balanced accuracy (mean over subsets)",
+      "paper": "acc=90.3",
+      "ours": "SynthScope mAP=97.83 / acc=90.56 / AUROC=97.62 \u00b7 official mAP=96.76 / acc=90.2 / AUROC=96.14",
+      "ours_synthscope": "mAP=97.83 / acc=90.56 / AUROC=97.62",
+      "ours_official": "mAP=96.76 / acc=90.2 / AUROC=96.14",
+      "status": "reproduced",
+      "note": "Official checkpoint through SynthScope: 90.20 +- 3.45 (mAP 96.76, AUROC 96.14) on the full test split, 1251 real / 1252 fake (Facebook 93.13, Reddit 86.40, Twitter 91.07) (tag dda_wildrf, job 264310)."
+    },
+    {
+      "benchmark": "BFree-Online (viral images still online)",
+      "metric": "balanced accuracy",
+      "paper": "acc=95.1",
+      "ours": "SynthScope mAP=99.41 / acc=94.05 / AUROC=98.82 \u00b7 official mAP=99.41 / acc=94.98 / AUROC=98.86",
+      "ours_synthscope": "mAP=99.41 / acc=94.05 / AUROC=98.82",
+      "ours_official": "mAP=99.41 / acc=94.98 / AUROC=98.86",
+      "status": "reference",
+      "note": "Official checkpoint through SynthScope: 94.98 (mAP 99.41, AUROC 98.86; real acc 96.65, fake acc 93.31) on the 807 of 1111 listed images still online (269 real / 538 fake), so not the paper's full set (tag dda_bfree_online, job 264310)."
+    },
+    {
+      "benchmark": "RealChain (7 generators, full data)",
+      "metric": "balanced accuracy",
+      "paper": "\u2014",
+      "ours": "SynthScope mAP=74.72 / acc=66.76 / AUROC=72.79 \u00b7 official mAP=76.46 / acc=67.23 / AUROC=74.97",
+      "ours_synthscope": "mAP=74.72 / acc=66.76 / AUROC=72.79",
+      "ours_official": "mAP=76.46 / acc=67.23 / AUROC=74.97",
+      "status": "reference",
+      "note": "Official checkpoint through SynthScope: 67.23 (mAP 76.46, AUROC 74.97); Flux1 58.60, Hunyuan3 59.80, NanoBanana 57.55, QwenImage 74.60, SDv3.5 70.05, Seedream4 75.00, i2i 75.00 (tag dda_realchain, job 264323)."
+    },
+    {
+      "benchmark": "RRDataset (original / transfer / redigital)",
+      "metric": "balanced accuracy",
+      "paper": "\u2014",
+      "ours": "SynthScope mAP=85.81 / acc=77.19 / AUROC=83.1 \u00b7 official mAP=85.18 / acc=75.99 / AUROC=81.74",
+      "ours_synthscope": "mAP=85.81 / acc=77.19 / AUROC=83.1",
+      "ours_official": "mAP=85.18 / acc=75.99 / AUROC=81.74",
+      "status": "reference",
+      "note": "Official checkpoint through SynthScope: 75.99 (mAP 85.18, AUROC 81.74); original 91.84, transfer 73.26, redigital 62.88 (tag dda_rrdataset, job 264323)."
+    }
+  ],
+  "effort": [
+    {
+      "benchmark": "GenImage (8 subsets)",
+      "metric": "accuracy at 0.5, mean over subsets",
+      "paper": "acc=91.1",
+      "ours": "mAP=99.37 / acc=89.83 / AUROC=99.48 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "mAP=99.37 / acc=89.83 / AUROC=99.48",
+      "status": "official",
+      "note": "89.83 (mAP 99.37) with the official checkpoint and DeepfakeBench's test transform (tag effort_genimage_full, job 269039)."
+    },
+    {
+      "benchmark": "UniversalFakeDetect (ProGAN-trained, 19 subsets)",
+      "metric": "mAP and mean accuracy at 0.5, mean over the 19 subsets",
+      "paper": "map=99.41 / acc=95.19",
+      "ours": "mAP=99.2 / acc=94.81 / AUROC=99.04",
+      "ours_synthscope": "mAP=99.2 / acc=94.81 / AUROC=99.04",
+      "ours_official": "",
+      "status": "reproduced",
+      "note": "Not served (CC BY-NC weights, trained in SynthScope): the official UniversalFakeDetect_Benchmark recipe (experiments/image/effort_ufd.sh, ProGAN 20 classes, 24000 iterations, job 276492), iteration 18000 (the official selection): mAP 99.20 / mAcc 94.81 over the 19 subsets (AUROC 99.04); every subset's accuracy is within 1.7 pt and its AP within 2.5 pt of the paper (bench_eval.py --model-config\u2026"
+    },
+    {
+      "benchmark": "SynthWildX",
+      "metric": "balanced accuracy",
+      "paper": "\u2014",
+      "ours": "mAP=61.2 / acc=56.69 / AUROC=63.57 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "mAP=61.2 / acc=56.69 / AUROC=63.57",
+      "status": "reference",
+      "note": "56.69 (mAP 61.20)."
+    },
+    {
+      "benchmark": "WildRF",
+      "metric": "balanced accuracy",
+      "paper": "\u2014",
+      "ours": "mAP=81.11 / acc=71.36 / AUROC=78.64 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "mAP=81.11 / acc=71.36 / AUROC=78.64",
+      "status": "reference",
+      "note": "71.36 (mAP 81.11)."
+    },
+    {
+      "benchmark": "BFree-Online",
+      "metric": "balanced accuracy",
+      "paper": "\u2014",
+      "ours": "mAP=96.45 / acc=67.75 / AUROC=94.79 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "mAP=96.45 / acc=67.75 / AUROC=94.79",
+      "status": "reference",
+      "note": "67.75 (mAP 96.45)."
+    },
+    {
+      "benchmark": "EvalGEN",
+      "metric": "balanced accuracy",
+      "paper": "\u2014",
+      "ours": "mAP=99.55 / acc=92.16 / AUROC=99.16 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "mAP=99.55 / acc=92.16 / AUROC=99.16",
+      "status": "reference",
+      "note": "92.16 (mAP 99.55)."
+    },
+    {
+      "benchmark": "RealChain",
+      "metric": "balanced accuracy",
+      "paper": "\u2014",
+      "ours": "mAP=60.38 / acc=50.56 / AUROC=64.22 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "mAP=60.38 / acc=50.56 / AUROC=64.22",
+      "status": "reference",
+      "note": "50.56 (mAP 60.38)."
+    },
+    {
+      "benchmark": "RRDataset",
+      "metric": "balanced accuracy",
+      "paper": "\u2014",
+      "ours": "mAP=69.78 / acc=64.59 / AUROC=68.6 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "mAP=69.78 / acc=64.59 / AUROC=68.6",
+      "status": "reference",
+      "note": "64.59 (mAP 69.78)."
+    }
+  ],
+  "fakevlm": [
+    {
+      "benchmark": "14 held-out benchmarks, subsampled (L = ceil(500 / generators)), GenImage left out (in-distribution), vs Veritas++, Align, Don't Blend and 27 detectors on identical images",
+      "metric": "balanced accuracy (mean over generators) and AUROC of the verdict-token logit gap, unweighted mean over the 14 subsets",
+      "paper": "\u2014",
+      "ours": "acc=84.15 / AUROC=91.16 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "acc=84.15 / AUROC=91.16",
+      "status": "reference",
+      "note": "Subsampled, official weights, greedy: mean of the 14 held-out accuracies 84.15, AUROC 91.16 (subset_means.fakevlm.held_out). 'Held-out' = not known to be in FakeClue; overlap was not checked beyond GenImage. 2nd of 28 on UFD-8 (97.02), DiTFake (99.30) and ARForensics (97.92); weak in the wild because real accuracy drops: SynthWildX 65.46 (real 32.93), WildRF 64.11 (real 33.41). JPEG95: DiTFake\u2026"
+    },
+    {
+      "benchmark": "15 held benchmarks, subsampled (L = ceil(500 / generators)), including the in-distribution GenImage, vs Veritas++, Align, Don't Blend and 27 detectors on identical images",
+      "metric": "balanced accuracy (mean over generators) and AUROC of the verdict-token logit gap, unweighted mean over the 15 subsets",
+      "paper": "\u2014",
+      "ours": "acc=85.19 / AUROC=91.74 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "acc=85.19 / AUROC=91.74",
+      "status": "reference",
+      "note": "Subsampled, official weights, greedy, 1 unparsed, 0 unscored; mean of the 15 accuracies 85.19, AUROC 91.74 (Veritas++ 84.70 / 91.33, Align, Don't Blend 76.58 / 84.11). GenImage (99.70 acc, 1st of 28) is IN-DISTRIBUTION for FakeVLM, so the held-out mean of the other 14 (84.15 / 91.16) is the fair number."
+    },
+    {
+      "benchmark": "FakeClue test set (the authors' benchmark)",
+      "metric": "the paper's metric (not compared: benchmark not held)",
+      "paper": "\u2014",
+      "ours": "",
+      "ours_synthscope": "",
+      "ours_official": "",
+      "status": "missing",
+      "note": "Not held (test images not downloaded), so there is no comparable number and no reproduction claim."
+    },
+    {
+      "benchmark": "LOKI",
+      "metric": "the paper's metric (not compared: benchmark not held)",
+      "paper": "\u2014",
+      "ours": "",
+      "ours_synthscope": "",
+      "ours_official": "",
+      "status": "missing",
+      "note": "Not held (not downloaded), so there is no comparable number."
+    },
+    {
+      "benchmark": "DMimage",
+      "metric": "the paper's metric (not compared: benchmark not held)",
+      "paper": "\u2014",
+      "ours": "",
+      "ours_synthscope": "",
+      "ours_official": "",
+      "status": "missing",
+      "note": "Not held (not downloaded), so there is no comparable number."
+    },
+    {
+      "benchmark": "DD-VQA (deepfake-face VQA)",
+      "metric": "the paper's metric (not compared: benchmark not held)",
+      "paper": "\u2014",
+      "ours": "",
+      "ours_synthscope": "",
+      "ours_official": "",
+      "status": "missing",
+      "note": "Not held (not downloaded; face manipulation VQA), so there is no comparable number."
+    },
+    {
+      "benchmark": "FaceForensics++ (FF++)",
+      "metric": "the paper's metric (not compared: benchmark not held)",
+      "paper": "\u2014",
+      "ours": "",
+      "ours_synthscope": "",
+      "ours_official": "",
+      "status": "missing",
+      "note": "Not held (not downloaded; face manipulation, not full-image generation), so there is no comparable number."
+    }
+  ],
+  "fat_former": [
+    {
+      "benchmark": "GANs dataset \u2014 8 GANs (4-class ProGAN supervision) \u2014 HEADLINE",
+      "metric": "acc and AP (mean ACCM / APM)",
+      "paper": "map=99.7 / acc=98.4",
+      "ours": "SynthScope mAP=99.56 / acc=97.29 / AUROC=99.42 \u00b7 official mAP=99.7 / acc=98.39",
+      "ours_synthscope": "mAP=99.56 / acc=97.29 / AUROC=99.42",
+      "ours_official": "mAP=99.7 / acc=98.39",
+      "status": "reproduced",
+      "note": "SynthScope class + official weights = 99.70 mAP / 98.39 acc \u2014 EXACT match to paper 99.7/98.4. Loading verified clean (num_vit_adapter=3)."
+    },
+    {
+      "benchmark": "GANs dataset \u2014 8 GANs (2-class ProGAN supervision)",
+      "metric": "acc and AP (mean ACCM / APM)",
+      "paper": "map=99.2 / acc=95.8",
+      "ours": "",
+      "ours_synthscope": "",
+      "ours_official": "",
+      "status": "missing",
+      "note": "Not evaluated: only the 4-class official checkpoint is available; reproducing the 2-class row needs a from-scratch 2-class ProGAN training run (4-GPU, the paper recipe). Not attempted in this campaign (the 4-class headline already matches exactly)."
+    },
+    {
+      "benchmark": "Diffusion-model (DMs) dataset \u2014 10 subsets (4-class ProGAN supervision)",
+      "metric": "acc and AP (mean ACCM / APM)",
+      "paper": "map=98.8 / acc=95.0",
+      "ours": "SynthScope mAP=98.88 / acc=92.09 / AUROC=98.67 \u00b7 official mAP=98.6 / acc=93.72",
+      "ours_synthscope": "mAP=98.88 / acc=92.09 / AUROC=98.67",
+      "ours_official": "mAP=98.6 / acc=93.72",
+      "status": "official",
+      "note": "SynthScope evaluated the 8 UniversalFakeDetect DM subsets (dalle, glide x3, guided, ldm x3) = 98.60 mAP / 93.72 acc. The paper's 10-subset table additionally includes PNDM + VQ-Diffusion (both 99.8-100 AP in the paper), which SynthScope's UFD-8 run omits, so our 8-subset mean is not directly comparable to the paper's 10-subset 98.8."
+    }
+  ],
+  "ltf": [
+    {
+      "benchmark": "GenImage (8 subsets, full official val, 100,000 images)",
+      "metric": "accuracy at 0.5, mean over subsets",
+      "paper": "acc=98.4 / ap=99.86 / auc=99.89",
+      "ours": "mAP=99.86 / acc=98.36 / AUROC=99.88 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "mAP=99.86 / acc=98.36 / AUROC=99.88",
+      "status": "official",
+      "note": "98.36 mAcc (real 97.62, fake 99.10, AUROC 99.88, AP 99.86) on the full official val, every subset within 0.10 pt of Table 1; the official ltf_ref code and SynthScope agree exactly on the 33k GenImage_full/test set (98.38). Corrected tiling. Tags ltf_synthscope_genimage_val100k, ltf_official_genimage8."
+    }
+  ],
+  "mirror": [
+    {
+      "benchmark": "AIGCDetectBenchmark (17 subsets, full data)",
+      "metric": "balanced accuracy at 0.5 (mean over subsets)",
+      "paper": "acc=97.3",
+      "ours": "mAP=99.49 / acc=97.39 / AUROC=99.51 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "mAP=99.49 / acc=97.39 / AUROC=99.51",
+      "status": "official",
+      "note": "Released checkpoint through SynthScope: 97.39 (mAP 99.49, AUROC 99.51), +0.09. Weakest: cyclegan 83.65, whichfaceisreal 87.10, stargan 93.67 (tag mirror_aigcdetect, job 279555)."
+    },
+    {
+      "benchmark": "GenImage (8 subsets, full val)",
+      "metric": "balanced accuracy at 0.5 (mean over subsets)",
+      "paper": "acc=99.8",
+      "ours": "mAP=100.0 / acc=99.78 / AUROC=100.0 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "mAP=100.0 / acc=99.78 / AUROC=100.0",
+      "status": "official",
+      "note": "99.78 (mAP 100.00, AUROC 100.00) on the full val split (100k images), -0.02; the test release gives 99.79 (tags mirror_genimage_val100k, mirror_genimage_full, jobs 279552, 279553)."
+    },
+    {
+      "benchmark": "UnivFakeDetect (official code's 13-subset UnivFD list)",
+      "metric": "balanced accuracy at 0.5 (mean over subsets)",
+      "paper": "acc=92.4",
+      "ours": "mAP=97.04 / acc=92.44 / AUROC=97.24 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "mAP=97.04 / acc=92.44 / AUROC=97.24",
+      "status": "official",
+      "note": "92.44 (mAP 97.04, AUROC 97.24) on the official code's UnivFD list (13 subsets), +0.04. The paper's Table 7 list (12 subsets, no deepfake) gives 93.81 and the official ojha list (12) gives 95.03. Weak: seeingdark 61.39, deepfake 76.09 (tags mirror_ufd_diffusion8, mirror_ufd_cnndet5, job 279550)."
+    },
+    {
+      "benchmark": "Synthbuster (9 generators vs 5000 MSCOCO reals)",
+      "metric": "balanced accuracy at 0.5 (mean over subsets)",
+      "paper": "acc=99.2",
+      "ours": "mAP=99.92 / acc=99.28 / AUROC=99.96 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "mAP=99.92 / acc=99.28 / AUROC=99.96",
+      "status": "official",
+      "note": "99.28 (mAP 99.92, AUROC 99.96) with the official extension-based JPEG-q96 rule, +0.08 (firefly is 1000 JPEGs named .png: 94.29 under the official rule, 95.64 under the served decoded-format rule, which gives a mean of 99.43). Fakes-only set scored against the MSCOCO val2017 reals as in the paper (tags mirror_synthbuster_coco, mirror_synthbuster_coco_firefly_extrule, job 279527). The unmodified\u2026"
+    },
+    {
+      "benchmark": "EvalGEN (5 generators vs MSCOCO reals)",
+      "metric": "balanced accuracy at 0.5 (mean over subsets)",
+      "paper": "acc=99.8",
+      "ours": "mAP=100.0 / acc=99.85 / AUROC=99.99 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "mAP=100.0 / acc=99.85 / AUROC=99.99",
+      "status": "official",
+      "note": "99.85 (mAP 100.00, AUROC 99.99), +0.05 (tag mirror_evalgen, job 279551)."
+    },
+    {
+      "benchmark": "DRCT-2M",
+      "metric": "balanced accuracy at 0.5 (mean over subsets)",
+      "paper": "acc=93.0",
+      "ours": "",
+      "ours_synthscope": "",
+      "ours_official": "",
+      "status": "missing",
+      "note": "DRCT-2M is not in SynthScope."
+    },
+    {
+      "benchmark": "Chameleon",
+      "metric": "balanced accuracy at 0.5 (mean over subsets)",
+      "paper": "acc=94.6",
+      "ours": "",
+      "ours_synthscope": "",
+      "ours_official": "",
+      "status": "missing",
+      "note": "Chameleon is available by request only; not held."
+    },
+    {
+      "benchmark": "SynthWildX (3 generators, images on X)",
+      "metric": "balanced accuracy at 0.5 (mean over subsets)",
+      "paper": "acc=95.1",
+      "ours": "mAP=97.71 / acc=95.08 / AUROC=98.33 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "mAP=97.71 / acc=95.08 / AUROC=98.33",
+      "status": "official",
+      "note": "95.08 (mAP 97.71, AUROC 98.33), -0.02, on the 1713 of 2000 images still online. The unmodified official inference.py gives the same B.Acc on every subset (dalle3 97.44, firefly 90.21, midjourney_v5 97.59; tag mirror_synthwildx, job 279513)."
+    },
+    {
+      "benchmark": "WildRF (Facebook, Reddit, Twitter)",
+      "metric": "balanced accuracy at 0.5 (mean over subsets)",
+      "paper": "acc=97.8",
+      "ours": "mAP=99.8 / acc=97.88 / AUROC=99.74 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "mAP=99.8 / acc=97.88 / AUROC=99.74",
+      "status": "official",
+      "note": "97.88 (mAP 99.80, AUROC 99.74), +0.08, on the official file set (without the 262 .jfif files its loader skips); all files 97.86. The official inference.py gives the same B.Acc on every subset (facebook 97.50, reddit 97.53, twitter 98.60; tags mirror_wildrf_nojfif, mirror_wildrf, job 279513)."
+    },
+    {
+      "benchmark": "AIGIBench (SocialRF + CommunityAI)",
+      "metric": "balanced accuracy at 0.5 (mean over subsets)",
+      "paper": "acc=94.9",
+      "ours": "mAP=98.06 / acc=94.98 / AUROC=98.66 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "mAP=98.06 / acc=94.98 / AUROC=98.66",
+      "status": "official",
+      "note": "94.98 (mAP 98.06, AUROC 98.66), +0.08 (SocialRF 93.08, CommunityAI 96.89; tag mirror_aigibench, job 279554)."
+    },
+    {
+      "benchmark": "CO-SPY in-the-wild (fake accuracy)",
+      "metric": "fake accuracy",
+      "paper": "acc=97.4",
+      "ours": "",
+      "ours_synthscope": "",
+      "ours_official": "",
+      "status": "missing",
+      "note": "The in-the-wild part of CO-SPY is not held (SynthScope's cospy loader is the synthetic Co-Spy-Bench)."
+    },
+    {
+      "benchmark": "RRDataset (pooled folder)",
+      "metric": "balanced accuracy at 0.5 (pooled folder)",
+      "paper": "acc=88.3",
+      "ours": "mAP=93.86 / acc=86.91 / AUROC=91.98 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "mAP=93.86 / acc=86.91 / AUROC=91.98",
+      "status": "below",
+      "note": "86.91 (mAP 93.86 and AUROC 91.98 are means of the 3 scenarios), -1.39: original 98.06, transfer 88.38, redigital 74.30 (fake acc 53.20). Pooled B.Acc and the 3-scenario mean agree because the per-scenario class counts are nearly equal (8500/8499/8500). The causes are unresolved: a dataset copy or split difference, or a checkpoint difference (tag mirror_rrdataset, job 279554)."
+    },
+    {
+      "benchmark": "BFree-Online (viral images still online)",
+      "metric": "balanced accuracy at 0.5 (pooled folder)",
+      "paper": "acc=97.6",
+      "ours": "mAP=99.78 / acc=97.4 / AUROC=99.5 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "mAP=99.78 / acc=97.4 / AUROC=99.5",
+      "status": "official",
+      "note": "97.40 (mAP 99.78, AUROC 99.50), -0.20, on the 807 of about 1400 images still online (real acc 98.14, fake acc 96.65; tag mirror_bfree_online, job 279513). The unmodified official inference.py (job 279857; 279825 was a cancelled duplicate) gives the same numbers: B.Acc 97.40 (real 98.14, fake 96.65, AP 99.78, AUROC 99.50)."
+    },
+    {
+      "benchmark": "Human-AIGI (fake accuracy)",
+      "metric": "fake accuracy",
+      "paper": "\u2014",
+      "ours": "",
+      "ours_synthscope": "",
+      "ours_official": "",
+      "status": "missing",
+      "note": "Human-AIGI is not in SynthScope (not released); the README table has no value for it."
+    },
+    {
+      "benchmark": "RealChain (7 generators, full data)",
+      "metric": "balanced accuracy at 0.5 (mean over subsets)",
+      "paper": "\u2014",
+      "ours": "mAP=91.76 / acc=81.71 / AUROC=89.96 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "mAP=91.76 / acc=81.71 / AUROC=89.96",
+      "status": "reference",
+      "note": "81.71 (mAP 91.76, AUROC 89.96); Flux1 96.60, Hunyuan3 90.90, QwenImage 90.50, SDv3.5 80.05, NanoBanana 78.75, Seedream4 69.25, i2i 65.90 (tag mirror_realchain, job 279513)."
+    }
+  ],
+  "moejepa": [
+    {
+      "benchmark": "SID-Set (test, 3-way, Table 1)",
+      "metric": "3-way accuracy (overall) / macro F1",
+      "paper": "acc=95.54",
+      "ours": "mAP=99.47 / acc=96.37 / AUROC=99.41 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "mAP=99.47 / acc=96.37 / AUROC=99.41",
+      "status": "official",
+      "note": "96.37 accuracy / 96.37 macro F1 with the official checkpoint in bf16 as the official test (fp32: 96.38): Real 94.59/94.62, Fully synthetic 99.95/99.74, Tampered 94.58/94.74 (tag moejepa_sidset_3way, job 270455). Binary (1 - P(real)): mAP 99.47, AUROC 99.41, balanced acc 95.96 (tag moejepa_sidset)."
+    },
+    {
+      "benchmark": "RRDataset (Table 2, GenImage-pretrained + RRDataset-finetuned model)",
+      "metric": "accuracy",
+      "paper": "acc=84.11",
+      "ours": "",
+      "ours_synthscope": "",
+      "ours_official": "",
+      "status": "missing",
+      "note": "That checkpoint is not released. The released SID-Set model gives 59.67 balanced acc (mAP 65.09) on the RRDataset test set: a different model, shown under RRDataset (released SID-Set model)."
+    },
+    {
+      "benchmark": "RRDataset (released SID-Set model)",
+      "metric": "balanced accuracy",
+      "paper": "\u2014",
+      "ours": "mAP=65.09 / acc=59.67 / AUROC=64.17 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "mAP=65.09 / acc=59.67 / AUROC=64.17",
+      "status": "reference",
+      "note": "59.67 (mAP 65.09): original 72.38, transfer 55.83, re-digitized 50.79."
+    },
+    {
+      "benchmark": "SynthWildX",
+      "metric": "balanced accuracy",
+      "paper": "\u2014",
+      "ours": "mAP=83.81 / acc=73.66 / AUROC=80.35 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "mAP=83.81 / acc=73.66 / AUROC=80.35",
+      "status": "reference",
+      "note": "73.66 (mAP 83.81)."
+    },
+    {
+      "benchmark": "WildRF",
+      "metric": "balanced accuracy",
+      "paper": "\u2014",
+      "ours": "mAP=77.06 / acc=68.19 / AUROC=73.5 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "mAP=77.06 / acc=68.19 / AUROC=73.5",
+      "status": "reference",
+      "note": "68.19 (mAP 77.06)."
+    },
+    {
+      "benchmark": "BFree-Online",
+      "metric": "balanced accuracy",
+      "paper": "\u2014",
+      "ours": "mAP=91.79 / acc=57.99 / AUROC=85.22 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "mAP=91.79 / acc=57.99 / AUROC=85.22",
+      "status": "reference",
+      "note": "57.99 (mAP 91.79)."
+    },
+    {
+      "benchmark": "EvalGEN",
+      "metric": "balanced accuracy",
+      "paper": "\u2014",
+      "ours": "mAP=92.77 / acc=70.85 / AUROC=86.43 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "mAP=92.77 / acc=70.85 / AUROC=86.43",
+      "status": "reference",
+      "note": "70.85 balanced with MSCOCO reals (mAP 92.77); mean fake accuracy 90.76."
+    },
+    {
+      "benchmark": "RealChain",
+      "metric": "balanced accuracy",
+      "paper": "\u2014",
+      "ours": "mAP=71.74 / acc=66.39 / AUROC=73.22 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "mAP=71.74 / acc=66.39 / AUROC=73.22",
+      "status": "reference",
+      "note": "66.39 (mAP 71.74)."
+    }
+  ],
+  "npr": [
+    {
+      "benchmark": "Table 1 \u2014 ForenSynths / Cross-GAN-Sources (8 GANs) \u2014 HEADLINE",
+      "metric": "AP (and acc@0.5)",
+      "paper": "map=96.1 / acc=92.5",
+      "ours": "SynthScope mAP=93.83 / acc=84.09 / AUROC=94.94 \u00b7 official mAP=94.22 / acc=92.3",
+      "ours_synthscope": "mAP=93.83 / acc=84.09 / AUROC=94.94",
+      "ours_official": "mAP=94.22 / acc=92.3",
+      "status": "official",
+      "note": "NPR.pth (the served npr.pth) on the 8 GANs: 94.22 mAP / 92.30 acc (job 265808). The earlier registry default, model_epoch_last_3090.pth, gives 92.81 / 91.83 (npr_official3090_forensynths8)."
+    },
+    {
+      "benchmark": "Table 2 \u2014 GANGen-Detection / Self-Synthesis 9 GANs",
+      "metric": "AP (and acc@0.5)",
+      "paper": "map=96.6 / acc=93.2",
+      "ours": "mAP=96.49 / acc=94.81 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "mAP=96.49 / acc=94.81",
+      "status": "official",
+      "note": "n/a \u2014 96.49 vs paper 96.6 (\u2248match). NOTE this benchmark works with the same model_epoch_last_3090.pth checkpoint because it is robust at native res; the Table-1 gap is specific to the GAN sets that the wrong checkpoint mis-scores. Without --native-res the GANGen mAP collapses to ~65 (resize injects NPR's own up-sampling artifact; SynthScope npr README L82-89)."
+    },
+    {
+      "benchmark": "Table 3 \u2014 DiffusionForensics / DIRE",
+      "metric": "AP (and acc@0.5)",
+      "paper": "map=99.8 / acc=95.3",
+      "ours": "mAP=99.4 / acc=95.03 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "mAP=99.4 / acc=95.03",
+      "status": "official",
+      "note": "n/a \u2014 99.40 vs paper 99.8 (\u2248match)."
+    },
+    {
+      "benchmark": "Table 4 \u2014 UniversalFakeDetect / Ojha",
+      "metric": "AP (and acc@0.5)",
+      "paper": "acc=95.2",
+      "ours": "SynthScope mAP=97.49 / acc=88.91 / AUROC=97.23 \u00b7 official mAP=97.16 / acc=94.57",
+      "ours_synthscope": "mAP=97.49 / acc=88.91 / AUROC=97.23",
+      "ours_official": "mAP=97.16 / acc=94.57",
+      "status": "official",
+      "note": "n/a \u2014 NPR.pth (the served npr.pth) gives 97.16 mAP / 94.57 acc, close to paper acc 95.2; model_epoch_last_3090.pth gives 96.69 / 93.94 (npr_official_ufd, npr_official3090_ufd)."
+    },
+    {
+      "benchmark": "Table 5 \u2014 Diffusion1kStep / Self-Synthesis Diffusion (1000 steps)",
+      "metric": "AP (and acc@0.5)",
+      "paper": "acc=80.1",
+      "ours": "mAP=83.47 / acc=79.13 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "mAP=83.47 / acc=79.13",
+      "status": "official",
+      "note": "n/a \u2014 83.47 mAP / 79.13 acc \u2248 paper acc 80.1."
+    }
+  ],
+  "ns_net": [
+    {
+      "benchmark": "UniversalFakeDetect (paper Table III, 8 diffusion / guided subsets)",
+      "metric": "mean over the 8 subsets of accuracy (R.Acc + F.Acc)/2 at 0.5, and of AP; 1000 real + 1000 fake per subset",
+      "paper": "acc=98.5 / map=99.9",
+      "ours": "mAP=99.86 / acc=98.46 / AUROC=99.81 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "mAP=99.86 / acc=98.46 / AUROC=99.81",
+      "status": "official",
+      "note": "98.46 acc / 99.86 AP / 99.81 AUROC; R.Acc 99.90, F.Acc 97.03 (paper 99.9 / 97.0 / 98.5 / 99.9); every one of the 8 subsets within 0.3 (F.Acc diff: guided +0.10, glide_50_27 +0.20, glide_100_10 -0.20, glide_100_27 -0.30, LDM / DALL-E +0.00). The official code (crc32 shuffle, PIL BLIP, batch 32) gives the same per-image probabilities as SynthScope on the whole set (max |diff| 0.0 over 16,000\u2026"
+    },
+    {
+      "benchmark": "AIGCDetectBenchmark (paper Tables I/II, 17 columns incl. Deepfake)",
+      "metric": "Table I mAcc = mean over 18 columns (R.Acc + 17 F.Acc); Table II mAP = mean AP over the 17 columns; threshold 0.5",
+      "paper": "acc=93.2 / map=99.2",
+      "ours": "mAP=99.19 / acc=93.17 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "mAP=99.19 / acc=93.17",
+      "status": "official",
+      "note": "93.17 mAcc (18 columns) / 99.19 mAP; R.Acc 97.75 (17 columns incl. Deepfake; 97.67 over the 16 AIGCDetect folders; paper 97.7). Every F.Acc within 0.9 (largest: Midjourney -0.83, Deepfake +0.67) and every AP within 1 point except ADM, 98.04 vs the paper's 100.0: the authors' own log_test.log (official repo) reports ADM AP 97.9, so that paper cell disagrees with their log, not with SynthScope.\u2026"
+    },
+    {
+      "benchmark": "AIGIBench (paper Table IV, 15 of the 25 test subsets)",
+      "metric": "Table IV Average = mean over Real + 15 F.Acc columns; threshold 0.5",
+      "paper": "acc=87.0",
+      "ours": "acc=87.03 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "acc=87.03",
+      "status": "official",
+      "note": "87.03 Average (paper 87.0), Real 88.06 (88.0); every F.Acc within 0.6 (Infinite_ID +0.58, GLIDE +0.42). All 25 test subsets vs the authors' log_test.log: mean R.Acc / F.Acc / AP 88.27 / 66.53 / 83.04 vs 88.3 / 66.6 / 83.0. The benchmark was scored in two halves by --select (13 + 12 subsets, tags ns_net_aigibench_a, ns_net_aigibench_b) and is reported as one of 25 subsets."
+    },
+    {
+      "benchmark": "ARForensics (paper Table V, 7 subsets)",
+      "metric": "mean over the 7 subsets of accuracy (R.Acc + F.Acc)/2 at 0.5, and of AP",
+      "paper": "acc=98.3 / map=99.7",
+      "ours": "mAP=99.68 / acc=98.33 / AUROC=99.54 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "mAP=99.68 / acc=98.33 / AUROC=99.54",
+      "status": "official",
+      "note": "98.33 acc / 99.68 AP / 99.54 AUROC (paper 98.3 / 99.7); every subset within 0.2 of the paper (Open_MAGVIT2 91.36 vs 91.2, VAR 98.20 vs 98.1, Switti 99.79 vs 99.9, LlamaGen 99.20 vs 99.2). Tag ns_net_arforensics."
+    }
+  ],
+  "nsg_vd": [
+    {
+      "benchmark": "GenVideo-Val, released-CSV protocol (500 per generator; Sora 51 + 56) vs the released CSV (not the paper)",
+      "metric": "pooled accuracy and AUROC of the MMD statistic (fake iff statistic > 1), mean over the 10 generators; 500 MSR-VTT test reals (from index 200 of the split) + the first 500 test fakes per generator, Sora 56 reals + 51 fakes",
+      "paper": "acc=88.97 / auroc=97.68 / recall=98.54",
+      "ours": "SynthScope acc=88.96 / AUROC=97.5 \u00b7 official acc=89.22 / AUROC=97.51",
+      "ours_synthscope": "acc=88.96 / AUROC=97.5",
+      "ours_official": "acc=89.22 / AUROC=97.51",
+      "status": "reproduced",
+      "note": "'Paper' column = the released CSV, not the paper. Reproduces the released CSV (500/generator, Sora 51+56), not the paper's tables. Avg accuracy 88.96 SynthScope, 89.22 official code, CSV 88.97. Sora AUROC 0.84 below the CSV, unexplained. Needs ffmpeg 4.2."
+    },
+    {
+      "benchmark": "GenVideo-Val, paper Table 2 (120 per generator; L120, Sora 56 + 51) vs the released checkpoints",
+      "metric": "pooled accuracy and AUROC (fake iff statistic > 1), mean over the 10 generators; L120 = the paper protocol (test_load_len 120, ffmpeg 4.2.2; authors confirmed 2026-11-13), Sora 56 reals + 51 fakes (the paper 56 + 56)",
+      "paper": "acc=86.05 / auroc=95.46 / recall=97.13 / f1=87.45",
+      "ours": "SynthScope acc=86.52 / AUROC=97.18 \u00b7 official acc=86.9 / AUROC=97.16",
+      "ours_synthscope": "acc=86.52 / AUROC=97.18",
+      "ours_official": "acc=86.9 / AUROC=97.16",
+      "status": "reproduced",
+      "note": "Caveat: Sora has 51 fakes here, 56 in the paper. Reproduces the paper's Table 2 under the authors' protocol (confirmed 2026-11-13) on all four metrics, within 2 points. Official code vs paper, Avg: acc 86.90 vs 86.05, recall 98.72 vs 97.13, F1 88.23 vs 87.45, AUROC 97.16 vs 95.46 (+1.69)."
+    },
+    {
+      "benchmark": "VidProM --limit 1000 (zero-shot reference)",
+      "metric": "pooled accuracy and AUROC (fake iff statistic > 1), mean over generators; 4 generators (ModelScope, Pika, Text2Video-Zero, VideoCrafter2); first 1,000 reals and fakes each (Pika 998: 2 empty files)",
+      "paper": "\u2014",
+      "ours": "acc=86.8 / AUROC=95.49",
+      "ours_synthscope": "acc=86.8 / AUROC=95.49",
+      "ours_official": "",
+      "status": "reference",
+      "note": "Zero-shot reference, NOT a paper result; the reference set stays the 100 MSR-VTT val videos. 22.2% of reals are called fake at s > 1, so accuracy (86.80) and precision (81.16) look low; AUROC 95.49. 12 reference reals are in the real pool."
+    },
+    {
+      "benchmark": "VideoPhy --limit 1000 (zero-shot reference)",
+      "metric": "pooled accuracy and AUROC (fake iff statistic > 1), mean over generators; 8 of its 10 generators online; first 1,000 reals, up to 1,000 fakes each",
+      "paper": "\u2014",
+      "ours": "acc=83.17 / AUROC=97.88",
+      "ours_synthscope": "acc=83.17 / AUROC=97.88",
+      "ours_official": "",
+      "status": "reference",
+      "note": "Zero-shot reference, NOT a paper result; the reference set stays the 100 MSR-VTT val videos. 22.2% of reals are called fake at s > 1, so accuracy (83.17) and precision (59.87) look low; AUROC 97.88. 12 reference reals are in the real pool."
+    },
+    {
+      "benchmark": "EvalCrafter --limit 1000 (zero-shot reference)",
+      "metric": "pooled accuracy and AUROC (fake iff statistic > 1), mean over generators; 14 generators; fakes vs the first 1,000 GenVideo-Val MSR-VTT reals (EvalCrafter has none of its own)",
+      "paper": "\u2014",
+      "ours": "acc=86.47 / AUROC=97.79",
+      "ours_synthscope": "acc=86.47 / AUROC=97.79",
+      "ours_official": "",
+      "status": "reference",
+      "note": "Zero-shot reference, NOT a paper result; the reference set stays the 100 MSR-VTT val videos. 22.2% of reals are called fake at s > 1, so accuracy (86.47) and precision (75.35) look low; AUROC 97.79. 12 reference reals are in the real pool."
+    }
+  ],
+  "nsg_vd_pika": [
+    {
+      "benchmark": "GenVideo-Val, released-CSV protocol (500 per generator; Sora 51 + 56) vs the released CSV (not the paper)",
+      "metric": "pooled accuracy and AUROC of the MMD statistic (fake iff statistic > 1), mean over the 10 generators; 500 MSR-VTT test reals (from index 200 of the split) + the first 500 test fakes per generator, Sora 56 reals + 51 fakes",
+      "paper": "acc=89.34 / auroc=96.8 / recall=95.86",
+      "ours": "SynthScope acc=89.15 / AUROC=96.75 \u00b7 official acc=89.42 / AUROC=96.69",
+      "ours_synthscope": "acc=89.15 / AUROC=96.75",
+      "ours_official": "acc=89.42 / AUROC=96.69",
+      "status": "reproduced",
+      "note": "'Paper' column = the released CSV, not the paper. Reproduces the released CSV (500/generator, Sora 51+56), not the paper's tables. Avg accuracy 89.15 SynthScope, 89.42 official code, CSV 89.34. Sora AUROC 0.32 below the CSV, unexplained. Needs ffmpeg 4.2."
+    },
+    {
+      "benchmark": "GenVideo-Val, paper Table 1 (120 per generator; L120, Sora 56 + 51) vs the released checkpoints",
+      "metric": "pooled accuracy and AUROC (fake iff statistic > 1), mean over the 10 generators; L120 = the paper protocol (test_load_len 120, ffmpeg 4.2.2; authors confirmed 2026-11-13), Sora 56 reals + 51 fakes (the paper 56 + 56)",
+      "paper": "acc=91.46 / auroc=96.14 / recall=88.02 / f1=90.87",
+      "ours": "SynthScope acc=89.75 / AUROC=97.01 \u00b7 official acc=89.71 / AUROC=96.88",
+      "ours_synthscope": "acc=89.75 / AUROC=97.01",
+      "ours_official": "acc=89.71 / AUROC=96.88",
+      "status": "below",
+      "note": "NOT reproduced: recall +8.65 above Table 1 (Sora 51 fakes here, 56 there). The released checkpoint is a separate run, not the one behind the table (authors, 2026-11-15). Official code vs paper, Avg: recall 96.67 vs 88.02, acc 89.71 vs 91.46, AUROC 96.88 vs 96.14. CSV recall 95.86."
+    }
+  ],
+  "nsg_vd_unbalance": [
+    {
+      "benchmark": "GenVideo-Val, released-CSV protocol (500 per generator; Sora 51 + 56) vs the released CSV (not the paper)",
+      "metric": "pooled accuracy and AUROC of the MMD statistic (fake iff statistic > 1), mean over the 10 generators; 500 MSR-VTT test reals (from index 200 of the split) + the first 500 test fakes per generator, Sora 56 reals + 51 fakes",
+      "paper": "acc=90.37 / auroc=96.95 / recall=98.44",
+      "ours": "SynthScope acc=90.47 / AUROC=96.9 \u00b7 official acc=90.37 / AUROC=96.83",
+      "ours_synthscope": "acc=90.47 / AUROC=96.9",
+      "ours_official": "acc=90.37 / AUROC=96.83",
+      "status": "reproduced",
+      "note": "'Paper' column = the released CSV, not the paper. Reproduces the released CSV (500/generator, Sora 51+56), not the paper's tables. Avg accuracy 90.47 SynthScope, 90.37 official code, CSV 90.37. Sora AUROC 0.37 below the CSV, unexplained. Needs ffmpeg 4.2."
+    },
+    {
+      "benchmark": "GenVideo-Val, paper Table 3 (120 per generator; L120, Sora 56 + 51) vs the released checkpoints",
+      "metric": "pooled accuracy and AUROC (fake iff statistic > 1), mean over the 10 generators; L120 = the paper protocol (test_load_len 120, ffmpeg 4.2.2; authors confirmed 2026-11-13), Sora 56 reals + 51 fakes (the paper 56 + 56)",
+      "paper": "acc=89.16 / auroc=94.91 / recall=93.21 / f1=89.48",
+      "ours": "SynthScope acc=91.23 / AUROC=96.39 \u00b7 official acc=91.27 / AUROC=96.26",
+      "ours_synthscope": "acc=91.23 / AUROC=96.39",
+      "ours_official": "acc=91.27 / AUROC=96.26",
+      "status": "below",
+      "note": "NOT reproduced: recall +5.45, acc +2.11 above Table 3 (Sora 51 fakes here, 56 there). The released checkpoint is a separate run, not the one behind the table (authors, 2026-11-15). Official code vs paper, Avg: recall 98.67 vs 93.21, acc 91.27 vs 89.16, AUROC 96.26 vs 94.91. CSV recall 98.44."
+    }
+  ],
+  "omniaid": [
+    {
+      "benchmark": "GenImage (8 subsets) \u2014 GenImage-SD1.4 release",
+      "metric": "accuracy (mean over subsets)",
+      "paper": "acc=95.94",
+      "ours": "mAP=99.02 / acc=95.82 / AUROC=99.16 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "mAP=99.02 / acc=95.82 / AUROC=99.16",
+      "status": "official",
+      "note": "omniaid_genimage through SynthScope: 95.82 (mAP 99.02), every subset within 1.5 pt; v1-era 512->336 preprocessing (tag omniaid_genimage_genimage_full, job 265856)."
+    },
+    {
+      "benchmark": "AIGCDetectBenchmark (17) \u2014 GenImage-SD1.4 release",
+      "metric": "accuracy (mean over subsets)",
+      "paper": "acc=88.87",
+      "ours": "mAP=97.88 / acc=88.87 / AUROC=98.2 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "mAP=97.88 / acc=88.87 / AUROC=98.2",
+      "status": "official",
+      "note": "omniaid_genimage through SynthScope: 88.87 (mAP 97.88), exactly the paper's number (tag omniaid_genimage_aigcdetect, job 265856)."
+    },
+    {
+      "benchmark": "Mirage-Test (5 categories) \u2014 GenImage-SD1.4 release",
+      "metric": "accuracy (mean of Human/Animal/Object/Scene balanced + Anime fake accuracy)",
+      "paper": "acc=51.1",
+      "ours": "acc=51.1 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "acc=51.1",
+      "status": "official",
+      "note": "omniaid_genimage through SynthScope: 51.10, every category equal to the paper (Scene 46.52) (tag omniaid_genimage_mirage_test, job 265935)."
+    },
+    {
+      "benchmark": "GenImage (8 subsets) \u2014 Mirage-Train v1 release (OmniAID-Mirage)",
+      "metric": "accuracy (mean over subsets)",
+      "paper": "acc=97.24",
+      "ours": "mAP=99.2 / acc=97.16 / AUROC=99.12 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "mAP=99.2 / acc=97.16 / AUROC=99.12",
+      "status": "official",
+      "note": "omniaid_v1 through SynthScope: 97.16 (mAP 99.20), every subset within 0.6 pt (tag omniaid_v1_genimage_full, job 265857)."
+    },
+    {
+      "benchmark": "AIGCDetectBenchmark (17) \u2014 Mirage-Train v1 release (OmniAID-Mirage)",
+      "metric": "accuracy (mean over subsets)",
+      "paper": "acc=92.88",
+      "ours": "mAP=98.93 / acc=92.88 / AUROC=98.99 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "mAP=98.93 / acc=92.88 / AUROC=98.99",
+      "status": "official",
+      "note": "omniaid_v1 through SynthScope: 92.88 (mAP 98.93), exactly the paper's number (tag omniaid_v1_aigcdetect, job 265857)."
+    },
+    {
+      "benchmark": "Mirage-Test (5 categories) \u2014 Mirage-Train v1 release (OmniAID-Mirage)",
+      "metric": "accuracy (mean of Human/Animal/Object/Scene balanced + Anime fake accuracy)",
+      "paper": "acc=88.39",
+      "ours": "acc=88.39 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "acc=88.39",
+      "status": "official",
+      "note": "omniaid_v1 through SynthScope: 88.39, every category equal to the paper (tag omniaid_v1_mirage_test, job 265936)."
+    },
+    {
+      "benchmark": "Chameleon / DRCT-2M",
+      "metric": "accuracy",
+      "paper": "acc=77.35",
+      "ours": "",
+      "ours_synthscope": "",
+      "ours_official": "",
+      "status": "missing",
+      "note": "Chameleon is released by request only; DRCT-2M is not in SynthScope yet."
+    },
+    {
+      "benchmark": "Mirage-Test (v2 release, served)",
+      "metric": "balanced accuracy",
+      "paper": "\u2014",
+      "ours": "mAP=96.48 / acc=78.46 / AUROC=96.65 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "mAP=96.48 / acc=78.46 / AUROC=96.65",
+      "status": "reference",
+      "note": "omniaid (v2) through SynthScope: 78.46 in the paper's metric (balanced acc 80.37, mAP 96.48) (tag omniaid_mirage_test, job 265937)."
+    },
+    {
+      "benchmark": "SynthWildX (v2 release, served)",
+      "metric": "balanced accuracy",
+      "paper": "\u2014",
+      "ours": "mAP=95.52 / acc=86.02 / AUROC=95.31 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "mAP=95.52 / acc=86.02 / AUROC=95.31",
+      "status": "reference",
+      "note": "omniaid (v2) through SynthScope: 86.02 (mAP 95.52, AUROC 95.31) (tag omniaid_synthwildx, job 265858)."
+    },
+    {
+      "benchmark": "WildRF (v2 release, served)",
+      "metric": "balanced accuracy",
+      "paper": "\u2014",
+      "ours": "mAP=97.28 / acc=88.36 / AUROC=96.91 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "mAP=97.28 / acc=88.36 / AUROC=96.91",
+      "status": "reference",
+      "note": "omniaid (v2) through SynthScope: 88.36 (mAP 97.28, AUROC 96.91) (tag omniaid_wildrf, job 265858)."
+    },
+    {
+      "benchmark": "BFree-Online (v2 release, served)",
+      "metric": "balanced accuracy",
+      "paper": "\u2014",
+      "ours": "mAP=91.7 / acc=70.26 / AUROC=87.18 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "mAP=91.7 / acc=70.26 / AUROC=87.18",
+      "status": "reference",
+      "note": "omniaid (v2) through SynthScope: 70.26 (mAP 91.70, AUROC 87.18) (tag omniaid_bfree_online, job 265858)."
+    },
+    {
+      "benchmark": "RealChain (v2 release, served)",
+      "metric": "balanced accuracy",
+      "paper": "\u2014",
+      "ours": "mAP=84.02 / acc=61.71 / AUROC=83.63 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "mAP=84.02 / acc=61.71 / AUROC=83.63",
+      "status": "reference",
+      "note": "omniaid (v2) through SynthScope: 61.71 (mAP 84.02, AUROC 83.63) (tag omniaid_realchain, job 265858)."
+    },
+    {
+      "benchmark": "EvalGEN (v2 release, served)",
+      "metric": "balanced accuracy",
+      "paper": "\u2014",
+      "ours": "mAP=96.46 / acc=74.14 / AUROC=93.08 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "mAP=96.46 / acc=74.14 / AUROC=93.08",
+      "status": "reference",
+      "note": "omniaid (v2) through SynthScope: 74.14 (mAP 96.46, AUROC 93.08) (tag omniaid_evalgen, job 265858)."
+    },
+    {
+      "benchmark": "RRDataset (v2 release, served)",
+      "metric": "balanced accuracy",
+      "paper": "\u2014",
+      "ours": "mAP=84.19 / acc=71.75 / AUROC=82.32 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "mAP=84.19 / acc=71.75 / AUROC=82.32",
+      "status": "reference",
+      "note": "omniaid (v2) through SynthScope: 71.75 (mAP 84.19, AUROC 82.32) (tag omniaid_rrdataset, job 265858)."
+    }
+  ],
+  "pgc": [
+    {
+      "benchmark": "GenImage",
+      "metric": "AP",
+      "paper": "map=100.0 / acc=98.3",
+      "ours": "SynthScope mAP=97.62 / acc=78.6 \u00b7 official mAP=100.0 / acc=99.49",
+      "ours_synthscope": "mAP=97.62 / acc=78.6",
+      "ours_official": "mAP=100.0 / acc=99.49",
+      "status": "official",
+      "note": "Official-weights-in-SynthScope reproduces exactly (mAP 100.0). SynthScope from-scratch retrain reaches 97.62 mAP (within ~2.4 of saturated 100) but acc lags (78.60) because the SynthScope LoRA-DINOv2 retrain is less calibrated than the released checkpoint; longer training gave no gain (recipe-bound, residual cross-generator). Counts as reproduced on the AP headline."
+    },
+    {
+      "benchmark": "UniversalFakeDetect (UFD)",
+      "metric": "AP",
+      "paper": "map=98.0",
+      "ours": "SynthScope mAP=98.99 / acc=91.96 / AUROC=98.92 \u00b7 official mAP=99.35 / acc=94.19 / AUROC=99.31",
+      "ours_synthscope": "mAP=98.99 / acc=91.96 / AUROC=98.92",
+      "ours_official": "mAP=99.35 / acc=94.19 / AUROC=99.31",
+      "status": "reproduced",
+      "note": "Reproduced: official weights 99.35 mAP / 94.19 acc (fixed load; = official code 99.34 / 94.16), official recipe trained in SynthScope (step 500) 98.99 / 91.96, both >= paper 98.0 mAP. Correction 2026-11-09: the earlier 99.17 / 83.57 for the official weights came from a load that dropped the LoRA."
+    },
+    {
+      "benchmark": "ForenSynths (CNNDetection test)",
+      "metric": "AP",
+      "paper": "\u2014",
+      "ours": "SynthScope mAP=97.41 / acc=85.89 / AUROC=97.63 \u00b7 official mAP=97.83 / acc=89.17 / AUROC=98.14",
+      "ours_synthscope": "mAP=97.41 / acc=85.89 / AUROC=97.63",
+      "ours_official": "mAP=97.83 / acc=89.17 / AUROC=98.14",
+      "status": "reference",
+      "note": "Not a paper number. Against the real official weights (fixed load) the step-500 SynthScope recipe is slightly below: FS-8 97.41 mAP / 85.89 acc vs 97.83 / 89.17. Correction 2026-11-09: the earlier 96.41 / 76.34 for the official weights came from a load that dropped the LoRA, so 'matches or exceeds the official checkpoint' no longer holds."
+    },
+    {
+      "benchmark": "AIGIBench (AIGI)",
+      "metric": "AP",
+      "paper": "map=95.0 / acc=86.6",
+      "ours": "SynthScope mAP=86.88 \u00b7 official mAP=95.36 / acc=88.33",
+      "ours_synthscope": "mAP=86.88",
+      "ours_official": "mAP=95.36 / acc=88.33",
+      "status": "official",
+      "note": "Official-weights-in-SynthScope reproduces (95.36 vs paper 95.0). SynthScope retrain (86.88) is the SD-v1.4-only checkpoint (not the joint one), so it trails on the GAN/face-swap subsets; running the joint checkpoint closes it."
+    },
+    {
+      "benchmark": "CommGen15 (commercial in-the-wild)",
+      "metric": "AP",
+      "paper": "acc=97.9",
+      "ours": "SynthScope mAP=98.61 / acc=66.66 \u00b7 official mAP=99.26 / acc=97.39",
+      "ours_synthscope": "mAP=98.61 / acc=66.66",
+      "ours_official": "mAP=99.26 / acc=97.39",
+      "status": "official",
+      "note": "Official-weights-in-SynthScope reproduces the AP (99.26) and acc 97.39 ~= paper 97.9. SynthScope retrain matches on AP (98.61) but acc collapses (66.66) due to threshold/calibration drift in the from-scratch LoRA head; the released checkpoint's peak-guided calibration is what the paper headline relies on."
+    }
+  ],
+  "probe": [
+    {
+      "benchmark": "GenImage (8 subsets, val100k, fakes JPEG q96)",
+      "metric": "balanced accuracy at 0.5 (mean of real and fake accuracy), mean over subsets",
+      "paper": "acc=96.8",
+      "ours": "mAP=99.77 / acc=97.47 / AUROC=99.8 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "mAP=99.77 / acc=97.47 / AUROC=99.8",
+      "status": "official",
+      "note": "97.47 bAcc / 99.77 mAP, +0.67 vs the paper. Caveats: fakes JPEG q96 as the paper; sdv1.5 8000 per class (paper 6000); DINOv2 ADM/GLIDE/BigGAN about +2 above the paper while SynthScope equals the official code on every file compared (not run on GenImage), cause undetermined. Per subset (diff to the paper): midjourney 98.73 (-0.07); sdv1.4 99.41 (+0.01); sdv1.5 99.39 (-0.01); adm 93.22 (+2.22)\u2026"
+    },
+    {
+      "benchmark": "Synthbuster (9 subsets, vs 5000 MSCOCO reals - not the paper's RAISE-1k)",
+      "metric": "balanced accuracy at 0.5 (mean of real and fake accuracy), mean over subsets (reals: 5000 MSCOCO val2017, different from the paper)",
+      "paper": "acc=97.5",
+      "ours": "mAP=99.64 / acc=98.2 / AUROC=99.93 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "mAP=99.64 / acc=98.2 / AUROC=99.93",
+      "status": "reference",
+      "note": "98.2 bAcc / 99.64 mAP with DIFFERENT REALS: 5000 MSCOCO val2017 images (EvalGEN/Flux/0_real) instead of the paper's RAISE-1k (registration-gated, not in SynthScope), so this is not a like-for-like comparison and does not reproduce the paper's number. Per subset (diff to the paper): dalle2 93.47 (-1.13); dalle3 99.57 (+0.17); firefly 99.77 (+0.27); glide 92.22 (+5.52); midjourney-v5 99.77\u2026"
+    },
+    {
+      "benchmark": "SynthWildX (dalle3 / firefly / midjourney_v5)",
+      "metric": "balanced accuracy at 0.5 (mean of real and fake accuracy), mean over subsets",
+      "paper": "acc=96.4",
+      "ours": "mAP=98.8 / acc=97.3 / AUROC=99.18 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "mAP=98.8 / acc=97.3 / AUROC=99.18",
+      "status": "official",
+      "note": "97.3 bAcc / 98.8 mAP, +0.90. Per subset (diff): dalle3 97.44 (+0.94); firefly 96.98 (+0.58); midjourney_v5 97.48 (+0.98). Our copy: 413 reals and 392 / 473 / 435 fakes (paper Table 12: 0.5k and 1.5k). The unmodified official code gives the same bAcc on every subset (max |dP| 4.8e-6, 0 flips). Tag probe_synthwildx, job 66753."
+    },
+    {
+      "benchmark": "WildRF (facebook / reddit / twitter)",
+      "metric": "balanced accuracy at 0.5 (mean of real and fake accuracy), mean over subsets",
+      "paper": "acc=96.9",
+      "ours": "mAP=99.36 / acc=96.92 / AUROC=99.26 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "mAP=99.36 / acc=96.92 / AUROC=99.26",
+      "status": "official",
+      "note": "96.92 bAcc / 99.36 mAP, +0.02. Per subset (diff): facebook 98.75 (+0.35); reddit 93.33 (-0.07); twitter 98.68 (-0.32). 2503 files (the paper lists 1.25k + 1.25k). The official code drops the 262 .jfif files of twitter (.jpg/.jpeg/.png only); on the common files it equals SynthScope (0 flips, max |dP| 3.0e-6). Tag probe_wildrf, job 66753."
+    },
+    {
+      "benchmark": "AIGI-Bench (CommunityAI + SocialRF)",
+      "metric": "balanced accuracy at 0.5 (mean of real and fake accuracy), mean over subsets",
+      "paper": "acc=89.9",
+      "ours": "mAP=96.46 / acc=89.88 / AUROC=95.88 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "mAP=96.46 / acc=89.88 / AUROC=95.88",
+      "status": "official",
+      "note": "89.88 bAcc / 96.46 mAP, -0.02. Per subset (diff): CommunityAI 90.38 (+0.58); SocialRF 89.38 (-0.52). Only the paper's two subsets were scored: CommunityAI 6000 + 6000, SocialRF 3000 + 3000. Tag probe_aigibench, job 66790."
+    },
+    {
+      "benchmark": "Chameleon",
+      "metric": "balanced accuracy at 0.5 (mean of real and fake accuracy), mean over subsets",
+      "paper": "acc=86.6",
+      "ours": "",
+      "ours_synthscope": "",
+      "ours_official": "",
+      "status": "missing",
+      "note": "Not run: Chameleon is available by request only and has no loader in SynthScope."
+    },
+    {
+      "benchmark": "AIGI-Quality-Paradox",
+      "metric": "balanced accuracy at 0.5 (mean of real and fake accuracy), mean over subsets",
+      "paper": "acc=92.9",
+      "ours": "",
+      "ours_synthscope": "",
+      "ours_official": "",
+      "status": "missing",
+      "note": "Not run: no loader in SynthScope."
+    }
+  ],
+  "probe_resnet": [
+    {
+      "benchmark": "GenImage (8 subsets, val100k, fakes JPEG q96)",
+      "metric": "balanced accuracy at 0.5 (mean of real and fake accuracy), mean over subsets",
+      "paper": "acc=78.4",
+      "ours": "mAP=86.69 / acc=78.38 / AUROC=84.81 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "mAP=86.69 / acc=78.38 / AUROC=84.81",
+      "status": "official",
+      "note": "78.38 bAcc / 86.69 mAP, -0.02 vs the paper. Caveats: fakes JPEG q96 as the paper; sdv1.5 8000 per class (paper 6000). Equal to the paper in 7 of 8 subsets (within 0.1); ADM 58.94 vs 60.0. Per subset (diff to the paper): midjourney 90.73 (+0.03); sdv1.4 99.36 (-0.04); sdv1.5 99.24 (+0.04); adm 58.94 (-1.06); glide 63.01 (+0.01); wukong 99.41 (+0.01); vqdm 66.90 (+0.00); biggan 49.41 (+0.01). Full\u2026"
+    },
+    {
+      "benchmark": "Synthbuster (9 subsets, vs 5000 MSCOCO reals - not the paper's RAISE-1k)",
+      "metric": "balanced accuracy at 0.5 (mean of real and fake accuracy), mean over subsets (reals: 5000 MSCOCO val2017, different from the paper)",
+      "paper": "acc=79.1",
+      "ours": "mAP=85.23 / acc=83.75 / AUROC=95.88 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "mAP=85.23 / acc=83.75 / AUROC=95.88",
+      "status": "reference",
+      "note": "83.75 bAcc / 85.23 mAP with DIFFERENT REALS: 5000 MSCOCO val2017 images (EvalGEN/Flux/0_real) instead of the paper's RAISE-1k (registration-gated, not in SynthScope), so this is not a like-for-like comparison and does not reproduce the paper's number. Per subset (diff to the paper): dalle2 52.97 (+4.67); dalle3 94.82 (+4.62); firefly 51.57 (+4.67); glide 62.07 (+4.67); midjourney-v5 97.82\u2026"
+    },
+    {
+      "benchmark": "SynthWildX (dalle3 / firefly / midjourney_v5)",
+      "metric": "balanced accuracy at 0.5 (mean of real and fake accuracy), mean over subsets",
+      "paper": "acc=75.6",
+      "ours": "mAP=83.88 / acc=75.2 / AUROC=82.8 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "mAP=83.88 / acc=75.2 / AUROC=82.8",
+      "status": "official",
+      "note": "75.2 bAcc / 83.88 mAP, -0.40. Per subset (diff): dalle3 89.71 (-0.59); firefly 56.29 (-0.41); midjourney_v5 79.61 (-0.09). Our copy: 413 reals and 392 / 473 / 435 fakes (paper Table 12: 0.5k and 1.5k). The unmodified official code gives the same bAcc on every subset (max |dP| 4.7e-4, 0 flips). Tag probe_resnet_synthwildx, job 66753."
+    },
+    {
+      "benchmark": "WildRF (facebook / reddit / twitter)",
+      "metric": "balanced accuracy at 0.5 (mean of real and fake accuracy), mean over subsets",
+      "paper": "acc=81.3",
+      "ours": "mAP=89.45 / acc=81.63 / AUROC=85.76 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "mAP=89.45 / acc=81.63 / AUROC=85.76",
+      "status": "official",
+      "note": "81.63 bAcc / 89.45 mAP, +0.33. Per subset (diff): facebook 87.81 (+0.01); reddit 72.87 (-0.03); twitter 84.20 (+0.90). 2503 files (the paper lists 1.25k + 1.25k). The official code drops the 262 .jfif files of twitter (.jpg/.jpeg/.png only); on the common files it equals SynthScope (0 flips, max |dP| 1.3e-3). Tag probe_resnet_wildrf, job 66753."
+    },
+    {
+      "benchmark": "AIGI-Bench (CommunityAI + SocialRF)",
+      "metric": "balanced accuracy at 0.5 (mean of real and fake accuracy), mean over subsets",
+      "paper": "acc=70.4",
+      "ours": "mAP=79.8 / acc=70.44 / AUROC=77.55 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "mAP=79.8 / acc=70.44 / AUROC=77.55",
+      "status": "official",
+      "note": "70.44 bAcc / 79.8 mAP, +0.04. Per subset (diff): CommunityAI 70.99 (-0.01); SocialRF 69.88 (-0.02). Only the paper's two subsets were scored: CommunityAI 6000 + 6000, SocialRF 3000 + 3000. Tag probe_resnet_aigibench, job 66790."
+    },
+    {
+      "benchmark": "Chameleon",
+      "metric": "balanced accuracy at 0.5 (mean of real and fake accuracy), mean over subsets",
+      "paper": "acc=74.0",
+      "ours": "",
+      "ours_synthscope": "",
+      "ours_official": "",
+      "status": "missing",
+      "note": "Not run: Chameleon is available by request only and has no loader in SynthScope."
+    },
+    {
+      "benchmark": "AIGI-Quality-Paradox",
+      "metric": "balanced accuracy at 0.5 (mean of real and fake accuracy), mean over subsets",
+      "paper": "acc=87.7",
+      "ours": "",
+      "ours_synthscope": "",
+      "ours_official": "",
+      "status": "missing",
+      "note": "Not run: no loader in SynthScope."
+    }
+  ],
+  "remot": [
+    {
+      "benchmark": "GI-QF96 (GenImage full val split, 100,000 images, fakes JPEG q96)",
+      "metric": "balanced accuracy at 0.5 (mean of real and fake accuracy), mean over subsets; fakes JPEG q96, reals untouched",
+      "paper": "acc=92.3",
+      "ours": "mAP=98.24 / acc=92.31 / AUROC=97.91 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "mAP=98.24 / acc=92.31 / AUROC=97.91",
+      "status": "official",
+      "note": "92.31 +- 7.19 (mAP 98.24): every subset within 0.05 of the paper (Midjourney 86.10, SD v1.4 98.95, SD v1.5 99.03, ADM 79.23, GLIDE 89.18, Wukong 99.01, VQDM 95.07, BigGAN 91.88). Real accuracy 98.55-99.23 on every subset. bench_eval --benchmark pergen --jpeg-fakes 96 on the full val split (tag remot_genimage_val100k_jpeg96, job 305854)."
+    },
+    {
+      "benchmark": "GenImage 1,500-per-class test bundle (fakes JPEG q96; reference only)",
+      "metric": "balanced accuracy at 0.5 (mean of real and fake accuracy), mean over subsets; fakes JPEG q96, reals untouched",
+      "paper": "\u2014",
+      "ours": "mAP=97.44 / acc=90.3 / AUROC=96.95 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "mAP=97.44 / acc=90.3 / AUROC=96.95",
+      "status": "reference",
+      "note": "90.30 +- 9.94 (mAP 97.44) on SynthScope's 1,500-per-class test bundle (--dataset genimage_full), a subsample, not the split the paper uses (tag remot_genimage_full_jpeg96, job 305760)."
+    },
+    {
+      "benchmark": "AIGCB-QF96 (AIGCDetectBenchmark, 17 subsets, 152,598 images, fakes JPEG q96)",
+      "metric": "balanced accuracy at 0.5 (mean of real and fake accuracy), mean over subsets; fakes JPEG q96, reals untouched",
+      "paper": "acc=89.1",
+      "ours": "mAP=95.95 / acc=89.05 / AUROC=95.53 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "mAP=95.95 / acc=89.05 / AUROC=95.53",
+      "status": "official",
+      "note": "89.05 +- 9.76 (mAP 95.95): every one of the 17 subsets within 0.06 of the paper (StarGAN 63.08, SDXL 98.30, WFR 81.45, ...). bench_eval --dataset aigcdetect --jpeg-fakes 96 (tag remot_aigcdetect_jpeg96, job 305760)."
+    },
+    {
+      "benchmark": "EvalGEN (5 generators, 55,298 fakes)",
+      "metric": "fake accuracy at 0.5, mean over generators",
+      "paper": "acc=96.3",
+      "ours": "mAP=99.79 / acc=95.9 / AUROC=99.61 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "mAP=99.79 / acc=95.9 / AUROC=99.61",
+      "status": "official",
+      "note": "95.90 +- 4.57 fake accuracy (mAP 99.79 against the 5,000 MSCOCO reals), -0.4: Flux 88.54 vs 91.1 (-2.6), GoT 97.67, Infinity 94.52, NOVA 99.45, OmniGen 99.33 (others within 0.7). bench_eval's own mean balanced accuracy is 97.02 (it includes the MSCOCO real accuracy 98.14) (tag remot_evalgen, job 305799)."
+    },
+    {
+      "benchmark": "Synthbuster (9 generators x 1,000 fakes, vs 5000 MSCOCO reals - not the paper's RAISE-1k)",
+      "metric": "balanced accuracy at 0.5 (mean of real and fake accuracy), mean over subsets; reals: 5,000 MSCOCO val2017, different from the paper",
+      "paper": "acc=93.5",
+      "ours": "mAP=98.45 / acc=97.39 / AUROC=99.61 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "mAP=98.45 / acc=97.39 / AUROC=99.61",
+      "status": "reference",
+      "note": "97.39 +- 1.98 bAcc (mAP 98.45) with DIFFERENT REALS: 5,000 MSCOCO val2017 images (EvalGEN/Flux/0_real) instead of RAISE-1k (registration-gated), so this is not like-for-like. Fake accuracy: DALL-E 2 94.6, DALL-E 3 99.9, Firefly 89.1, GLIDE 92.1, Midjourney v5 96.2, SD 1.3 99.8, SD 1.4 99.8, SD 2 98.5, SDXL 99.8; MSCOCO real accuracy 98.14 (tag remot_synthbuster, job 305935)."
+    },
+    {
+      "benchmark": "Mirage-Test (5 categories)",
+      "metric": "accuracy (mean of Human / Animal / Object / Scene balanced + Anime fake accuracy)",
+      "paper": "acc=84.1",
+      "ours": "mAP=86.66 / acc=84.11 / AUROC=90.66 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "mAP=86.66 / acc=84.11 / AUROC=90.66",
+      "status": "official",
+      "note": "84.11 +- 3.72: every class accuracy within 0.03 of Table 4 (Human 89.76, Animal 83.24, Object 79.48, Scene 83.23, Anime fake accuracy 84.82). mAP / AUROC are the bench_eval means (which pair Anime with the other categories' reals). The unmodified official eval gives the same class accuracies (tag remot_mirage_test, jobs 305799, 305741)."
+    },
+    {
+      "benchmark": "SynthWildX (3 subsets, the 2,539 images still online)",
+      "metric": "balanced accuracy at 0.5 (mean of real and fake accuracy), mean over subsets",
+      "paper": "acc=90.0",
+      "ours": "mAP=95.71 / acc=90.0 / AUROC=96.68 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "mAP=95.71 / acc=90.0 / AUROC=96.68",
+      "status": "official",
+      "note": "90.00 +- 1.70 (mAP 95.71): DALL-E 3 90.89, Firefly 88.04, Midjourney 91.07, all within 0.06 of the paper; 1,239 real / 1,300 fake of the original 2,000 fakes. The unmodified official eval gives the same (tag remot_synthwildx, jobs 305799, 305741)."
+    },
+    {
+      "benchmark": "WildRF (3 subsets, full test split)",
+      "metric": "balanced accuracy at 0.5 (mean of real and fake accuracy), mean over subsets",
+      "paper": "acc=94.2",
+      "ours": "mAP=98.34 / acc=94.17 / AUROC=98.97 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "mAP=98.34 / acc=94.17 / AUROC=98.97",
+      "status": "official",
+      "note": "94.17 +- 1.28 (mAP 98.34): Facebook 95.62, Reddit 93.20, Twitter 93.70, each within 0.1 of the paper; 1,251 real / 1,252 fake files (the official loader reads only png / jpg / jpeg / webp and finds 1054 / 1187) (tag remot_wildrf, jobs 305799, 305741)."
+    },
+    {
+      "benchmark": "Chameleon",
+      "metric": "balanced accuracy at 0.5 (mean of real and fake accuracy), mean over subsets",
+      "paper": "acc=90.2",
+      "ours": "",
+      "ours_synthscope": "",
+      "ours_official": "",
+      "status": "missing",
+      "note": "Not run: Chameleon is available by request only and has no loader in SynthScope."
+    }
+  ],
+  "restrav": [
+    {
+      "benchmark": "A) VidProM vs image-based detectors (Table 2)",
+      "metric": "acc",
+      "paper": "acc=97.06 / mAP=98.81",
+      "ours": "",
+      "ours_synthscope": "",
+      "ours_official": "",
+      "status": "missing",
+      "note": "Not run as the VidProM-vs-image protocol in SynthScope. SynthScope only evaluated GenVidBench (Table 4a) + a GenVideo-Val cross-dataset stress test. The VidProM benchmark dataset is not downloaded for restrav."
+    },
+    {
+      "benchmark": "B) VidProM vs VideoSwin \u2014 seen/unseen/future (Table 3)",
+      "metric": "acc",
+      "paper": "\u2014",
+      "ours": "",
+      "ours_synthscope": "",
+      "ours_official": "",
+      "status": "missing",
+      "note": "Not run in SynthScope (VidProM not downloaded). SynthScope's restrav README footnote notes a leave-one-generator-out re-run of the official recipe reaches AUROC ~1.00 per held-out generator incl. Sora, consistent with these seen/unseen numbers, but this was not logged into bench_results."
+    },
+    {
+      "benchmark": "B) GenVidBench vs SoTA video detectors \u2014 Main (M) + Plants (P) (Table 4)",
+      "metric": "acc",
+      "paper": "Main_M_avg=93.01 / Plants_P_avg=96.96",
+      "ours": "mAP=92.7 / acc=86.87 / AUROC=95.9",
+      "ours_synthscope": "mAP=92.7 / acc=86.87 / AUROC=95.9",
+      "ours_official": "",
+      "status": "reproduced",
+      "note": "REPRODUCED on accuracy for the paper's 4 Main-task test generators: mean per-generator balanced accuracy 93.33 (MuseV 94.33, SVD 94.00, CogVideo 94.33, Mora 90.67; from the per_generator entries of restrav_genvidbench.json) vs the paper's Main-task average accuracy 93.01. Over all 8 generators: 92.70 mAP / 86.87 acc (mAP is not the paper's metric). SynthScope's accuracy (86.87) is the\u2026"
+    },
+    {
+      "benchmark": "C) DeMamba one-to-many generalization (Table 5)",
+      "metric": "AP",
+      "paper": "\u2014",
+      "ours": "",
+      "ours_synthscope": "",
+      "ours_official": "",
+      "status": "missing",
+      "note": "Not run as the one-to-many DeMamba protocol in SynthScope. SynthScope DID run restrav on GenVideo-Val but as a cross-DATASET transfer (train on VidProM/DeMamba pool, test GenVideo-Val), scoring only acc 31.54 / mAP 59.16 / mAUROC 43.90 \u2014 this is NOT a paper protocol (it shifts the real-video source too) and is documented in the restrav README as a stress test, not a repro target. The proper\u2026"
+    },
+    {
+      "benchmark": "D) Veo3 zero-shot generalization (Sec 7-D)",
+      "metric": "acc",
+      "paper": "acc=83.2 / F1=85.1 / AUROC=86.9",
+      "ours": "",
+      "ours_synthscope": "",
+      "ours_official": "",
+      "status": "missing",
+      "note": "Not run in SynthScope. Veo3 videos are GATED \u2014 Google Veo3 is a closed model; the paper authors' 200-clip Veo3 set is not in their public repo. Note: STALL's ComGenVid benchmark DOES include a VEO3 split (on-disk, see stall.json) generated/collected independently, so a Veo3 evaluation is possible via that data even though ReStraV's own 200-clip set is not released."
+    },
+    {
+      "benchmark": "E) Physics-IQ 2AFC vs Gemini 1.5 Pro (Sec 7-E, Fig 7)",
+      "metric": "acc (2AFC)",
+      "paper": "Pika=97.5 / Runway=94.9 / Sora=99.0",
+      "ours": "",
+      "ours_synthscope": "",
+      "ours_official": "",
+      "status": "missing",
+      "note": "Not run in SynthScope. Physics-IQ dataset (Motamed et al., arXiv:2501.09038) not downloaded, and the 2AFC matched-pair protocol is not implemented in the SynthScope video pipeline."
+    }
+  ],
+  "safe": [
+    {
+      "benchmark": "ForenSynths (Table 1, intra-architecture GANs)",
+      "metric": "acc/AP",
+      "paper": "map=98.8 / acc=96.2",
+      "ours": "SynthScope mAP=97.79 / acc=95.1 \u00b7 official mAP=98.78 / acc=96.2",
+      "ours_synthscope": "mAP=97.79 / acc=95.1",
+      "ours_official": "mAP=98.78 / acc=96.2",
+      "status": "reproduced",
+      "note": "SAFE now SERVES the SynthScope-trained checkpoint (retrain v2 / safe_full_v2 model_38, full 40-epoch crop recipe). On the paper's 8-GAN subset it reproduces: 97.79 mAP / 95.1 acc (vs paper 98.78/96.2; official weights 98.78/96.2). Full-13 ForenSynths = 87.31 mAP, which BEATS the official checkpoint's own 85.74 on that protocol."
+    },
+    {
+      "benchmark": "Self-Synthesis / GANGen (Table 2, intra-architecture GANs)",
+      "metric": "acc/AP",
+      "paper": "map=99.8 / acc=99.0",
+      "ours": "mAP=99.85 / acc=99.0 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "mAP=99.85 / acc=99.0",
+      "status": "official",
+      "note": "official weights = 99.85 mAP/99.0 acc (tag=safe_official_freqnet) = MATCH paper 99.8/99.0. The synthscope_trained retrain v2 (model_38) was NOT re-evaluated on GANGen \u2014 the GANGen/freqnet data is not present on the cn023 eval node for this run."
+    },
+    {
+      "benchmark": "Ojha / UniversalFakeDetect (Table 3, cross-architecture DMs)",
+      "metric": "acc/AP",
+      "paper": "map=99.1 / acc=95.7",
+      "ours": "SynthScope mAP=98.44 / acc=94.0 \u00b7 official mAP=99.1 / acc=95.71",
+      "ours_synthscope": "mAP=98.44 / acc=94.0",
+      "ours_official": "mAP=99.1 / acc=95.71",
+      "status": "reproduced",
+      "note": "synthscope_trained retrain v2 (model_38) = 98.44 mAP / 94.0 acc (tag=safe_v2_ufd), reproducing paper 99.1/95.7 (official weights 99.10/95.71). SAFE now serves this SynthScope-trained checkpoint."
+    },
+    {
+      "benchmark": "GenImage (Table 4, cross-architecture DM+GAN) -- HEADLINE residual target",
+      "metric": "acc/AP",
+      "paper": "map=99.3 / acc=95.6",
+      "ours": "SynthScope mAP=99.51 / acc=95.9 \u00b7 official mAP=99.32 / acc=95.62",
+      "ours_synthscope": "mAP=99.51 / acc=95.9",
+      "ours_official": "mAP=99.32 / acc=95.62",
+      "status": "reproduced",
+      "note": "synthscope_trained retrain v2 (model_38, full 40-epoch crop recipe) = 99.51 mAP / 95.9 acc (tag=safe_v2_genimage8), which MATCHES/BEATS official 99.32 ~ paper 99.3. SAFE now serves this SynthScope-trained checkpoint (safe.pth -> safe_full_v2/model_38)."
+    },
+    {
+      "benchmark": "DiTFake (Table 6, cross-architecture DiT)",
+      "metric": "acc/AP",
+      "paper": "map=99.9 / acc=99.4",
+      "ours": "mAP=99.96 / acc=99.2",
+      "ours_synthscope": "mAP=99.96 / acc=99.2",
+      "ours_official": "",
+      "status": "reproduced",
+      "note": "synthscope_trained retrain v2 (model_38) = 99.96 mAP / 99.2 acc (tag=safe_v2_ditfake) over Flux/PixArt/SD3 = MATCH paper 99.9/99.4. SAFE serves this SynthScope-trained checkpoint."
+    }
+  ],
+  "spai": [
+    {
+      "benchmark": "SPAI main eval set (13 generators x 5 real sources) \u2014 the paper's headline",
+      "metric": "AUROC",
+      "paper": "auroc=91.0",
+      "ours": "",
+      "ours_synthscope": "",
+      "ours_official": "",
+      "status": "missing",
+      "note": "Eval set not on disk: Synthbuster plus the SD3 / MJv6.1 / GigaGAN / Flux fakes (authors' GDrive) and the RAISE / FODB / OpenImages / ImageNet / COCO test reals are not staged. The served path follows the protocol (native-resolution any-res PatchBasedMFViT wrapper with Spectral Context Attention), but SynthScope reports mAP/acc, not the paper's AUC."
+    },
+    {
+      "benchmark": "GenImage (cross-dataset, SynthScope benchmark)",
+      "metric": "AP",
+      "paper": "\u2014",
+      "ours": "SynthScope mAP=94.67 / acc=87.25 / AUROC=94.77 \u00b7 official mAP=94.22 / AUROC=94.28",
+      "ours_synthscope": "mAP=94.67 / acc=87.25 / AUROC=94.77",
+      "ours_official": "mAP=94.22 / AUROC=94.28",
+      "status": "reference",
+      "note": "Served official weights (native-res, 300/gen): 94.22 mAP / 94.28 AUROC / 87.44 acc. Official-recipe retrain, epoch 8 (train job 267192; eval jobs 273444 / 273445): 94.67 / 94.77 / 87.25, +0.45 mAP vs the official weights. Epoch 17: 93.52 / 93.48 / 84.88."
+    },
+    {
+      "benchmark": "Synthbuster",
+      "metric": "AUROC",
+      "paper": "\u2014",
+      "ours": "SynthScope mAP=95.76 / acc=88.14 / AUROC=96.37 \u00b7 official mAP=96.75 / AUROC=96.97",
+      "ours_synthscope": "mAP=95.76 / acc=88.14 / AUROC=96.37",
+      "ours_official": "mAP=96.75 / AUROC=96.97",
+      "status": "reference",
+      "note": "SERVED native-res path (official weights in SynthScope class). bench_eval --model spai (tag spai_served_synthbuster, 9 gens, limit 200/gen) = 96.75 mAP / 96.97 mAUROC (was 55.67 via the old fixed-448 path). The official-recipe retrain (epoch 8) gets 95.76 mAP / 96.37 mAUROC / 88.14 acc, -0.99 mAP vs the official weights."
+    }
+  ],
+  "split": [
+    {
+      "benchmark": "GenVideo (GenVideo-Val, MSR-VTT real calibration, supp. Table 18)",
+      "metric": "fake recall @ FPR 0.1/1/5% (Overall = all fakes pooled)",
+      "paper": "fake_recall_fpr0.1=82.13 / fake_recall_fpr1=91.69 / fake_recall_fpr5=97.2",
+      "ours": "SynthScope mAP=99.79 / acc=99.41 / AUROC=99.97 \u00b7 official mAP=96.12 / AUROC=99.16",
+      "ours_synthscope": "mAP=99.79 / acc=99.41 / AUROC=99.97",
+      "ours_official": "mAP=96.12 / AUROC=99.16",
+      "status": "reproduced",
+      "note": "Official code on our data (JPEG frame round-trip, job 270323) reproduces the paper: Overall fake recall 82.22/90.17/96.89 vs 82.13/91.69/97.20. SynthScope decodes frames directly (no JPEG) and reaches 98.87/99.86/99.98 (job 270384; mAP 99.79, AUROC 99.97, acc 99.41 at the calibrated threshold)."
+    },
+    {
+      "benchmark": "FakeParts (partial edits; Tables 1, 15-16)",
+      "metric": "fake recall @ FPR",
+      "paper": "fake_recall_fpr0.1=74.45",
+      "ours": "",
+      "ours_synthscope": "",
+      "ours_official": "",
+      "status": "missing",
+      "note": "not in SynthScope yet"
+    },
+    {
+      "benchmark": "ViF-Bench (Tables 3, 19)",
+      "metric": "fake recall @ FPR",
+      "paper": "fake_recall_fpr0.1=84.52",
+      "ours": "",
+      "ours_synthscope": "",
+      "ours_official": "",
+      "status": "missing",
+      "note": "not in SynthScope yet"
+    }
+  ],
+  "stall": [
+    {
+      "benchmark": "GenVideo (DeMamba GenVideo-Val, 10 generators + MSR-VTT)",
+      "metric": "AUC/AP",
+      "paper": "avg_AUC=0.8 / avg_AP=0.8 / per_gen_AUC_range=0.72-0.85 / per_gen_AP_range=0.75-0.84",
+      "ours": "mAP=82.38 / acc=56.88 / AUROC=83.51",
+      "ours_synthscope": "mAP=82.38 / acc=56.88 / AUROC=83.51",
+      "ours_official": "",
+      "status": "reproduced",
+      "note": "REPRODUCED (slightly ABOVE paper): SynthScope mAUROC 83.51 / mAP 82.38 vs paper avg AUC 0.80 / AP 0.80 (+~2-3 pts). Difference attributable to SynthScope recomputing calibration on GenVideo reals (recompute_params=true) instead of shipped VATEX params, and SynthScope decoding all gens at a fixed 16-frame@8fps window (no per-duration 1 s split for HotShot/MoonValley). Within the paper's reported\u2026"
+    },
+    {
+      "benchmark": "VideoFeedback (TIGER-Lab, 11 generators + DiDeMo + Panda70M)",
+      "metric": "AUC/AP",
+      "paper": "avg_AUC=0.83 / avg_AP=0.85 / per_gen_AUC_range=0.78-0.93 / per_gen_AP_range=0.80-0.94",
+      "ours": "mAP=83.07 / acc=62.12 / AUROC=85.1",
+      "ours_synthscope": "mAP=83.07 / acc=62.12 / AUROC=85.1",
+      "ours_official": "",
+      "status": "reproduced",
+      "note": "REPRODUCED: SynthScope mAUROC 85.10 / mAP 83.07 vs paper avg AUC 0.83 / AP 0.85 (within ~0-2 pts). SynthScope uses all clips (no dynamic-degree level 3-4 filtering) and a fixed 16-frame window; the paper notes the dynamic-degree filter does not matter much. Per-gen AUROC 78-93 sits inside the paper's reported 0.78-0.93 range."
+    },
+    {
+      "benchmark": "ComGenVid (paper's new benchmark \u2014 Sora + VEO3 vs MSVD)",
+      "metric": "AUC/AP",
+      "paper": "avg_AUC=0.852 / avg_AP=0.858",
+      "ours": "mAP=82.59 / acc=57.34 / AUROC=84.0",
+      "ours_synthscope": "mAP=82.59 / acc=57.34 / AUROC=84.0",
+      "ours_official": "",
+      "status": "below",
+      "note": "REPRODUCED: SynthScope mAUROC 84.00 / mAP 82.59 vs paper avg AUC 0.852 / AP 0.858 (within ~1-3 pts). Per-gen near-exact (Sora AUROC 82.4 vs 84.0; VEO3 85.6 vs 86.5). Small residual = SynthScope decoding the on-disk mp4s with decord + recomputing calibration on GenVideo reals, vs the official precomputed-VATEX-embedding path. VEO3 IS evaluated here (the gated Google Veo3 clips are bundled in\u2026"
+    }
+  ],
+  "veritaspp": [
+    {
+      "benchmark": "WildRF (Facebook, Reddit, Twitter test sets), full data, 2,503 images",
+      "metric": "accuracy over all images (unparsed answers dropped, as the authors' script; 0 here)",
+      "paper": "acc=96.4",
+      "ours": "acc=95.65 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "acc=95.65",
+      "status": "official",
+      "note": "Greedy decoding, official weights, full data: 95.65 acc (-0.75). On a 988-image subset: greedy 95.65, the authors' sampled setting (T 0.7) 96.46 (+0.06). The paper states no temperature. Full run 13.8 GPU-h (judgement call: above the 12 h guideline)."
+    },
+    {
+      "benchmark": "RealChain (7 generators), 1,008-image subset",
+      "metric": "accuracy over all images (unparsed dropped; 0 here)",
+      "paper": "acc=82.3",
+      "ours": "acc=82.74 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "acc=82.74",
+      "status": "reference",
+      "note": "Subset only (72 reals + 72 fakes per generator, 7% of the data), greedy: 82.74 acc (+0.44), close but not a full-data run. Weak generators: Seedream4 fake acc 31.9, image-to-image 22.2. Ranks 1st of 28 detectors on the same images."
+    },
+    {
+      "benchmark": "EvalGEN (5 generators), 500-fake subset",
+      "metric": "accuracy on the fakes only (our inference of the paper's metric, from DDA's row 97.2)",
+      "paper": "acc=99.5",
+      "ours": "acc=98.2 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "acc=98.2",
+      "status": "reference",
+      "note": "NOT reproduced on full data: 500-fake subset (of 55,298), greedy. 98.20 fakes only (-1.30), 99.10 balanced with MSCOCO reals (-0.40). NOVA is the only weak generator (91.0, 100 fakes)."
+    },
+    {
+      "benchmark": "15 held benchmarks, subsampled (L = ceil(500 / generators)), vs 27 detectors on identical images",
+      "metric": "balanced accuracy (mean over generators) and AUROC of the verdict-token logit gap",
+      "paper": "\u2014",
+      "ours": "acc=84.7 / AUROC=91.33 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "acc=84.7 / AUROC=91.33",
+      "status": "reference",
+      "note": "Subsampled, official weights, greedy, unparsed counted wrong (10 of 17,935); mean of the 15 accuracies 84.70 (median detector 76.25, best public CuRe 89.27, MIRROR 95.30). 1st of 28 on RRDataset and RealChain, weak on GANs (ForenSynths 25th). JPEG95: UFD-8 -5.26 acc, DiTFake +0.10."
+    }
+  ],
+  "vib_net": [
+    {
+      "benchmark": "Diffusion-source (SDv1.4-trained), AP and ACC -- HEADLINE",
+      "metric": "AP / acc",
+      "paper": "map=95.53 / acc=85.83",
+      "ours": "mAP=94.08 / acc=85.22",
+      "ours_synthscope": "mAP=94.08 / acc=85.22",
+      "ours_official": "",
+      "status": "reproduced",
+      "note": "Trained in SynthScope with the reconstructed recipe at native resolution (experiments/image/vib_net.sh, job 267846), evaluated on the paper's 15 generators (7 GenImage + 8 ForenSynths GANs) with the official model and test transform (registry vib_net_official; tags vib_net_trained_noresize_genimage7 / _forensynths8, job 267928). The UniversalFakeDetect resize-256 pipeline gave 82.98 / 70.20 (job\u2026"
+    },
+    {
+      "benchmark": "GAN-source (ForenSynths/ProGAN-trained), AP and ACC",
+      "metric": "AP / acc",
+      "paper": "map=93.14 / acc=82.5",
+      "ours": "",
+      "ours_synthscope": "",
+      "ours_official": "",
+      "status": "missing",
+      "note": "Not trained on ProGAN yet. The earlier 61.71 / 57.91 was the SD v1.4-trained model tested on ForenSynths, not this benchmark."
+    }
+  ],
+  "vina": [
+    {
+      "benchmark": "ForenSynths (CNNDetection test, the paper's 11 subsets)",
+      "metric": "pooled accuracy per subset at 0.5 (the official code's metric), mean over subsets; AP mean over subsets",
+      "paper": "acc=86.99 / map=97.78",
+      "ours": "mAP=97.8 / acc=86.93 / AUROC=97.44 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "mAP=97.8 / acc=86.93 / AUROC=97.44",
+      "status": "official",
+      "note": "86.93 ACC / 97.80 AP on the official extension set (90,310 files; the 19 SAN .bmp reals are not listed by the official CSV builder), -0.06 / +0.02; 10 of 11 subsets equal, SAN 83.05 / 95.44 vs 83.79 / 95.16. A reconstruction that keeps the .bmp reals as black images gives 86.99 / 97.77 (SAN equal); that is inferred, not the headline. The balanced mean on those files is 86.98 / 97.80 (bacc field\u2026"
+    },
+    {
+      "benchmark": "UniversalFakeDetect (LDM, 8 sets)",
+      "metric": "pooled accuracy per subset at 0.5 (the official code's metric), mean over subsets; AP mean over subsets",
+      "paper": "acc=94.84 / map=99.01",
+      "ours": "mAP=99.01 / acc=94.84 / AUROC=98.71 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "mAP=99.01 / acc=94.84 / AUROC=98.71",
+      "status": "official",
+      "note": "94.84 ACC / 99.01 AP, equal in all 8 subsets (ldm_200 AP 100.00 vs the paper's 99.99, within 0.01). The unmodified official eval.py gives the same on our files (16,000 files, max per-file diff 4.9e-05, 0 flips) (tag vina_ufd_diffusion8_offmetric, jobs 281654, 66627)."
+    },
+    {
+      "benchmark": "DiTFake (FLUX.1-schnell, PixArt-Sigma, SD3)",
+      "metric": "pooled accuracy per subset at 0.5 (the official code's metric), mean over subsets; AP mean over subsets",
+      "paper": "acc=97.98 / map=99.95",
+      "ours": "mAP=99.95 / acc=97.98 / AUROC=99.94 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "mAP=99.95 / acc=97.98 / AUROC=99.94",
+      "status": "official",
+      "note": "97.98 ACC / 99.95 AP, equal in all 3 subsets (97.11, 100.00, 96.84) (tag vina_ditfake_offmetric, job 281654)."
+    },
+    {
+      "benchmark": "ARForensics (6 subsets shared with the paper)",
+      "metric": "pooled accuracy per subset at 0.5 (the official code's metric), mean over subsets; AP mean over subsets",
+      "paper": "acc=96.36 / map=99.54",
+      "ours": "mAP=99.54 / acc=96.36 / AUROC=99.38 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "mAP=99.54 / acc=96.36 / AUROC=99.38",
+      "status": "official",
+      "note": "Paper value derived: mean of the six shared subsets of Table 15 = 96.36 / 99.54 (the paper's 7-subset mean with MAR is 96.74 / 99.59). 96.36 ACC / 99.54 AP over the six shared subsets, every subset equal to the paper's. Our copy has 7 subsets: those six plus Switti (99.95 / 100.00) and no MAR; bench_eval's mean over our 7 rows (96.88 / 99.60) is not comparable with the paper's 96.74 / 99.59\u2026"
+    },
+    {
+      "benchmark": "GenImage (8 subsets, full val split, 100,000 images)",
+      "metric": "pooled accuracy per subset at 0.5 (the official code's metric), mean over subsets; AP mean over subsets",
+      "paper": "acc=94.74",
+      "ours": "mAP=99.05 / acc=94.74 / AUROC=98.72 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "mAP=99.05 / acc=94.74 / AUROC=98.72",
+      "status": "official",
+      "note": "94.74 ACC / 99.05 AP, equal in all 8 subsets (Midjourney 96.11, SD v1.4 99.89, SD v1.5 99.85, ADM 76.23, GLIDE 94.65, Wukong 99.83, VQDM 94.98, BigGAN 96.38) (tags vina_genimage_val100k_offmetric, vina_genimage_val100k; DAS6 job 66630)."
+    },
+    {
+      "benchmark": "GenImage test bundle (1500 per class and subset)",
+      "metric": "pooled accuracy per subset at 0.5 and AP, mean over the 8 subsets, on a 1500-per-class subsample",
+      "paper": "acc=94.74",
+      "ours": "mAP=98.45 / acc=93.29 / AUROC=97.98 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "mAP=98.45 / acc=93.29 / AUROC=97.98",
+      "status": "reference",
+      "note": "93.29 ACC / 98.45 AP on the 33,000-image test bundle, a subsample (SD v1.4 has 6000), not the paper's split: ADM 70.10, GLIDE 92.73, VQDM 92.07, BigGAN 95.37, the others within 0.4 of the full split. The full split is the row above (tags vina_genimage_full_offmetric, vina_genimage_full; job 281831)."
+    },
+    {
+      "benchmark": "GenVideo-Val (10 generators, overall)",
+      "metric": "overall pooled accuracy and AP at 0.5 over all reals and all fakes (the official code's metric for GenVideo-Val)",
+      "paper": "acc=96.9 / map=99.26",
+      "ours": "mAP=99.26 / acc=96.86 / AUROC=99.14 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "mAP=99.26 / acc=96.86 / AUROC=99.14",
+      "status": "official",
+      "note": "96.86 ACC / 99.26 AP overall (vina_video, ffmpeg 2 fps, central frame); all 10 generators equal Table 17 in recall, F1 and AP; mean recall / F1 / AP 93.20 / 81.91 / 92.83 (the paper's printed mean F1 81.52 is not the mean of its own column, 81.92). Official eval.py on the same videos: max per-file diff 4.5e-05, 0 flips (tags vina_video_genvideo_offmetric, vina_video_genvideo; jobs 281656, 281662)."
+    },
+    {
+      "benchmark": "SynthWildX (dalle3 / firefly / midjourney_v5)",
+      "metric": "pooled accuracy per subset at 0.5 (the official code's metric), mean over subsets; AP mean over subsets",
+      "paper": "acc=92.8",
+      "ours": "mAP=96.36 / acc=91.82 / AUROC=97.46 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "mAP=96.36 / acc=91.82 / AUROC=97.46",
+      "status": "below",
+      "note": "Paper value derived: mean of Table 2's printed 94.5 / 89.2 / 94.7 (the paper prints no mean). 91.82 ACC / 96.36 AP (bAcc 91.76): dalle3 92.80 (-1.70), firefly 89.50 (+0.30), midjourney_v5 93.16 (-1.54). Below the paper. The unmodified official eval.py gives the same per-file scores on our files (1,713 files, max diff 1.7e-05, 0 flips), so the gap is data (our copy: 413 reals and 1,300 fakes\u2026"
+    },
+    {
+      "benchmark": "WildRF (facebook / reddit / twitter)",
+      "metric": "pooled accuracy per subset at 0.5 (the official code's metric), mean over subsets; AP mean over subsets",
+      "paper": "acc=97.13",
+      "ours": "mAP=99.41 / acc=96.12 / AUROC=99.25 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "mAP=99.41 / acc=96.12 / AUROC=99.25",
+      "status": "below",
+      "note": "Paper value derived: mean of Table 2's printed 96.6 / 96.7 / 98.1 (the paper prints no mean). 96.12 ACC / 99.41 AP (bAcc 95.94): facebook 96.25 (-0.35), reddit 94.73 (-1.97), twitter 97.39 (-0.71). Below the paper. The unmodified official eval.py gives the same per-file scores on our files (2,241 files, max diff 1.5e-05, 0 flips), so the gap is data (262 .jfif files are not in the official CSV\u2026"
+    },
+    {
+      "benchmark": "AIGIBench (SocialRF / CommunityAI)",
+      "metric": "pooled accuracy per subset at 0.5 (the official code's metric), mean over subsets; AP mean over subsets",
+      "paper": "acc=92.4",
+      "ours": "mAP=97.33 / acc=92.72 / AUROC=97.6 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "mAP=97.33 / acc=92.72 / AUROC=97.6",
+      "status": "reference",
+      "note": "Paper value derived: mean of Table 2's printed 90.9 / 93.9 (the paper prints no mean). 92.72 ACC / 97.33 AP: SocialRF 89.72 (-1.18), CommunityAI 95.73 (+1.83). The subsets differ from the paper in both directions. The unmodified official eval.py gives the same per-file scores on our files (18,000 files, max diff 5.8e-05, 0 flips), so the difference is the data release or file list, not code (tag\u2026"
+    },
+    {
+      "benchmark": "RRDataset (mean of original / transfer / redigital)",
+      "metric": "pooled accuracy per subset at 0.5 (the official code's metric), mean over subsets; AP mean over subsets",
+      "paper": "acc=82.7",
+      "ours": "mAP=92.77 / acc=82.89 / AUROC=91.69 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "mAP=92.77 / acc=82.89 / AUROC=91.69",
+      "status": "official",
+      "note": "82.89 ACC / 92.77 AP (bAcc 82.90), +0.19: original 94.08, transfer 84.87, redigital 69.73 (fake accuracy 41.72) (tag vina_rrdataset_offmetric, job 281657)."
+    },
+    {
+      "benchmark": "Chameleon",
+      "metric": "pooled accuracy per subset at 0.5 (the official code's metric), mean over subsets; AP mean over subsets",
+      "paper": "acc=91.4",
+      "ours": "",
+      "ours_synthscope": "",
+      "ours_official": "",
+      "status": "missing",
+      "note": "Not run: Chameleon is available by request only."
+    },
+    {
+      "benchmark": "Magic Videos",
+      "metric": "official metric (not run)",
+      "paper": "acc=77.1 / map=95.1",
+      "ours": "",
+      "ours_synthscope": "",
+      "ours_official": "",
+      "status": "missing",
+      "note": "Not run: no data or loader in SynthScope."
+    },
+    {
+      "benchmark": "GenBuster++",
+      "metric": "official metric (not run)",
+      "paper": "acc=90.1",
+      "ours": "",
+      "ours_synthscope": "",
+      "ours_official": "",
+      "status": "missing",
+      "note": "Not run: no data or loader in SynthScope."
+    },
+    {
+      "benchmark": "DeepTraceReward",
+      "metric": "official metric (not run)",
+      "paper": "acc=97.4",
+      "ours": "",
+      "ours_synthscope": "",
+      "ours_official": "",
+      "status": "missing",
+      "note": "Not run: no data or loader in SynthScope."
+    }
+  ],
+  "waverep": [
+    {
+      "benchmark": "GenVideo-Val, the paper's 8 GenVideo generators (PARTIAL comparison)",
+      "metric": "balanced accuracy at 0.5 and AUC, mean over the paper's 8 GenVideo columns (full GenVideo-Val: 10,000 reals + all fakes of each generator, 64 frames)",
+      "paper": "acc=94.83 / auroc=98.03",
+      "ours": "acc=90.3 / AUROC=95.73 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "acc=90.3 / AUROC=95.73",
+      "status": "below",
+      "note": "PARTIAL: the paper's 8 GenVideo columns, scored with GenVideo-Val's own 10,000 reals (the paper does not say which reals it paired). 5 of 8 within ~2 pts; HotShot (60.1 vs 81.4), Show-1 (79.7 vs 92.1) and LaVie (92.1 vs 95.5) NOT reproduced; HotShot fake recall 21%, AUC 75.6 (cause untested)."
+    },
+    {
+      "benchmark": "GenVideo-Val full, 10 generators (zero-shot reference)",
+      "metric": "mean over 10 generators: balanced accuracy at 0.5, AP (fake positive), AUROC; 10,000 reals + all fakes",
+      "paper": "\u2014",
+      "ours": "mAP=79.85 / acc=86.87 / AUROC=92.13 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "mAP=79.85 / acc=86.87 / AUROC=92.13",
+      "status": "reference",
+      "note": "Zero-shot reference, NOT a paper reproduction (the 8 paper columns are in the row above; Sora and WildScrape have no paper cell). mAP (fake positive) is low because of the 10,000 : 56-1400 class imbalance; AUROC is not affected the same way."
+    },
+    {
+      "benchmark": "GenVideo-Val --limit 1000 (zero-shot reference)",
+      "metric": "mean over 10 generators; first 1000 reals and first 1000 fakes per generator (the D3 protocol)",
+      "paper": "\u2014",
+      "ours": "mAP=89.81 / acc=86.62 / AUROC=92.09 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "mAP=89.81 / acc=86.62 / AUROC=92.09",
+      "status": "reference",
+      "note": "Zero-shot reference, NOT a paper reproduction: the first 1000 clips per class (--limit 1000), so up to 1000 fakes and exactly 1000 reals per generator."
+    },
+    {
+      "benchmark": "VideoPhy --limit 1000 (zero-shot reference)",
+      "metric": "mean over the 8 generators online; first 1000 reals, up to 1000 fakes per generator",
+      "paper": "\u2014",
+      "ours": "mAP=93.21 / acc=90.0 / AUROC=96.54 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "mAP=93.21 / acc=90.0 / AUROC=96.54",
+      "status": "reference",
+      "note": "Zero-shot reference, NOT a paper reproduction; first 1000 clips per class (--limit 1000); 8 of the 10 VideoPhy generators (dead links skipped). Weakest: OpenSora and ZeroScope."
+    },
+    {
+      "benchmark": "VidProM --limit 1000 (zero-shot reference)",
+      "metric": "mean over 4 generators (ModelScope, Pika, Text2Video-Zero, VideoCrafter2); first 1000 clips per class",
+      "paper": "\u2014",
+      "ours": "mAP=98.11 / acc=89.85 / AUROC=98.06 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "mAP=98.11 / acc=89.85 / AUROC=98.06",
+      "status": "reference",
+      "note": "Zero-shot reference, NOT a paper reproduction; first 1000 clips per class (--limit 1000); 2 Pika fakes (00642, 00891) are empty 0-byte files in our copy, so OpenCV decodes no frame; excluded (998 scored). VidProM is non-commercial."
+    },
+    {
+      "benchmark": "EvalCrafter (zero-shot reference)",
+      "metric": "mean over 14 generators; the fakes of each generator vs the first 1000 GenVideo-Val MSR-VTT reals",
+      "paper": "\u2014",
+      "ours": "mAP=96.93 / acc=92.84 / AUROC=97.17 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "mAP=96.93 / acc=92.84 / AUROC=97.17",
+      "status": "reference",
+      "note": "Zero-shot reference, NOT a paper reproduction. EvalCrafter has no reals of its own: the reals are the first 1000 GenVideo-Val MSR-VTT videos (--limit 1000), the same for every generator."
+    },
+    {
+      "benchmark": "The paper's own test set: Allegro, CogVideoX1.5, Open-Sora-Plan, Mochi-1, NOVA, Sora, FLUX vs 300 Panda-70M reals (NOT HELD)",
+      "metric": "balanced accuracy and AUC",
+      "paper": "\u2014",
+      "ours": "",
+      "ours_synthscope": "",
+      "ours_official": "",
+      "status": "missing",
+      "note": "NOT HELD: the 2,100 fakes are downloadable from grip.unina.it, but the 300 real clips are Panda-70M YouTube videos that need dataset/script_download_real.py with a YouTube downloader and cookies; not scraped. Without the reals there is no AUC or balanced accuracy, so a fakes-only run would not be the paper's benchmark."
+    }
+  ],
+  "waverep_g4": [
+    {
+      "benchmark": "GenVideo-Val, the paper's 8 GenVideo generators (reference only: G4 is not the paper's single-generator model)",
+      "metric": "balanced accuracy at 0.5 and AUC, mean over the paper's 8 GenVideo columns (full GenVideo-Val, 64 frames)",
+      "paper": "\u2014",
+      "ours": "acc=96.3 / AUROC=99.05 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "acc=96.3 / AUROC=99.05",
+      "status": "reference",
+      "note": "REFERENCE ONLY: G4 is trained on four generators, not the paper's single-generator setting (the paper's G1 values are in the waverep rows). PARTIAL as for G1: GenVideo-Val's own 10,000 reals (the paper's pairing is unstated). Above the paper's G1 on every column but Gen2 AUC, by up to 4.7 bAcc (Show-1)."
+    },
+    {
+      "benchmark": "GenVideo-Val full, 10 generators (zero-shot reference)",
+      "metric": "mean over 10 generators: balanced accuracy at 0.5, AP (fake positive), AUROC; 10,000 reals + all fakes",
+      "paper": "\u2014",
+      "ours": "mAP=88.88 / acc=93.28 / AUROC=96.69 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "mAP=88.88 / acc=93.28 / AUROC=96.69",
+      "status": "reference",
+      "note": "Zero-shot reference, NOT a paper reproduction (the 8 paper columns are in the row above; Sora and WildScrape have no paper cell). mAP (fake positive) is low because of the 10,000 : 56-1400 class imbalance; AUROC is not affected the same way."
+    },
+    {
+      "benchmark": "GenVideo-Val --limit 1000 (zero-shot reference)",
+      "metric": "mean over 10 generators; first 1000 reals and first 1000 fakes per generator (the D3 protocol)",
+      "paper": "\u2014",
+      "ours": "mAP=94.47 / acc=92.65 / AUROC=96.53 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "mAP=94.47 / acc=92.65 / AUROC=96.53",
+      "status": "reference",
+      "note": "Zero-shot reference, NOT a paper reproduction: the first 1000 clips per class (--limit 1000), so up to 1000 fakes and exactly 1000 reals per generator."
+    },
+    {
+      "benchmark": "VideoPhy --limit 1000 (zero-shot reference)",
+      "metric": "mean over the 8 generators online; first 1000 reals, up to 1000 fakes per generator",
+      "paper": "\u2014",
+      "ours": "mAP=98.2 / acc=95.73 / AUROC=99.29 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "mAP=98.2 / acc=95.73 / AUROC=99.29",
+      "status": "reference",
+      "note": "Zero-shot reference, NOT a paper reproduction; first 1000 clips per class (--limit 1000); 8 of the 10 VideoPhy generators (dead links skipped). Weakest: OpenSora and ZeroScope."
+    },
+    {
+      "benchmark": "VidProM --limit 1000 (zero-shot reference)",
+      "metric": "mean over 4 generators (ModelScope, Pika, Text2Video-Zero, VideoCrafter2); first 1000 clips per class",
+      "paper": "\u2014",
+      "ours": "mAP=99.29 / acc=95.8 / AUROC=99.25 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "mAP=99.29 / acc=95.8 / AUROC=99.25",
+      "status": "reference",
+      "note": "Zero-shot reference, NOT a paper reproduction; first 1000 clips per class (--limit 1000); 2 Pika fakes (00642, 00891) are empty 0-byte files in our copy, so OpenCV decodes no frame; excluded (998 scored). VidProM is non-commercial."
+    },
+    {
+      "benchmark": "EvalCrafter (zero-shot reference)",
+      "metric": "mean over 14 generators; the fakes of each generator vs the first 1000 GenVideo-Val MSR-VTT reals",
+      "paper": "\u2014",
+      "ours": "mAP=99.19 / acc=96.55 / AUROC=99.29 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "mAP=99.19 / acc=96.55 / AUROC=99.29",
+      "status": "reference",
+      "note": "Zero-shot reference, NOT a paper reproduction. EvalCrafter has no reals of its own: the reals are the first 1000 GenVideo-Val MSR-VTT videos (--limit 1000), the same for every generator."
+    }
+  ],
+  "wevis": [
+    {
+      "benchmark": "GenBuster-Bench (GB), 40% subsample of every folder (1,260 clips: 400 real + 860 fake), IN-DISTRIBUTION",
+      "metric": "accuracy over the clips, one row per clip, fake = positive (official scripts/evaluate.py: invalid answers wrong, tool errors excluded; none here)",
+      "paper": "acc=97.7 / fake_recall=99.3 / fake_f1=98.3",
+      "ours": "acc=97.3 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "acc=97.3",
+      "status": "reference",
+      "note": "IN-DISTRIBUTION, 40% subsample (status reference, as Veritas++'s subsets), so not a held-out result. Official weights, greedy, audio off (the first ceil(0.4 n) sorted, sha256-named clips of every folder): 97.30 acc (95% Wilson 96.25-98.06; paper 97.7 inside), fake recall 99.19, F1 98.05, real acc 93.25 (paper, implied: 94.3); in-domain / OOD / wild fakes 99.5 / 99.25 / 96.67 vs 99.7 / 99.6 /\u2026"
+    },
+    {
+      "benchmark": "GenBuster-Bench++ (GB++, video track), 40% subsample (800 clips: 400 real + 400 fake), IN-DISTRIBUTION",
+      "metric": "accuracy over the clips, one row per clip, fake = positive (official scripts/evaluate.py)",
+      "paper": "acc=97.5 / fake_recall=97.2 / fake_f1=97.4",
+      "ours": "acc=97.88 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "acc=97.88",
+      "status": "reference",
+      "note": "IN-DISTRIBUTION, 40% subsample (status reference), so not a held-out result. Official weights, greedy, audio off: 97.88 acc (95% Wilson 96.62-98.67; paper 97.5 inside), fake recall 97.50, F1 97.87, real acc 98.25. The paper's out-of-domain set, but from the same BusterX family as GenBuster-200K (in its training data): 1st of 9 (VINA 89.00), not a held-out result."
+    },
+    {
+      "benchmark": "4 held subsets (GenVideo-Val, VideoPhy, VidProM, EvalCrafter; L = ceil(250 / generators)) vs 8 video detectors on identical files",
+      "metric": "balanced accuracy (mean over generators) from the agent's verdict and AUROC of the verdict-token logit gap, unweighted mean over the 4 subsets",
+      "paper": "\u2014",
+      "ours": "acc=85.59 / AUROC=90.23 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "acc=85.59 / AUROC=90.23",
+      "status": "reference",
+      "note": "HEADLINE (held out for every detector): 85.59 acc / 90.23 AUROC, 7th of 9 (SPLIT 99.41 / 100.0; median 91.40 / 96.31). Per subset 85.20 / 86.33 / 85.52 / 85.32 acc. Fake accuracy 97.7-98.4, real accuracy 72-75: it calls about 1 in 4 of the low-resolution GenVideo-Val MSR-VTT reals fake (37 of 138 real rows); the pooled one-row-per-clip accuracy is 93.0-96.7."
+    },
+    {
+      "benchmark": "6 subsets including the in-distribution GenBuster-Bench / ++ (not a held-out mean)",
+      "metric": "balanced accuracy (mean over generators) and AUROC, unweighted mean over the 6 subsets",
+      "paper": "\u2014",
+      "ours": "acc=89.29 / AUROC=92.61 (official wts)",
+      "ours_synthscope": "",
+      "ours_official": "acc=89.29 / AUROC=92.61",
+      "status": "reference",
+      "note": "89.29 acc / 92.61 AUROC, 2nd of 9 by accuracy (VINA 94.29), but GenBuster-Bench / ++ are in its training distribution, so the fair number is the held-out mean of the 4 (85.59 / 90.23, 7th of 9)."
+    },
+    {
+      "benchmark": "MintVid General (6 generator categories: Hailuo, Jimeng, Kling, Seedance, Sora2, Wan2.5)",
+      "metric": "accuracy, the official repeated-reference protocol (not compared: benchmark not held)",
+      "paper": "acc=88.0",
+      "ours": "",
+      "ours_synthscope": "",
+      "ours_official": "",
+      "status": "missing",
+      "note": "Not held (not downloaded), so there is no comparable number."
+    },
+    {
+      "benchmark": "AgenticCue OOD-Agentic (Visual, Physical, OCR, Common sense, Audio; 500 generated + 500 real each)",
+      "metric": "accuracy per category (not compared: benchmark not held; the audio category needs the audio tools, which are off here)",
+      "paper": "\u2014",
+      "ours": "",
+      "ours_synthscope": "",
+      "ours_official": "",
+      "status": "missing",
+      "note": "Not held (not downloaded), so there is no comparable number."
+    }
+  ]
+}

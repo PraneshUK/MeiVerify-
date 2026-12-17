@@ -1,0 +1,18 @@
+experiment: vlm_lora_attn_mlp
+method: qlora
+# Rank filled from best of r-sweep at train time; default 16
+lora:
+  r: 16
+  alpha: 32
+  dropout: 0.05
+  target_modules:
+    - q_proj
+    - k_proj
+    - v_proj
+    - o_proj
+    - gate_proj
+    - up_proj
+    - down_proj
+train:
+  epochs: 3
+  lr: 2.0e-4

@@ -1,0 +1,28 @@
+defaults:
+  - /model/default
+  - _self_
+
+model_type: spai
+backbone_name: ViT-B/16
+freeze_backbone: true
+input_size: 224          # per-patch size (the circular spectral mask is built at this size)
+mask_radius: 16
+projection_dim: 1024
+# Spectral Context Attention over a grid of 224 patches (official fixed-res variant = 448 -> 2x2 grid).
+# Feed the model 448x448 inputs (see the spai transform); set use_sca=false to recover the old
+# single-patch fixed-resolution model.
+use_sca: true
+patch_size: 224
+patch_stride: 224
+num_heads: 12
+attn_embed_dim: 1536
+minimum_patches: 4
+# Training-only regularisation of the official model (inactive at inference): SID_DROPOUT 0.5 also applies to the
+# Spectral Context Attention, and the frozen backbone uses stochastic depth (DROP_PATH_RATE 0.1) in training mode.
+sca_dropout: 0.5
+drop_path_rate: 0.1
+
+# Test-time preprocessing (official): inference and benchmarks. SPAI takes [0, 1] images (ImageNet normalization is
+# applied inside the model).
+eval_transform_list: [cap_long_side_1024, to_dtype]
+# No training lists: SPAI trains on dataset image/spai_train, which builds its own official transforms.

@@ -1,0 +1,50 @@
+# Compute profile: T4 16GB-class OR local RTX 3050 6GB (batch auto-scaled).
+# Swin-T backbone, 384px crops, subset data.
+name: t4
+hardware:
+  target_vram_gb: 6          # this machine: RTX 3050 Laptop 6GB
+  min_vram_gb: 4
+  allow_cpu: true
+
+model:
+  backbone: swin_tiny_patch4_window7_224
+  image_size: 384
+  crop_size: 384
+  tile_size: 384
+  tile_overlap: 64
+
+data:
+  # Subset sizes (source documents) — keep Phase 1/2 feasible on 6GB + limited disk
+  casia_max_images: 4000
+  doctamper_max_images: 2000
+  synthetic_per_split:
+    train: 3000
+    val: 500
+    test: 500
+  authentic_sources:
+    - cord
+    - sroie
+    - funsd
+  max_authentic_docs: 2000
+
+train:
+  batch_size: 2
+  grad_accum_steps: 8        # effective batch ≈ 16
+  num_workers: 2
+  epochs: 20
+  lr_head: 1.0e-4
+  lr_backbone: 1.0e-5
+  weight_decay: 0.05
+  warmup_epochs: 2
+  amp: true
+  grad_checkpointing: true
+  ema_decay: 0.999
+  early_stop_patience: 5
+  early_stop_metric: val_pixel_f1
+
+vlm:
+  model_name: HuggingFaceTB/SmolVLM-Instruct   # 2B Qwen2-VL needs more VRAM
+  fallback_model_name: HuggingFaceTB/SmolVLM-Instruct
+  batch_size: 1
+  max_seq_len: 512
+  lora_r: 8

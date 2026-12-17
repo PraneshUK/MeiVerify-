@@ -1,0 +1,24 @@
+experiment: dual_stream
+model:
+  type: dual_stream
+  noise_stream: true
+  bayar_kernel: 5
+  srm_filters: true
+  se_fusion: true
+  decoder: fpn
+  cls_pooling: topk_mean
+  topk: 0.05
+  ela_channel: false   # enabled in Phase 3.5
+
+train:
+  loss:
+    lambda_seg: 2.0
+    lambda_cls: 0.5
+    bce_pos_weight: auto
+    dice: true
+    focal_gamma: 2.0
+  optimizer: adamw
+  early_stop_patience: 6
+
+eval:
+  target_fpr: 0.01

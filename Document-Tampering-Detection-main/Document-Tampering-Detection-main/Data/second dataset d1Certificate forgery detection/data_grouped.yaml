@@ -1,0 +1,7 @@
+path: D:\kenen\Documents\Projects\Fraud Detection\Data\second dataset d1Certificate forgery detection
+train: train_grouped.txt
+val: val_grouped.txt
+test: test_grouped.txt
+
+nc: 2
+names: ['fake', 'true']

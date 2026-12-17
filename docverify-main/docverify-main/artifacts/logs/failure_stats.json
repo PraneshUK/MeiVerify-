@@ -1,0 +1,10 @@
+{
+  "experiment": "dual_stream",
+  "checkpoint": "C:\\Users\\Ibteshamul Haque\\docverify\\artifacts\\checkpoints\\dual_stream\\best.pt",
+  "n_cases": 200,
+  "kind_counts": {
+    "ok": 157,
+    "false_negative": 42,
+    "false_positive": 1
+  }
+}

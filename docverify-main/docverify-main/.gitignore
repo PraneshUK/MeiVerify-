@@ -1,0 +1,67 @@
+# Secrets and local env
+.env
+.env.local
+*.pem
+kaggle.json
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg
+.venv/
+venv/
+env/
+
+# Large / regenerable data and run artifacts
+data/**
+!data/.gitkeep
+artifacts/**
+!artifacts/.gitkeep
+# Track portfolio figures + auto-generated metric tables only
+!artifacts/figures/
+!artifacts/figures/**
+!artifacts/logs/
+artifacts/logs/**
+!artifacts/logs/detector_comparison.md
+!artifacts/logs/detector_comparison.json
+!artifacts/logs/phase1_shortcut_probe.json
+!artifacts/logs/*/
+!artifacts/logs/*/result.json
+!artifacts/logs/robustness/
+!artifacts/logs/robustness/**
+!artifacts/logs/failure_stats.json
+!artifacts/figures/robustness/
+!artifacts/figures/robustness/**
+!artifacts/figures/failures/
+!artifacts/figures/failures/**
+
+# Checkpoints and experiment dumps
+*.pt
+*.pth
+*.ckpt
+*.onnx
+runs/
+wandb/
+tb_logs/
+.cache/
+huggingface/
+
+# IDE / OS
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Notebooks
+.ipynb_checkpoints/

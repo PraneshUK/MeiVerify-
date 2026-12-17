@@ -1,0 +1,83 @@
+{
+  "splits": {
+    "train": {
+      "n": 2000,
+      "class_balance": {
+        "0": 1000,
+        "1": 1000
+      },
+      "manip_types": {
+        "authentic": 1000,
+        "erasure": 250,
+        "text_replace": 250,
+        "copy_move": 250,
+        "splice": 250
+      },
+      "resolution": {
+        "h_mean": 1200.0,
+        "w_mean": 900.0,
+        "h_min": 1200,
+        "h_max": 1200
+      },
+      "tamper_area_frac": {
+        "mean": 0.0026519722222222222,
+        "median": 0.0020041666666666667,
+        "min": 0.00023703703703703704,
+        "max": 0.04562685185185185
+      }
+    },
+    "val": {
+      "n": 400,
+      "class_balance": {
+        "0": 200,
+        "1": 200
+      },
+      "manip_types": {
+        "authentic": 200,
+        "erasure": 50,
+        "splice": 50,
+        "copy_move": 50,
+        "text_replace": 50
+      },
+      "resolution": {
+        "h_mean": 1200.0,
+        "w_mean": 900.0,
+        "h_min": 1200,
+        "h_max": 1200
+      },
+      "tamper_area_frac": {
+        "mean": 0.002829203703703703,
+        "median": 0.0022722222222222224,
+        "min": 0.0002777777777777778,
+        "max": 0.029912037037037036
+      }
+    },
+    "test": {
+      "n": 400,
+      "class_balance": {
+        "1": 200,
+        "0": 200
+      },
+      "manip_types": {
+        "text_replace": 50,
+        "erasure": 50,
+        "splice": 50,
+        "copy_move": 50,
+        "authentic": 200
+      },
+      "resolution": {
+        "h_mean": 1200.0,
+        "w_mean": 900.0,
+        "h_min": 1200,
+        "h_max": 1200
+      },
+      "tamper_area_frac": {
+        "mean": 0.0025506435185185185,
+        "median": 0.0020518518518518516,
+        "min": 0.0002101851851851852,
+        "max": 0.009411111111111111
+      }
+    }
+  },
+  "global_tamper_area_n": 1400
+}

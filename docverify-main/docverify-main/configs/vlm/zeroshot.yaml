@@ -1,0 +1,12 @@
+experiment: vlm_zeroshot
+method: zeroshot
+model:
+  # resolved from profile; override here if needed
+  load_in_4bit: true
+eval:
+  max_new_tokens: 512
+  temperature: 0.0
+  datasets:
+    - cord
+    - sroie
+    - funsd

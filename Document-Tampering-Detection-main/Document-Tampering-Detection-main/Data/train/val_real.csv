@@ -1,0 +1,45 @@
+Path,Polygon
+authentic/degree_auth_10.jpg,[]
+tampered/degree_tamp_10.jpg,"[[[451, 351], [744, 351], [744, 422], [451, 422]]]"
+authentic/degree_auth_11.jpg,[]
+tampered/degree_tamp_11.jpg,"[[[368, 344], [832, 344], [832, 424], [368, 424]]]"
+authentic/degree_auth_12.jpg,[]
+tampered/degree_tamp_12.jpg,"[[[463, 349], [739, 349], [739, 410], [463, 410]]]"
+authentic/degree_auth_27.jpg,[]
+tampered/degree_tamp_27.jpg,"[[[427, 351], [775, 351], [775, 420], [427, 420]]]"
+authentic/degree_auth_30.jpg,[]
+tampered/degree_tamp_30.jpg,"[[[328, 350], [881, 350], [881, 411], [328, 411]]]"
+authentic/degree_auth_31.jpg,[]
+tampered/degree_tamp_31.jpg,"[[[456, 352], [747, 352], [747, 409], [456, 409]]]"
+authentic/degree_auth_6.jpg,[]
+tampered/degree_tamp_6.jpg,"[[[348, 349], [859, 349], [859, 425], [348, 425]]]"
+authentic/marksheet_auth_0.jpg,[]
+tampered/marksheet_tamp_0.jpg,"[[[510, 362], [541, 362], [541, 387], [510, 387]]]"
+authentic/marksheet_auth_6.jpg,[]
+tampered/marksheet_tamp_6.jpg,"[[[510, 362], [541, 362], [541, 387], [510, 387]]]"
+authentic/offer_letter_auth_13.jpg,[]
+tampered/offer_letter_tamp_13.jpg,"[[[452, 482], [613, 482], [613, 511], [452, 511]]]"
+authentic/offer_letter_auth_15.jpg,[]
+tampered/offer_letter_tamp_15.jpg,"[[[452, 482], [613, 482], [613, 511], [452, 511]]]"
+authentic/offer_letter_auth_19.jpg,[]
+tampered/offer_letter_tamp_19.jpg,"[[[452, 481], [613, 481], [613, 511], [452, 511]]]"
+authentic/offer_letter_auth_37.jpg,[]
+tampered/offer_letter_tamp_37.jpg,"[[[452, 482], [613, 482], [613, 511], [452, 511]]]"
+authentic/offer_letter_auth_9.jpg,[]
+tampered/offer_letter_tamp_9.jpg,"[[[452, 482], [613, 482], [613, 511], [452, 511]]]"
+authentic/payslip_auth_16.jpg,[]
+tampered/payslip_tamp_16.jpg,"[[[172, 648], [281, 648], [281, 675], [172, 675]]]"
+authentic/payslip_auth_19.jpg,[]
+tampered/payslip_tamp_19.jpg,"[[[172, 648], [281, 648], [281, 675], [172, 675]]]"
+authentic/payslip_auth_2.jpg,[]
+tampered/payslip_tamp_2.jpg,"[[[172, 648], [279, 648], [279, 675], [172, 675]]]"
+authentic/payslip_auth_20.jpg,[]
+tampered/payslip_tamp_20.jpg,"[[[172, 648], [281, 648], [281, 675], [172, 675]]]"
+authentic/payslip_auth_24.jpg,[]
+tampered/payslip_tamp_24.jpg,"[[[172, 648], [279, 648], [279, 675], [172, 675]]]"
+authentic/payslip_auth_25.jpg,[]
+tampered/payslip_tamp_25.jpg,"[[[172, 648], [281, 648], [281, 675], [172, 675]]]"
+authentic/payslip_auth_29.jpg,[]
+tampered/payslip_tamp_29.jpg,"[[[172, 648], [281, 648], [281, 675], [172, 675]]]"
+authentic/payslip_auth_37.jpg,[]
+tampered/payslip_tamp_37.jpg,"[[[172, 648], [281, 648], [281, 675], [172, 675]]]"

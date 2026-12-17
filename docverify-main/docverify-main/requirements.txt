@@ -1,0 +1,53 @@
+# Pinned for reproducibility. Install: pip install -r requirements.txt
+#
+# PyTorch (install FIRST — CUDA wheel, Python 3.13 + RTX 3050 / driver CUDA 13.x):
+#   pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cu124
+# Verified on this machine: torch 2.6.0+cu124, RTX 3050 Laptop 6GB.
+#
+# Full stack beyond Phase 0 will pull the remaining pins; Phase 0 needs at least:
+#   torch, torchvision, numpy, PyYAML, python-dotenv, pytest, tensorboard
+
+torch==2.6.0
+torchvision==0.21.0
+timm==1.0.15
+transformers==4.48.0
+accelerate==1.2.1
+peft==0.14.0
+# bitsandbytes: optional on Windows; QLoRA Phase 4 may use alternative 4bit path
+# bitsandbytes==0.45.0
+datasets==3.2.0
+huggingface-hub==0.27.0
+
+albumentations==1.4.24
+opencv-python-headless==4.10.0.84
+Pillow==11.1.0
+numpy==2.2.1
+scipy==1.15.0
+scikit-learn==1.6.0
+scikit-image==0.25.0
+pandas==2.2.3
+matplotlib==3.10.0
+seaborn==0.13.2
+tqdm==4.67.1
+PyYAML==6.0.2
+omegaconf==2.3.0
+python-dotenv==1.0.1
+einops==0.8.0
+safetensors==0.5.0
+
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+python-multipart==0.0.20
+pydantic==2.10.4
+
+wandb==0.19.1
+tensorboard==2.18.0
+
+pytest==8.3.4
+pytest-cov==6.0.0
+httpx==0.28.1
+
+# Optional / platform-sensitive
+# kaggle==1.6.17
+# onnx==1.17.0
+# onnxruntime-gpu==1.20.1

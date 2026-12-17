@@ -1,0 +1,7 @@
+path: D:\kenen\Documents\Projects\Fraud Detection\Data\detector_combined
+train: train_combined.txt
+val: val_firstds.txt
+test: test_d1.txt
+
+nc: 2
+names: ['fake', 'true']

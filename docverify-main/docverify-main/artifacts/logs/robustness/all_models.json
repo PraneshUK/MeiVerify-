@@ -1,0 +1,1456 @@
+{
+  "baseline_scratch_cnn": {
+    "experiment": "baseline_scratch_cnn",
+    "checkpoint": "C:\\Users\\Ibteshamul Haque\\docverify\\artifacts\\checkpoints\\baseline_scratch_cnn\\best.pt",
+    "clean": {
+      "auc": 0.601625,
+      "ap": 0.64092493718929,
+      "pixel_iou": NaN,
+      "pixel_f1": NaN,
+      "n": 400.0
+    },
+    "perturbations": {
+      "jpeg_recompress[quality=90]": {
+        "auc": 0.599825,
+        "ap": 0.6409829448417442,
+        "pixel_iou": NaN,
+        "pixel_f1": NaN,
+        "n": 400.0,
+        "family": "jpeg_recompress",
+        "params": {
+          "quality": 90
+        },
+        "delta_auc": -0.0017999999999999128
+      },
+      "jpeg_recompress[quality=75]": {
+        "auc": 0.5963375,
+        "ap": 0.6360801108152897,
+        "pixel_iou": NaN,
+        "pixel_f1": NaN,
+        "n": 400.0,
+        "family": "jpeg_recompress",
+        "params": {
+          "quality": 75
+        },
+        "delta_auc": -0.0052875000000000005
+      },
+      "jpeg_recompress[quality=60]": {
+        "auc": 0.59245,
+        "ap": 0.6259943130915375,
+        "pixel_iou": NaN,
+        "pixel_f1": NaN,
+        "n": 400.0,
+        "family": "jpeg_recompress",
+        "params": {
+          "quality": 60
+        },
+        "delta_auc": -0.009174999999999933
+      },
+      "jpeg_recompress[quality=45]": {
+        "auc": 0.599625,
+        "ap": 0.6306398512852297,
+        "pixel_iou": NaN,
+        "pixel_f1": NaN,
+        "n": 400.0,
+        "family": "jpeg_recompress",
+        "params": {
+          "quality": 45
+        },
+        "delta_auc": -0.0020000000000000018
+      },
+      "jpeg_recompress[quality=30]": {
+        "auc": 0.5716,
+        "ap": 0.6125714259683898,
+        "pixel_iou": NaN,
+        "pixel_f1": NaN,
+        "n": 400.0,
+        "family": "jpeg_recompress",
+        "params": {
+          "quality": 30
+        },
+        "delta_auc": -0.03002499999999997
+      },
+      "downscale_upscale[scale=0.75]": {
+        "auc": 0.48492500000000005,
+        "ap": 0.5316024108287298,
+        "pixel_iou": NaN,
+        "pixel_f1": NaN,
+        "n": 400.0,
+        "family": "downscale_upscale",
+        "params": {
+          "scale": 0.75
+        },
+        "delta_auc": -0.11669999999999991
+      },
+      "downscale_upscale[scale=0.5]": {
+        "auc": 0.4532625,
+        "ap": 0.5032202417273229,
+        "pixel_iou": NaN,
+        "pixel_f1": NaN,
+        "n": 400.0,
+        "family": "downscale_upscale",
+        "params": {
+          "scale": 0.5
+        },
+        "delta_auc": -0.14836249999999995
+      },
+      "downscale_upscale[scale=0.35]": {
+        "auc": 0.4466875,
+        "ap": 0.49100894159106095,
+        "pixel_iou": NaN,
+        "pixel_f1": NaN,
+        "n": 400.0,
+        "family": "downscale_upscale",
+        "params": {
+          "scale": 0.35
+        },
+        "delta_auc": -0.15493749999999995
+      },
+      "gaussian_blur[sigma=0.5]": {
+        "auc": 0.5338624999999999,
+        "ap": 0.5771032159531594,
+        "pixel_iou": NaN,
+        "pixel_f1": NaN,
+        "n": 400.0,
+        "family": "gaussian_blur",
+        "params": {
+          "sigma": 0.5
+        },
+        "delta_auc": -0.06776250000000006
+      },
+      "gaussian_blur[sigma=1]": {
+        "auc": 0.4445875000000001,
+        "ap": 0.4991698162322179,
+        "pixel_iou": NaN,
+        "pixel_f1": NaN,
+        "n": 400.0,
+        "family": "gaussian_blur",
+        "params": {
+          "sigma": 1.0
+        },
+        "delta_auc": -0.15703749999999989
+      },
+      "gaussian_blur[sigma=1.5]": {
+        "auc": 0.44966249999999997,
+        "ap": 0.4965493703770403,
+        "pixel_iou": NaN,
+        "pixel_f1": NaN,
+        "n": 400.0,
+        "family": "gaussian_blur",
+        "params": {
+          "sigma": 1.5
+        },
+        "delta_auc": -0.1519625
+      },
+      "motion_blur[kernel=5]": {
+        "auc": 0.5412125,
+        "ap": 0.5693592065962118,
+        "pixel_iou": NaN,
+        "pixel_f1": NaN,
+        "n": 400.0,
+        "family": "motion_blur",
+        "params": {
+          "kernel": 5
+        },
+        "delta_auc": -0.06041249999999998
+      },
+      "motion_blur[kernel=9]": {
+        "auc": 0.5453,
+        "ap": 0.5672412524998413,
+        "pixel_iou": NaN,
+        "pixel_f1": NaN,
+        "n": 400.0,
+        "family": "motion_blur",
+        "params": {
+          "kernel": 9
+        },
+        "delta_auc": -0.05632499999999996
+      },
+      "brightness_contrast[brightness=0.2,contrast=0.2]": {
+        "auc": 0.6628250000000001,
+        "ap": 0.732252258814473,
+        "pixel_iou": NaN,
+        "pixel_f1": NaN,
+        "n": 400.0,
+        "family": "brightness_contrast",
+        "params": {
+          "brightness": 0.2,
+          "contrast": 0.2
+        },
+        "delta_auc": 0.06120000000000014
+      },
+      "brightness_contrast[brightness=-0.2,contrast=-0.2]": {
+        "auc": 0.6447875,
+        "ap": 0.6477273500192704,
+        "pixel_iou": NaN,
+        "pixel_f1": NaN,
+        "n": 400.0,
+        "family": "brightness_contrast",
+        "params": {
+          "brightness": -0.2,
+          "contrast": -0.2
+        },
+        "delta_auc": 0.04316249999999999
+      },
+      "brightness_contrast[brightness=0.3,contrast=0.3]": {
+        "auc": 0.572875,
+        "ap": 0.6134069425686177,
+        "pixel_iou": NaN,
+        "pixel_f1": NaN,
+        "n": 400.0,
+        "family": "brightness_contrast",
+        "params": {
+          "brightness": 0.3,
+          "contrast": 0.3
+        },
+        "delta_auc": -0.028749999999999942
+      },
+      "brightness_contrast[brightness=-0.3,contrast=-0.3]": {
+        "auc": 0.592325,
+        "ap": 0.5755218744751591,
+        "pixel_iou": NaN,
+        "pixel_f1": NaN,
+        "n": 400.0,
+        "family": "brightness_contrast",
+        "params": {
+          "brightness": -0.3,
+          "contrast": -0.3
+        },
+        "delta_auc": -0.009299999999999975
+      },
+      "noise[gaussian_std=5,poisson_scale=0]": {
+        "auc": 0.6283625,
+        "ap": 0.6778448984675575,
+        "pixel_iou": NaN,
+        "pixel_f1": NaN,
+        "n": 400.0,
+        "family": "noise",
+        "params": {
+          "gaussian_std": 5,
+          "poisson_scale": 0.0
+        },
+        "delta_auc": 0.02673750000000008
+      },
+      "noise[gaussian_std=10,poisson_scale=0.02]": {
+        "auc": 0.676525,
+        "ap": 0.7374786151677626,
+        "pixel_iou": NaN,
+        "pixel_f1": NaN,
+        "n": 400.0,
+        "family": "noise",
+        "params": {
+          "gaussian_std": 10,
+          "poisson_scale": 0.02
+        },
+        "delta_auc": 0.07490000000000008
+      },
+      "noise[gaussian_std=20,poisson_scale=0.05]": {
+        "auc": 0.6554125000000001,
+        "ap": 0.697888108999285,
+        "pixel_iou": NaN,
+        "pixel_f1": NaN,
+        "n": 400.0,
+        "family": "noise",
+        "params": {
+          "gaussian_std": 20,
+          "poisson_scale": 0.05
+        },
+        "delta_auc": 0.0537875000000001
+      },
+      "screenshot[dpi=72]": {
+        "auc": 0.4509750000000001,
+        "ap": 0.5004005988939204,
+        "pixel_iou": NaN,
+        "pixel_f1": NaN,
+        "n": 400.0,
+        "family": "screenshot",
+        "params": {
+          "dpi": 72
+        },
+        "delta_auc": -0.15064999999999984
+      },
+      "screenshot[dpi=96]": {
+        "auc": 0.4574375,
+        "ap": 0.5100091208570563,
+        "pixel_iou": NaN,
+        "pixel_f1": NaN,
+        "n": 400.0,
+        "family": "screenshot",
+        "params": {
+          "dpi": 96
+        },
+        "delta_auc": -0.14418749999999997
+      },
+      "screenshot[dpi=150]": {
+        "auc": 0.601625,
+        "ap": 0.64092493718929,
+        "pixel_iou": NaN,
+        "pixel_f1": NaN,
+        "n": 400.0,
+        "family": "screenshot",
+        "params": {
+          "dpi": 150
+        },
+        "delta_auc": 0.0
+      },
+      "print_scan[rotation_deg=1.5,paper_texture=0.05,moire=0.03,resample=0.9]": {
+        "auc": 0.50815,
+        "ap": 0.5680420224485158,
+        "pixel_iou": NaN,
+        "pixel_f1": NaN,
+        "n": 400.0,
+        "family": "print_scan",
+        "params": {
+          "rotation_deg": 1.5,
+          "paper_texture": 0.05,
+          "moire": 0.03,
+          "resample": 0.9
+        },
+        "delta_auc": -0.09347499999999997
+      },
+      "print_scan[rotation_deg=3,paper_texture=0.1,moire=0.06,resample=0.8]": {
+        "auc": 0.41924999999999996,
+        "ap": 0.5021375490076923,
+        "pixel_iou": NaN,
+        "pixel_f1": NaN,
+        "n": 400.0,
+        "family": "print_scan",
+        "params": {
+          "rotation_deg": 3.0,
+          "paper_texture": 0.1,
+          "moire": 0.06,
+          "resample": 0.8
+        },
+        "delta_auc": -0.182375
+      },
+      "realistic_upload[downscale=0.7,jpeg_quality=60,blur_sigma=0.8]": {
+        "auc": 0.439625,
+        "ap": 0.4885168146616451,
+        "pixel_iou": NaN,
+        "pixel_f1": NaN,
+        "n": 400.0,
+        "family": "realistic_upload",
+        "params": {
+          "downscale": 0.7,
+          "jpeg_quality": 60,
+          "blur_sigma": 0.8
+        },
+        "delta_auc": -0.16199999999999998
+      }
+    },
+    "adversarial": {},
+    "worst_case": {
+      "label": "print_scan[rotation_deg=3,paper_texture=0.1,moire=0.06,resample=0.8]",
+      "auc": 0.41924999999999996,
+      "gap_from_clean": 0.182375,
+      "metrics": {
+        "auc": 0.41924999999999996,
+        "ap": 0.5021375490076923,
+        "pixel_iou": NaN,
+        "pixel_f1": NaN,
+        "n": 400.0,
+        "family": "print_scan",
+        "params": {
+          "rotation_deg": 3.0,
+          "paper_texture": 0.1,
+          "moire": 0.06,
+          "resample": 0.8
+        },
+        "delta_auc": -0.182375
+      }
+    },
+    "clean_auc": 0.601625,
+    "worst_auc": 0.41924999999999996,
+    "robustness_gap": 0.182375
+  },
+  "baseline_pretrained_cnn": {
+    "experiment": "baseline_pretrained_cnn",
+    "checkpoint": "C:\\Users\\Ibteshamul Haque\\docverify\\artifacts\\checkpoints\\baseline_pretrained_cnn\\best.pt",
+    "clean": {
+      "auc": 0.3619375,
+      "ap": 0.5657218821157548,
+      "pixel_iou": NaN,
+      "pixel_f1": NaN,
+      "n": 400.0
+    },
+    "perturbations": {
+      "jpeg_recompress[quality=90]": {
+        "auc": 0.3626625,
+        "ap": 0.5673684863362219,
+        "pixel_iou": NaN,
+        "pixel_f1": NaN,
+        "n": 400.0,
+        "family": "jpeg_recompress",
+        "params": {
+          "quality": 90
+        },
+        "delta_auc": 0.0007249999999999757
+      },
+      "jpeg_recompress[quality=75]": {
+        "auc": 0.36635,
+        "ap": 0.5780431085877042,
+        "pixel_iou": NaN,
+        "pixel_f1": NaN,
+        "n": 400.0,
+        "family": "jpeg_recompress",
+        "params": {
+          "quality": 75
+        },
+        "delta_auc": 0.004412499999999986
+      },
+      "jpeg_recompress[quality=60]": {
+        "auc": 0.36719999999999997,
+        "ap": 0.5706155450727075,
+        "pixel_iou": NaN,
+        "pixel_f1": NaN,
+        "n": 400.0,
+        "family": "jpeg_recompress",
+        "params": {
+          "quality": 60
+        },
+        "delta_auc": 0.005262499999999948
+      },
+      "jpeg_recompress[quality=45]": {
+        "auc": 0.356525,
+        "ap": 0.5605515445650883,
+        "pixel_iou": NaN,
+        "pixel_f1": NaN,
+        "n": 400.0,
+        "family": "jpeg_recompress",
+        "params": {
+          "quality": 45
+        },
+        "delta_auc": -0.005412500000000042
+      },
+      "jpeg_recompress[quality=30]": {
+        "auc": 0.37558749999999996,
+        "ap": 0.5757325963098757,
+        "pixel_iou": NaN,
+        "pixel_f1": NaN,
+        "n": 400.0,
+        "family": "jpeg_recompress",
+        "params": {
+          "quality": 30
+        },
+        "delta_auc": 0.01364999999999994
+      },
+      "downscale_upscale[scale=0.75]": {
+        "auc": 0.485425,
+        "ap": 0.6379758670007083,
+        "pixel_iou": NaN,
+        "pixel_f1": NaN,
+        "n": 400.0,
+        "family": "downscale_upscale",
+        "params": {
+          "scale": 0.75
+        },
+        "delta_auc": 0.12348749999999997
+      },
+      "downscale_upscale[scale=0.5]": {
+        "auc": 0.47588749999999996,
+        "ap": 0.6332580208863289,
+        "pixel_iou": NaN,
+        "pixel_f1": NaN,
+        "n": 400.0,
+        "family": "downscale_upscale",
+        "params": {
+          "scale": 0.5
+        },
+        "delta_auc": 0.11394999999999994
+      },
+      "downscale_upscale[scale=0.35]": {
+        "auc": 0.4582125,
+        "ap": 0.6274279520155126,
+        "pixel_iou": NaN,
+        "pixel_f1": NaN,
+        "n": 400.0,
+        "family": "downscale_upscale",
+        "params": {
+          "scale": 0.35
+        },
+        "delta_auc": 0.096275
+      },
+      "gaussian_blur[sigma=0.5]": {
+        "auc": 0.419925,
+        "ap": 0.6028843468896672,
+        "pixel_iou": NaN,
+        "pixel_f1": NaN,
+        "n": 400.0,
+        "family": "gaussian_blur",
+        "params": {
+          "sigma": 0.5
+        },
+        "delta_auc": 0.05798749999999997
+      },
+      "gaussian_blur[sigma=1]": {
+        "auc": 0.5111375,
+        "ap": 0.6497157359864015,
+        "pixel_iou": NaN,
+        "pixel_f1": NaN,
+        "n": 400.0,
+        "family": "gaussian_blur",
+        "params": {
+          "sigma": 1.0
+        },
+        "delta_auc": 0.1492
+      },
+      "gaussian_blur[sigma=1.5]": {
+        "auc": 0.48189999999999994,
+        "ap": 0.630538222886826,
+        "pixel_iou": NaN,
+        "pixel_f1": NaN,
+        "n": 400.0,
+        "family": "gaussian_blur",
+        "params": {
+          "sigma": 1.5
+        },
+        "delta_auc": 0.11996249999999992
+      },
+      "motion_blur[kernel=5]": {
+        "auc": 0.6330499999999999,
+        "ap": 0.7148267495480749,
+        "pixel_iou": NaN,
+        "pixel_f1": NaN,
+        "n": 400.0,
+        "family": "motion_blur",
+        "params": {
+          "kernel": 5
+        },
+        "delta_auc": 0.27111249999999987
+      },
+      "motion_blur[kernel=9]": {
+        "auc": 0.771525,
+        "ap": 0.8028600365976128,
+        "pixel_iou": NaN,
+        "pixel_f1": NaN,
+        "n": 400.0,
+        "family": "motion_blur",
+        "params": {
+          "kernel": 9
+        },
+        "delta_auc": 0.4095875
+      },
+      "brightness_contrast[brightness=0.2,contrast=0.2]": {
+        "auc": 0.38789999999999997,
+        "ap": 0.5730669933501389,
+        "pixel_iou": NaN,
+        "pixel_f1": NaN,
+        "n": 400.0,
+        "family": "brightness_contrast",
+        "params": {
+          "brightness": 0.2,
+          "contrast": 0.2
+        },
+        "delta_auc": 0.025962499999999944
+      },
+      "brightness_contrast[brightness=-0.2,contrast=-0.2]": {
+        "auc": 0.3064,
+        "ap": 0.4341074353699639,
+        "pixel_iou": NaN,
+        "pixel_f1": NaN,
+        "n": 400.0,
+        "family": "brightness_contrast",
+        "params": {
+          "brightness": -0.2,
+          "contrast": -0.2
+        },
+        "delta_auc": -0.05553750000000002
+      },
+      "brightness_contrast[brightness=0.3,contrast=0.3]": {
+        "auc": 0.3287875,
+        "ap": 0.5535001730007818,
+        "pixel_iou": NaN,
+        "pixel_f1": NaN,
+        "n": 400.0,
+        "family": "brightness_contrast",
+        "params": {
+          "brightness": 0.3,
+          "contrast": 0.3
+        },
+        "delta_auc": -0.03315000000000001
+      },
+      "brightness_contrast[brightness=-0.3,contrast=-0.3]": {
+        "auc": 0.335125,
+        "ap": 0.4635933220094905,
+        "pixel_iou": NaN,
+        "pixel_f1": NaN,
+        "n": 400.0,
+        "family": "brightness_contrast",
+        "params": {
+          "brightness": -0.3,
+          "contrast": -0.3
+        },
+        "delta_auc": -0.026812500000000017
+      },
+      "noise[gaussian_std=5,poisson_scale=0]": {
+        "auc": 0.380475,
+        "ap": 0.5810650798243024,
+        "pixel_iou": NaN,
+        "pixel_f1": NaN,
+        "n": 400.0,
+        "family": "noise",
+        "params": {
+          "gaussian_std": 5,
+          "poisson_scale": 0.0
+        },
+        "delta_auc": 0.018537499999999985
+      },
+      "noise[gaussian_std=10,poisson_scale=0.02]": {
+        "auc": 0.3523375,
+        "ap": 0.5739554770267747,
+        "pixel_iou": NaN,
+        "pixel_f1": NaN,
+        "n": 400.0,
+        "family": "noise",
+        "params": {
+          "gaussian_std": 10,
+          "poisson_scale": 0.02
+        },
+        "delta_auc": -0.009599999999999997
+      },
+      "noise[gaussian_std=20,poisson_scale=0.05]": {
+        "auc": 0.315475,
+        "ap": 0.5246380121574692,
+        "pixel_iou": NaN,
+        "pixel_f1": NaN,
+        "n": 400.0,
+        "family": "noise",
+        "params": {
+          "gaussian_std": 20,
+          "poisson_scale": 0.05
+        },
+        "delta_auc": -0.04646250000000002
+      },
+      "screenshot[dpi=72]": {
+        "auc": 0.48587499999999995,
+        "ap": 0.6439812718012612,
+        "pixel_iou": NaN,
+        "pixel_f1": NaN,
+        "n": 400.0,
+        "family": "screenshot",
+        "params": {
+          "dpi": 72
+        },
+        "delta_auc": 0.12393749999999992
+      },
+      "screenshot[dpi=96]": {
+        "auc": 0.49273749999999994,
+        "ap": 0.6403707077499124,
+        "pixel_iou": NaN,
+        "pixel_f1": NaN,
+        "n": 400.0,
+        "family": "screenshot",
+        "params": {
+          "dpi": 96
+        },
+        "delta_auc": 0.13079999999999992
+      },
+      "screenshot[dpi=150]": {
+        "auc": 0.3619375,
+        "ap": 0.5657218821157548,
+        "pixel_iou": NaN,
+        "pixel_f1": NaN,
+        "n": 400.0,
+        "family": "screenshot",
+        "params": {
+          "dpi": 150
+        },
+        "delta_auc": 0.0
+      },
+      "print_scan[rotation_deg=1.5,paper_texture=0.05,moire=0.03,resample=0.9]": {
+        "auc": 0.3691249999999999,
+        "ap": 0.5440309367688233,
+        "pixel_iou": NaN,
+        "pixel_f1": NaN,
+        "n": 400.0,
+        "family": "print_scan",
+        "params": {
+          "rotation_deg": 1.5,
+          "paper_texture": 0.05,
+          "moire": 0.03,
+          "resample": 0.9
+        },
+        "delta_auc": 0.007187499999999902
+      },
+      "print_scan[rotation_deg=3,paper_texture=0.1,moire=0.06,resample=0.8]": {
+        "auc": 0.3638,
+        "ap": 0.4813569217543258,
+        "pixel_iou": NaN,
+        "pixel_f1": NaN,
+        "n": 400.0,
+        "family": "print_scan",
+        "params": {
+          "rotation_deg": 3.0,
+          "paper_texture": 0.1,
+          "moire": 0.06,
+          "resample": 0.8
+        },
+        "delta_auc": 0.0018624999999999892
+      },
+      "realistic_upload[downscale=0.7,jpeg_quality=60,blur_sigma=0.8]": {
+        "auc": 0.505675,
+        "ap": 0.6408644797882124,
+        "pixel_iou": NaN,
+        "pixel_f1": NaN,
+        "n": 400.0,
+        "family": "realistic_upload",
+        "params": {
+          "downscale": 0.7,
+          "jpeg_quality": 60,
+          "blur_sigma": 0.8
+        },
+        "delta_auc": 0.14373749999999996
+      }
+    },
+    "adversarial": {},
+    "worst_case": {
+      "label": "brightness_contrast[brightness=-0.2,contrast=-0.2]",
+      "auc": 0.3064,
+      "gap_from_clean": 0.05553750000000002,
+      "metrics": {
+        "auc": 0.3064,
+        "ap": 0.4341074353699639,
+        "pixel_iou": NaN,
+        "pixel_f1": NaN,
+        "n": 400.0,
+        "family": "brightness_contrast",
+        "params": {
+          "brightness": -0.2,
+          "contrast": -0.2
+        },
+        "delta_auc": -0.05553750000000002
+      }
+    },
+    "clean_auc": 0.3619375,
+    "worst_auc": 0.3064,
+    "robustness_gap": 0.05553750000000002
+  },
+  "rgb_only_vit": {
+    "experiment": "rgb_only_vit",
+    "checkpoint": "C:\\Users\\Ibteshamul Haque\\docverify\\artifacts\\checkpoints\\rgb_only_vit\\best.pt",
+    "clean": {
+      "auc": 0.9687624999999999,
+      "ap": 0.9730301901856256,
+      "pixel_iou": 0.6106429557656021,
+      "pixel_f1": 0.7245406873593288,
+      "n": 400.0
+    },
+    "perturbations": {
+      "jpeg_recompress[quality=90]": {
+        "auc": 0.9619125,
+        "ap": 0.9663179899984673,
+        "pixel_iou": 0.6147060827485337,
+        "pixel_f1": 0.7268372647213677,
+        "n": 400.0,
+        "family": "jpeg_recompress",
+        "params": {
+          "quality": 90
+        },
+        "delta_auc": -0.006849999999999912
+      },
+      "jpeg_recompress[quality=75]": {
+        "auc": 0.9529000000000001,
+        "ap": 0.9604710255851358,
+        "pixel_iou": 0.5970288637903345,
+        "pixel_f1": 0.7060473920380752,
+        "n": 400.0,
+        "family": "jpeg_recompress",
+        "params": {
+          "quality": 75
+        },
+        "delta_auc": -0.01586249999999978
+      },
+      "jpeg_recompress[quality=60]": {
+        "auc": 0.9474750000000001,
+        "ap": 0.9570151160667869,
+        "pixel_iou": 0.5966019820893681,
+        "pixel_f1": 0.7108501688390345,
+        "n": 400.0,
+        "family": "jpeg_recompress",
+        "params": {
+          "quality": 60
+        },
+        "delta_auc": -0.021287499999999793
+      },
+      "jpeg_recompress[quality=45]": {
+        "auc": 0.9484625,
+        "ap": 0.954121489872267,
+        "pixel_iou": 0.5881052975869687,
+        "pixel_f1": 0.7019113335838882,
+        "n": 400.0,
+        "family": "jpeg_recompress",
+        "params": {
+          "quality": 45
+        },
+        "delta_auc": -0.020299999999999874
+      },
+      "jpeg_recompress[quality=30]": {
+        "auc": 0.8983125000000001,
+        "ap": 0.921295970508935,
+        "pixel_iou": 0.5657755322345165,
+        "pixel_f1": 0.6780361464193138,
+        "n": 400.0,
+        "family": "jpeg_recompress",
+        "params": {
+          "quality": 30
+        },
+        "delta_auc": -0.07044999999999979
+      },
+      "downscale_upscale[scale=0.75]": {
+        "auc": 0.963675,
+        "ap": 0.973457699054756,
+        "pixel_iou": 0.5945710677628621,
+        "pixel_f1": 0.7098600637781652,
+        "n": 400.0,
+        "family": "downscale_upscale",
+        "params": {
+          "scale": 0.75
+        },
+        "delta_auc": -0.0050874999999999115
+      },
+      "downscale_upscale[scale=0.5]": {
+        "auc": 0.8548125,
+        "ap": 0.8799636052715065,
+        "pixel_iou": 0.51523106595028,
+        "pixel_f1": 0.6370322669437595,
+        "n": 400.0,
+        "family": "downscale_upscale",
+        "params": {
+          "scale": 0.5
+        },
+        "delta_auc": -0.11394999999999988
+      },
+      "downscale_upscale[scale=0.35]": {
+        "auc": 0.48924999999999996,
+        "ap": 0.5354872489918521,
+        "pixel_iou": 0.36102792863193267,
+        "pixel_f1": 0.49129618036440303,
+        "n": 400.0,
+        "family": "downscale_upscale",
+        "params": {
+          "scale": 0.35
+        },
+        "delta_auc": -0.4795124999999999
+      },
+      "gaussian_blur[sigma=0.5]": {
+        "auc": 0.9759875,
+        "ap": 0.9821553341690841,
+        "pixel_iou": 0.6012764471213222,
+        "pixel_f1": 0.715606528856772,
+        "n": 400.0,
+        "family": "gaussian_blur",
+        "params": {
+          "sigma": 0.5
+        },
+        "delta_auc": 0.007225000000000148
+      },
+      "gaussian_blur[sigma=1]": {
+        "auc": 0.88145,
+        "ap": 0.9099167043829205,
+        "pixel_iou": 0.5394748687977502,
+        "pixel_f1": 0.6610944654025088,
+        "n": 400.0,
+        "family": "gaussian_blur",
+        "params": {
+          "sigma": 1.0
+        },
+        "delta_auc": -0.0873124999999999
+      },
+      "gaussian_blur[sigma=1.5]": {
+        "auc": 0.528875,
+        "ap": 0.5962336197968313,
+        "pixel_iou": 0.36683915128341754,
+        "pixel_f1": 0.4936049671747174,
+        "n": 400.0,
+        "family": "gaussian_blur",
+        "params": {
+          "sigma": 1.5
+        },
+        "delta_auc": -0.4398874999999999
+      },
+      "motion_blur[kernel=5]": {
+        "auc": 0.8433875,
+        "ap": 0.8717355455890552,
+        "pixel_iou": 0.4712468492190041,
+        "pixel_f1": 0.5966445663243093,
+        "n": 400.0,
+        "family": "motion_blur",
+        "params": {
+          "kernel": 5
+        },
+        "delta_auc": -0.1253749999999999
+      },
+      "motion_blur[kernel=9]": {
+        "auc": 0.6081125000000001,
+        "ap": 0.6748321450538031,
+        "pixel_iou": 0.2647253241248892,
+        "pixel_f1": 0.38622543739099113,
+        "n": 400.0,
+        "family": "motion_blur",
+        "params": {
+          "kernel": 9
+        },
+        "delta_auc": -0.3606499999999998
+      },
+      "brightness_contrast[brightness=0.2,contrast=0.2]": {
+        "auc": 0.507575,
+        "ap": 0.6607777699674063,
+        "pixel_iou": 0.40013199007868167,
+        "pixel_f1": 0.47177289246557635,
+        "n": 400.0,
+        "family": "brightness_contrast",
+        "params": {
+          "brightness": 0.2,
+          "contrast": 0.2
+        },
+        "delta_auc": -0.46118749999999986
+      },
+      "brightness_contrast[brightness=-0.2,contrast=-0.2]": {
+        "auc": 0.9668124999999999,
+        "ap": 0.9724225753567451,
+        "pixel_iou": 0.6149498411455311,
+        "pixel_f1": 0.7271629070757458,
+        "n": 400.0,
+        "family": "brightness_contrast",
+        "params": {
+          "brightness": -0.2,
+          "contrast": -0.2
+        },
+        "delta_auc": -0.0019500000000000073
+      },
+      "brightness_contrast[brightness=0.3,contrast=0.3]": {
+        "auc": 0.47205,
+        "ap": 0.6270956748588068,
+        "pixel_iou": 0.36878718067608957,
+        "pixel_f1": 0.44632093845356247,
+        "n": 400.0,
+        "family": "brightness_contrast",
+        "params": {
+          "brightness": 0.3,
+          "contrast": 0.3
+        },
+        "delta_auc": -0.49671249999999983
+      },
+      "brightness_contrast[brightness=-0.3,contrast=-0.3]": {
+        "auc": 0.96815,
+        "ap": 0.974391268003233,
+        "pixel_iou": 0.6076241030400665,
+        "pixel_f1": 0.720480415169827,
+        "n": 400.0,
+        "family": "brightness_contrast",
+        "params": {
+          "brightness": -0.3,
+          "contrast": -0.3
+        },
+        "delta_auc": -0.0006124999999999048
+      },
+      "noise[gaussian_std=5,poisson_scale=0]": {
+        "auc": 0.9234875,
+        "ap": 0.9407295770038757,
+        "pixel_iou": 0.5995208092955153,
+        "pixel_f1": 0.7036416236899018,
+        "n": 400.0,
+        "family": "noise",
+        "params": {
+          "gaussian_std": 5,
+          "poisson_scale": 0.0
+        },
+        "delta_auc": -0.04527499999999984
+      },
+      "noise[gaussian_std=10,poisson_scale=0.02]": {
+        "auc": 0.8550625000000001,
+        "ap": 0.8967549248058672,
+        "pixel_iou": 0.5330290485200284,
+        "pixel_f1": 0.6276481597696091,
+        "n": 400.0,
+        "family": "noise",
+        "params": {
+          "gaussian_std": 10,
+          "poisson_scale": 0.02
+        },
+        "delta_auc": -0.1136999999999998
+      },
+      "noise[gaussian_std=20,poisson_scale=0.05]": {
+        "auc": 0.7343625,
+        "ap": 0.8195050974742513,
+        "pixel_iou": 0.41535439267339164,
+        "pixel_f1": 0.49936167139698384,
+        "n": 400.0,
+        "family": "noise",
+        "params": {
+          "gaussian_std": 20,
+          "poisson_scale": 0.05
+        },
+        "delta_auc": -0.23439999999999983
+      },
+      "screenshot[dpi=72]": {
+        "auc": 0.8004999999999999,
+        "ap": 0.818840218462719,
+        "pixel_iou": 0.47913509051424424,
+        "pixel_f1": 0.6036804099823102,
+        "n": 400.0,
+        "family": "screenshot",
+        "params": {
+          "dpi": 72
+        },
+        "delta_auc": -0.16826249999999998
+      },
+      "screenshot[dpi=96]": {
+        "auc": 0.9220750000000001,
+        "ap": 0.9405139935342891,
+        "pixel_iou": 0.5579031231799617,
+        "pixel_f1": 0.6753495531682987,
+        "n": 400.0,
+        "family": "screenshot",
+        "params": {
+          "dpi": 96
+        },
+        "delta_auc": -0.04668749999999977
+      },
+      "screenshot[dpi=150]": {
+        "auc": 0.9687624999999999,
+        "ap": 0.9730301901856256,
+        "pixel_iou": 0.6106429557656021,
+        "pixel_f1": 0.7245406873593288,
+        "n": 400.0,
+        "family": "screenshot",
+        "params": {
+          "dpi": 150
+        },
+        "delta_auc": 0.0
+      },
+      "print_scan[rotation_deg=1.5,paper_texture=0.05,moire=0.03,resample=0.9]": {
+        "auc": 0.36387499999999995,
+        "ap": 0.46181715744609214,
+        "pixel_iou": 0.12002530319159103,
+        "pixel_f1": 0.19900669011015254,
+        "n": 400.0,
+        "family": "print_scan",
+        "params": {
+          "rotation_deg": 1.5,
+          "paper_texture": 0.05,
+          "moire": 0.03,
+          "resample": 0.9
+        },
+        "delta_auc": -0.6048874999999999
+      },
+      "print_scan[rotation_deg=3,paper_texture=0.1,moire=0.06,resample=0.8]": {
+        "auc": 0.353875,
+        "ap": 0.4552284536034725,
+        "pixel_iou": 0.06497798741828975,
+        "pixel_f1": 0.11689237638483906,
+        "n": 400.0,
+        "family": "print_scan",
+        "params": {
+          "rotation_deg": 3.0,
+          "paper_texture": 0.1,
+          "moire": 0.06,
+          "resample": 0.8
+        },
+        "delta_auc": -0.6148874999999998
+      },
+      "realistic_upload[downscale=0.7,jpeg_quality=60,blur_sigma=0.8]": {
+        "auc": 0.72375,
+        "ap": 0.7699525076458152,
+        "pixel_iou": 0.4860864924028169,
+        "pixel_f1": 0.6110601875120719,
+        "n": 400.0,
+        "family": "realistic_upload",
+        "params": {
+          "downscale": 0.7,
+          "jpeg_quality": 60,
+          "blur_sigma": 0.8
+        },
+        "delta_auc": -0.24501249999999986
+      }
+    },
+    "adversarial": {},
+    "worst_case": {
+      "label": "print_scan[rotation_deg=3,paper_texture=0.1,moire=0.06,resample=0.8]",
+      "auc": 0.353875,
+      "gap_from_clean": 0.6148874999999998,
+      "metrics": {
+        "auc": 0.353875,
+        "ap": 0.4552284536034725,
+        "pixel_iou": 0.06497798741828975,
+        "pixel_f1": 0.11689237638483906,
+        "n": 400.0,
+        "family": "print_scan",
+        "params": {
+          "rotation_deg": 3.0,
+          "paper_texture": 0.1,
+          "moire": 0.06,
+          "resample": 0.8
+        },
+        "delta_auc": -0.6148874999999998
+      }
+    },
+    "clean_auc": 0.9687624999999999,
+    "worst_auc": 0.353875,
+    "robustness_gap": 0.6148874999999998
+  },
+  "dual_stream": {
+    "experiment": "dual_stream",
+    "checkpoint": "C:\\Users\\Ibteshamul Haque\\docverify\\artifacts\\checkpoints\\dual_stream\\best.pt",
+    "clean": {
+      "auc": 0.9722375,
+      "ap": 0.9779953349001732,
+      "pixel_iou": 0.6568409271868332,
+      "pixel_f1": 0.7608753261509128,
+      "n": 400.0
+    },
+    "perturbations": {
+      "jpeg_recompress[quality=90]": {
+        "auc": 0.9746250000000001,
+        "ap": 0.9807964239641419,
+        "pixel_iou": 0.6551488749600637,
+        "pixel_f1": 0.7579448895560578,
+        "n": 400.0,
+        "family": "jpeg_recompress",
+        "params": {
+          "quality": 90
+        },
+        "delta_auc": 0.002387500000000098
+      },
+      "jpeg_recompress[quality=75]": {
+        "auc": 0.9684875,
+        "ap": 0.9771023410824347,
+        "pixel_iou": 0.6442586252107967,
+        "pixel_f1": 0.7452372523552113,
+        "n": 400.0,
+        "family": "jpeg_recompress",
+        "params": {
+          "quality": 75
+        },
+        "delta_auc": -0.003750000000000031
+      },
+      "jpeg_recompress[quality=60]": {
+        "auc": 0.9598125,
+        "ap": 0.9709063716702591,
+        "pixel_iou": 0.6388644317262757,
+        "pixel_f1": 0.7428140357344098,
+        "n": 400.0,
+        "family": "jpeg_recompress",
+        "params": {
+          "quality": 60
+        },
+        "delta_auc": -0.01242500000000002
+      },
+      "jpeg_recompress[quality=45]": {
+        "auc": 0.9494124999999999,
+        "ap": 0.9643708413342866,
+        "pixel_iou": 0.6171190732157266,
+        "pixel_f1": 0.7199408290586956,
+        "n": 400.0,
+        "family": "jpeg_recompress",
+        "params": {
+          "quality": 45
+        },
+        "delta_auc": -0.022825000000000095
+      },
+      "jpeg_recompress[quality=30]": {
+        "auc": 0.9250875000000001,
+        "ap": 0.9449279623483664,
+        "pixel_iou": 0.5806537930451094,
+        "pixel_f1": 0.6931067907869023,
+        "n": 400.0,
+        "family": "jpeg_recompress",
+        "params": {
+          "quality": 30
+        },
+        "delta_auc": -0.047149999999999914
+      },
+      "downscale_upscale[scale=0.75]": {
+        "auc": 0.9352624999999999,
+        "ap": 0.950218207880067,
+        "pixel_iou": 0.5776254518746289,
+        "pixel_f1": 0.6917450639375542,
+        "n": 400.0,
+        "family": "downscale_upscale",
+        "params": {
+          "scale": 0.75
+        },
+        "delta_auc": -0.03697500000000009
+      },
+      "downscale_upscale[scale=0.5]": {
+        "auc": 0.710175,
+        "ap": 0.794445560368816,
+        "pixel_iou": 0.3749006448787226,
+        "pixel_f1": 0.5031202300743555,
+        "n": 400.0,
+        "family": "downscale_upscale",
+        "params": {
+          "scale": 0.5
+        },
+        "delta_auc": -0.2620625
+      },
+      "downscale_upscale[scale=0.35]": {
+        "auc": 0.6036375,
+        "ap": 0.7107985773980011,
+        "pixel_iou": 0.20588874551138794,
+        "pixel_f1": 0.30594626230911637,
+        "n": 400.0,
+        "family": "downscale_upscale",
+        "params": {
+          "scale": 0.35
+        },
+        "delta_auc": -0.3685999999999999
+      },
+      "gaussian_blur[sigma=0.5]": {
+        "auc": 0.97185,
+        "ap": 0.9781732953934332,
+        "pixel_iou": 0.6352001023299025,
+        "pixel_f1": 0.741054820590134,
+        "n": 400.0,
+        "family": "gaussian_blur",
+        "params": {
+          "sigma": 0.5
+        },
+        "delta_auc": -0.0003874999999999851
+      },
+      "gaussian_blur[sigma=1]": {
+        "auc": 0.7302500000000001,
+        "ap": 0.8067964798386598,
+        "pixel_iou": 0.41847369688202457,
+        "pixel_f1": 0.5457771332256357,
+        "n": 400.0,
+        "family": "gaussian_blur",
+        "params": {
+          "sigma": 1.0
+        },
+        "delta_auc": -0.2419874999999999
+      },
+      "gaussian_blur[sigma=1.5]": {
+        "auc": 0.6063750000000001,
+        "ap": 0.7274557404360146,
+        "pixel_iou": 0.20789124016581023,
+        "pixel_f1": 0.3098759238812569,
+        "n": 400.0,
+        "family": "gaussian_blur",
+        "params": {
+          "sigma": 1.5
+        },
+        "delta_auc": -0.36586249999999987
+      },
+      "motion_blur[kernel=5]": {
+        "auc": 0.702625,
+        "ap": 0.7917507361433002,
+        "pixel_iou": 0.35036132893720423,
+        "pixel_f1": 0.4814943672968808,
+        "n": 400.0,
+        "family": "motion_blur",
+        "params": {
+          "kernel": 5
+        },
+        "delta_auc": -0.2696124999999999
+      },
+      "motion_blur[kernel=9]": {
+        "auc": 0.6348999999999999,
+        "ap": 0.7478677448732852,
+        "pixel_iou": 0.2507380155581921,
+        "pixel_f1": 0.3663133274310916,
+        "n": 400.0,
+        "family": "motion_blur",
+        "params": {
+          "kernel": 9
+        },
+        "delta_auc": -0.33733750000000007
+      },
+      "brightness_contrast[brightness=0.2,contrast=0.2]": {
+        "auc": 0.582975,
+        "ap": 0.6956110568067917,
+        "pixel_iou": 0.4202414710435183,
+        "pixel_f1": 0.5126725959919505,
+        "n": 400.0,
+        "family": "brightness_contrast",
+        "params": {
+          "brightness": 0.2,
+          "contrast": 0.2
+        },
+        "delta_auc": -0.38926249999999996
+      },
+      "brightness_contrast[brightness=-0.2,contrast=-0.2]": {
+        "auc": 0.9735750000000001,
+        "ap": 0.9786281562466563,
+        "pixel_iou": 0.656185080584452,
+        "pixel_f1": 0.7598813953111433,
+        "n": 400.0,
+        "family": "brightness_contrast",
+        "params": {
+          "brightness": -0.2,
+          "contrast": -0.2
+        },
+        "delta_auc": 0.0013375000000001025
+      },
+      "brightness_contrast[brightness=0.3,contrast=0.3]": {
+        "auc": 0.578275,
+        "ap": 0.6989049008253047,
+        "pixel_iou": 0.35434412955830297,
+        "pixel_f1": 0.4572311409506685,
+        "n": 400.0,
+        "family": "brightness_contrast",
+        "params": {
+          "brightness": 0.3,
+          "contrast": 0.3
+        },
+        "delta_auc": -0.3939625
+      },
+      "brightness_contrast[brightness=-0.3,contrast=-0.3]": {
+        "auc": 0.9741,
+        "ap": 0.9776365084196548,
+        "pixel_iou": 0.6505327917535769,
+        "pixel_f1": 0.7531521086188164,
+        "n": 400.0,
+        "family": "brightness_contrast",
+        "params": {
+          "brightness": -0.3,
+          "contrast": -0.3
+        },
+        "delta_auc": 0.0018624999999999892
+      },
+      "noise[gaussian_std=5,poisson_scale=0]": {
+        "auc": 0.9573125,
+        "ap": 0.9678399736282278,
+        "pixel_iou": 0.6119468121093731,
+        "pixel_f1": 0.7120537321019722,
+        "n": 400.0,
+        "family": "noise",
+        "params": {
+          "gaussian_std": 5,
+          "poisson_scale": 0.0
+        },
+        "delta_auc": -0.014924999999999966
+      },
+      "noise[gaussian_std=10,poisson_scale=0.02]": {
+        "auc": 0.8869125,
+        "ap": 0.9177017565483385,
+        "pixel_iou": 0.5507909772588897,
+        "pixel_f1": 0.6469189113826725,
+        "n": 400.0,
+        "family": "noise",
+        "params": {
+          "gaussian_std": 10,
+          "poisson_scale": 0.02
+        },
+        "delta_auc": -0.08532499999999998
+      },
+      "noise[gaussian_std=20,poisson_scale=0.05]": {
+        "auc": 0.74285,
+        "ap": 0.8300108445367907,
+        "pixel_iou": 0.45327246145952055,
+        "pixel_f1": 0.527133779796467,
+        "n": 400.0,
+        "family": "noise",
+        "params": {
+          "gaussian_std": 20,
+          "poisson_scale": 0.05
+        },
+        "delta_auc": -0.22938749999999997
+      },
+      "screenshot[dpi=72]": {
+        "auc": 0.703825,
+        "ap": 0.7905242368230034,
+        "pixel_iou": 0.3178289687205666,
+        "pixel_f1": 0.4429657063941906,
+        "n": 400.0,
+        "family": "screenshot",
+        "params": {
+          "dpi": 72
+        },
+        "delta_auc": -0.26841249999999994
+      },
+      "screenshot[dpi=96]": {
+        "auc": 0.8210875,
+        "ap": 0.865326948245569,
+        "pixel_iou": 0.46375375973396865,
+        "pixel_f1": 0.5871691872739802,
+        "n": 400.0,
+        "family": "screenshot",
+        "params": {
+          "dpi": 96
+        },
+        "delta_auc": -0.15115
+      },
+      "screenshot[dpi=150]": {
+        "auc": 0.9722375,
+        "ap": 0.9779953349001732,
+        "pixel_iou": 0.6568409271868332,
+        "pixel_f1": 0.7608753261509128,
+        "n": 400.0,
+        "family": "screenshot",
+        "params": {
+          "dpi": 150
+        },
+        "delta_auc": 0.0
+      },
+      "print_scan[rotation_deg=1.5,paper_texture=0.05,moire=0.03,resample=0.9]": {
+        "auc": 0.54715,
+        "ap": 0.6488688172591613,
+        "pixel_iou": 0.18838022449514838,
+        "pixel_f1": 0.28906751550695864,
+        "n": 400.0,
+        "family": "print_scan",
+        "params": {
+          "rotation_deg": 1.5,
+          "paper_texture": 0.05,
+          "moire": 0.03,
+          "resample": 0.9
+        },
+        "delta_auc": -0.42508749999999995
+      },
+      "print_scan[rotation_deg=3,paper_texture=0.1,moire=0.06,resample=0.8]": {
+        "auc": 0.5037,
+        "ap": 0.5587817081048847,
+        "pixel_iou": 0.08874525272412351,
+        "pixel_f1": 0.15474184081556155,
+        "n": 400.0,
+        "family": "print_scan",
+        "params": {
+          "rotation_deg": 3.0,
+          "paper_texture": 0.1,
+          "moire": 0.06,
+          "resample": 0.8
+        },
+        "delta_auc": -0.46853749999999994
+      },
+      "realistic_upload[downscale=0.7,jpeg_quality=60,blur_sigma=0.8]": {
+        "auc": 0.599925,
+        "ap": 0.703415786538603,
+        "pixel_iou": 0.3157805148076053,
+        "pixel_f1": 0.43940619951681287,
+        "n": 400.0,
+        "family": "realistic_upload",
+        "params": {
+          "downscale": 0.7,
+          "jpeg_quality": 60,
+          "blur_sigma": 0.8
+        },
+        "delta_auc": -0.37231249999999994
+      }
+    },
+    "adversarial": {},
+    "worst_case": {
+      "label": "print_scan[rotation_deg=3,paper_texture=0.1,moire=0.06,resample=0.8]",
+      "auc": 0.5037,
+      "gap_from_clean": 0.46853749999999994,
+      "metrics": {
+        "auc": 0.5037,
+        "ap": 0.5587817081048847,
+        "pixel_iou": 0.08874525272412351,
+        "pixel_f1": 0.15474184081556155,
+        "n": 400.0,
+        "family": "print_scan",
+        "params": {
+          "rotation_deg": 3.0,
+          "paper_texture": 0.1,
+          "moire": 0.06,
+          "resample": 0.8
+        },
+        "delta_auc": -0.46853749999999994
+      }
+    },
+    "clean_auc": 0.9722375,
+    "worst_auc": 0.5037,
+    "robustness_gap": 0.46853749999999994
+  }
+}

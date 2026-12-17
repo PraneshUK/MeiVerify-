@@ -1,0 +1,14 @@
+experiment: vlm_lora_r16
+method: qlora
+lora:
+  r: 16
+  alpha: 32
+  dropout: 0.05
+  target_modules:
+    - q_proj
+    - k_proj
+    - v_proj
+    - o_proj
+train:
+  epochs: 3
+  lr: 2.0e-4
