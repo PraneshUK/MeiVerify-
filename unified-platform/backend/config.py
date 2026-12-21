@@ -1,4 +1,4 @@
-"""Central path configuration linking all 6 workspace repositories."""
+"""Central path configuration linking all 7 workspace repositories."""
 
 from __future__ import annotations
 
@@ -12,10 +12,16 @@ TAMPER_ROOT = WORKSPACE_ROOT / "Document-Tampering-Detection-main" / "Document-T
 DOCVERIFY_ROOT = WORKSPACE_ROOT / "docverify-main" / "docverify-main"
 AI_DETECTOR_ROOT = WORKSPACE_ROOT / "ai-image-detector-main" / "ai-image-detector-main"
 SYNTHSCOPE_ROOT = WORKSPACE_ROOT / "SynthScope-main" / "SynthScope-main"
+COMPTRACE_ROOT = WORKSPACE_ROOT / "CompTrace-DCT"
+COMPTRACE_MANIFEST_JSON = COMPTRACE_ROOT / "dataset_manifest.json"
+COMPTRACE_MODELS_DIR = PLATFORM_ROOT / "models" / "comptrace"
+COMPTRACE_OUTPUT_DIR = COMPTRACE_ROOT / "output"
 
 DATA_DIR = PLATFORM_ROOT / "data"
 SAMPLES_DIR = DATA_DIR / "samples"
 DOCX_SAMPLE_PATH = SAMPLES_DIR / "sample_document.docx"
+COMPTRACE_SAMPLE_DEMO = SAMPLES_DIR / "comptrace_spliced_demo.jpg"
+COMPTRACE_SAMPLE_REF = SAMPLES_DIR / "comptrace_reference_map.png"
 DB_PATH = DATA_DIR / "scans.db"
 FRONTEND_DIR = PLATFORM_ROOT / "frontend"
 

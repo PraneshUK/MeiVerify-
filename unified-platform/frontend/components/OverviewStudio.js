@@ -42,6 +42,12 @@ const INTEGRATED_REPOS = [
     tab: "deepfake",
     badge: "Active",
   },
+  {
+    name: "CompTrace-DCT",
+    role: "Dual-Stream RGB+DCT Splicing Localization, JPEG Q-Tables, 8x8 Grid Phase & Ghost Maps",
+    tab: "comptrace",
+    badge: "Active",
+  },
 ];
 
 function RiskTrendSvg({ timeline = [] }) {
@@ -155,7 +161,7 @@ export function OverviewStudio({ scansData, health, onNavigate, onRefresh }) {
 
         <div class="card">
           <div class="card-title">
-            <span>Combined 6-Repository Architecture</span>
+            <span>Combined 7-Repository Architecture</span>
             <span class="pill good">All Modules Wired</span>
           </div>
           <div style=${{ display: "flex", flexDirection: "column", gap: "9px" }}>
@@ -198,6 +204,7 @@ export function OverviewStudio({ scansData, health, onNavigate, onRefresh }) {
             >
               <option value="">All Modules</option>
               <option value="forensics">Document Forensics</option>
+              <option value="comptrace">Splicing & DCT (CompTrace)</option>
               <option value="copy-move">Copy-Move Forgery</option>
               <option value="signature">Signature Verify</option>
               <option value="ai-detect">AI Image Detector</option>

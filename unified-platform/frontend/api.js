@@ -21,6 +21,9 @@ export const api = {
     requestJson("/api/forensics/analyze", { method: "POST", body: formData }),
   detectCopyMove: (formData) =>
     requestJson("/api/copy-move/detect", { method: "POST", body: formData }),
+  analyzeCompTrace: (formData) =>
+    requestJson("/api/comptrace/analyze", { method: "POST", body: formData }),
+  comptraceMeta: () => requestJson("/api/comptrace/meta"),
   verifySignature: (formData) =>
     requestJson("/api/signature/verify", { method: "POST", body: formData }),
   detectAiImage: (formData) =>

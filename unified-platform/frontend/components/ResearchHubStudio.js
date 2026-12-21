@@ -4,6 +4,11 @@ const { React, htm } = window;
 const html = htm.bind(React.createElement);
 const { useState, useEffect, useMemo } = React;
 
+function safeExternalUrl(url) {
+  const s = String(url || "").trim();
+  return /^https?:\/\//i.test(s) ? s : "";
+}
+
 export function ResearchHubStudio() {
   const [data, setData] = useState(null);
   const [subTab, setSubTab] = useState("registry");
@@ -118,8 +123,8 @@ export function ResearchHubStudio() {
                       </td>
                       <td data-label="Links">
                         <div style=${{ display: "flex", gap: "6px", flexWrap: "wrap", justifyContent: "flex-end" }}>
-                          ${m.links?.paper && html`<a class="btn btn-sm" href=${m.links.paper} target="_blank" rel="noreferrer">Paper</a>`}
-                          ${m.links?.code && html`<a class="btn btn-sm" href=${m.links.code} target="_blank" rel="noreferrer">Code</a>`}
+                          ${safeExternalUrl(m.links?.paper) && html`<a class="btn btn-sm" href=${safeExternalUrl(m.links.paper)} target="_blank" rel="noopener noreferrer">Paper</a>`}
+                          ${safeExternalUrl(m.links?.code) && html`<a class="btn btn-sm" href=${safeExternalUrl(m.links.code)} target="_blank" rel="noopener noreferrer">Code</a>`}
                         </div>
                       </td>
                     </tr>
@@ -299,9 +304,9 @@ export function ResearchHubStudio() {
                       <td data-label="Tags"><div class="chip-row" style=${{ marginTop: 0, justifyContent: "flex-end" }}>${(p.tags || []).map((t) => html`<span key=${t} class="pill">${t}</span>`)}</div></td>
                       <td data-label="Links">
                         <div style=${{ display: "flex", gap: "6px", flexWrap: "wrap", justifyContent: "flex-end" }}>
-                          ${p.paper && html`<a class="btn btn-sm" href=${p.paper} target="_blank" rel="noreferrer">Paper</a>`}
-                          ${p.arxiv && html`<a class="btn btn-sm" href=${p.arxiv} target="_blank" rel="noreferrer">arXiv</a>`}
-                          ${p.code && html`<a class="btn btn-sm" href=${p.code} target="_blank" rel="noreferrer">Code</a>`}
+                          ${safeExternalUrl(p.paper) && html`<a class="btn btn-sm" href=${safeExternalUrl(p.paper)} target="_blank" rel="noopener noreferrer">Paper</a>`}
+                          ${safeExternalUrl(p.arxiv) && html`<a class="btn btn-sm" href=${safeExternalUrl(p.arxiv)} target="_blank" rel="noopener noreferrer">arXiv</a>`}
+                          ${safeExternalUrl(p.code) && html`<a class="btn btn-sm" href=${safeExternalUrl(p.code)} target="_blank" rel="noopener noreferrer">Code</a>`}
                         </div>
                       </td>
                     </tr>

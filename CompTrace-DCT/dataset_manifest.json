@@ -1,0 +1,167 @@
+{
+  "name": "CompTrace-DCT",
+  "total_splits": 40,
+  "total_indexed_rows": 2151871,
+  "splits": {
+    "CASIA_v2_auth_test_list": {
+      "rows": 300,
+      "orig_bytes": 19501
+    },
+    "CASIA_v2_auth_train_list": {
+      "rows": 7091,
+      "orig_bytes": 460968
+    },
+    "CASIA_v2_auth_valid_list": {
+      "rows": 100,
+      "orig_bytes": 6500
+    },
+    "CASIA_v2_test_list": {
+      "rows": 300,
+      "orig_bytes": 51778
+    },
+    "CASIA_v2_train_list": {
+      "rows": 4705,
+      "orig_bytes": 812074
+    },
+    "CASIA_v2_valid_list": {
+      "rows": 100,
+      "orig_bytes": 17256
+    },
+    "COVERAGE_auth": {
+      "rows": 100,
+      "orig_bytes": 2984
+    },
+    "COVERAGE_tamp": {
+      "rows": 100,
+      "orig_bytes": 4476
+    },
+    "Carvalho_DSO-1_normal_list": {
+      "rows": 100,
+      "orig_bytes": 4902
+    },
+    "Carvalho_DSO-1_spliced_list": {
+      "rows": 100,
+      "orig_bytes": 8803
+    },
+    "CoMoFoD_auth": {
+      "rows": 200,
+      "orig_bytes": 6000
+    },
+    "CoMoFoD_tamp": {
+      "rows": 200,
+      "orig_bytes": 7000
+    },
+    "Columbia_auth_list": {
+      "rows": 183,
+      "orig_bytes": 13638
+    },
+    "Columbia_list": {
+      "rows": 180,
+      "orig_bytes": 25470
+    },
+    "Djpeg_test": {
+      "rows": 21086,
+      "orig_bytes": 590458
+    },
+    "Djpeg_train": {
+      "rows": 1033266,
+      "orig_bytes": 28926681
+    },
+    "FR_auth_train_list": {
+      "rows": 15292,
+      "orig_bytes": 244672
+    },
+    "FR_auth_valid_list": {
+      "rows": 100,
+      "orig_bytes": 1600
+    },
+    "FR_train_list": {
+      "rows": 17998,
+      "orig_bytes": 503944
+    },
+    "FR_valid_list": {
+      "rows": 100,
+      "orig_bytes": 2800
+    },
+    "GRIP_auth": {
+      "rows": 80,
+      "orig_bytes": 3920
+    },
+    "GRIP_tamp": {
+      "rows": 80,
+      "orig_bytes": 7280
+    },
+    "IMD_train_list": {
+      "rows": 1869,
+      "orig_bytes": 169330
+    },
+    "IMD_valid_list": {
+      "rows": 141,
+      "orig_bytes": 12769
+    },
+    "NC16_splice": {
+      "rows": 292,
+      "orig_bytes": 23944
+    },
+    "bcm_COCO_test_list": {
+      "rows": 75,
+      "orig_bytes": 8393
+    },
+    "bcm_COCO_train_list": {
+      "rows": 199850,
+      "orig_bytes": 22298132
+    },
+    "bcm_COCO_valid_list": {
+      "rows": 75,
+      "orig_bytes": 8287
+    },
+    "bcmc_COCO_list": {
+      "rows": 199443,
+      "orig_bytes": 29651345
+    },
+    "bcmc_COCO_train_list": {
+      "rows": 199393,
+      "orig_bytes": 29643919
+    },
+    "bcmc_COCO_valid_list": {
+      "rows": 50,
+      "orig_bytes": 7426
+    },
+    "cm_COCO_test_list": {
+      "rows": 75,
+      "orig_bytes": 8179
+    },
+    "cm_COCO_train_list": {
+      "rows": 199849,
+      "orig_bytes": 21900913
+    },
+    "cm_COCO_valid_list": {
+      "rows": 75,
+      "orig_bytes": 8373
+    },
+    "compRAISE": {
+      "rows": 24462,
+      "orig_bytes": 685931
+    },
+    "compRAISE_train": {
+      "rows": 24387,
+      "orig_bytes": 683859
+    },
+    "compRAISE_valid": {
+      "rows": 75,
+      "orig_bytes": 2072
+    },
+    "sp_COCO_test_list": {
+      "rows": 75,
+      "orig_bytes": 8191
+    },
+    "sp_COCO_train_list": {
+      "rows": 199849,
+      "orig_bytes": 21902635
+    },
+    "sp_COCO_valid_list": {
+      "rows": 75,
+      "orig_bytes": 8159
+    }
+  }
+}

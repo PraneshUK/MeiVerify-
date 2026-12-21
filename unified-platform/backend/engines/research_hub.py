@@ -110,9 +110,12 @@ def load_synthscope_registry() -> Dict[str, Any]:
         dummy_mods[name] = m
 
     try:
-        code = SYNTHSCOPE_REGISTRY_PY.read_text(encoding="utf-8")
-        ns: Dict[str, Any] = {"__file__": str(SYNTHSCOPE_REGISTRY_PY)}
-        exec(compile(code, str(SYNTHSCOPE_REGISTRY_PY), "exec"), ns)
+        resolved = SYNTHSCOPE_REGISTRY_PY.resolve()
+        if SYNTHSCOPE_ROOT.resolve() not in resolved.parents:
+            raise ValueError("Registry path escapes SynthScope root.")
+        code = resolved.read_text(encoding="utf-8")
+        ns: Dict[str, Any] = {"__file__": str(resolved)}
+        exec(compile(code, str(resolved), "exec"), ns)
         models_dict = ns.get("MODELS", {})
         repro = ns.get("REPRO", {})
         repro_full = ns.get("REPRO_FULL", {})

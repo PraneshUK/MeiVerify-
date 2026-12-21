@@ -170,16 +170,18 @@ def _extract_frames(raw_bytes: bytes, filename: str, sequence_length: int) -> Tu
     frames: List[np.ndarray] = []
     fps = 0.0
     total_frames = 0
+    cap = None
     try:
         cap = cv2.VideoCapture(tmp_path)
         if not cap.isOpened():
             raise ValueError(f"Could not decode video '{filename}'.")
         fps = float(cap.get(cv2.CAP_PROP_FPS) or 0.0)
         est_total = int(cap.get(cv2.CAP_PROP_FRAME_COUNT) or 0)
+        seq_budget = max(1, min(int(sequence_length), 120))
         if est_total > 0:
-            n_pick = min(int(sequence_length), est_total)
+            n_pick = min(seq_budget, est_total)
             target_idxs = set(int(i) for i in np.linspace(0, est_total - 1, num=n_pick, dtype=int))
-            max_read = est_total
+            max_read = min(est_total, 5000)
         else:
             target_idxs = None
             max_read = 400
@@ -202,7 +204,6 @@ def _extract_frames(raw_bytes: bytes, filename: str, sequence_length: int) -> Tu
             else:
                 raw_frames.append(frm)
             idx += 1
-        cap.release()
 
         if target_idxs is not None and sampled:
             total_frames = est_total
@@ -211,10 +212,12 @@ def _extract_frames(raw_bytes: bytes, filename: str, sequence_length: int) -> Tu
             total_frames = len(raw_frames)
             if total_frames == 0:
                 raise ValueError(f"Video '{filename}' contains 0 readable frames.")
-            n_pick = min(int(sequence_length), total_frames)
+            n_pick = min(seq_budget, total_frames)
             idxs = np.linspace(0, total_frames - 1, num=n_pick, dtype=int)
             frames = [raw_frames[int(i)] for i in idxs]
     finally:
+        if cap is not None:
+            cap.release()
         try:
             os.remove(tmp_path)
         except OSError:
@@ -349,7 +352,7 @@ def analyze_deepfake(
     if ckpt_path is not None:
         try:
             model = ResNeXtLSTM(num_classes=2)
-            state = torch.load(str(ckpt_path), map_location="cpu")
+            state = torch.load(str(ckpt_path), map_location="cpu", weights_only=True)
             model.load_state_dict(state)
             model.eval()
             seq_tensors = [_TF_112(Image.fromarray(cv2.cvtColor(c, cv2.COLOR_BGR2RGB))) for c in face_crops]

@@ -1,6 +1,7 @@
 import { api } from "/api.js";
 import { OverviewStudio } from "/components/OverviewStudio.js";
 import { ForensicsStudio } from "/components/ForensicsStudio.js";
+import { CompTraceStudio } from "/components/CompTraceStudio.js";
 import { CopyMoveStudio } from "/components/CopyMoveStudio.js";
 import { SignatureStudio } from "/components/SignatureStudio.js";
 import { AiDetectorStudio } from "/components/AiDetectorStudio.js";
@@ -60,6 +61,15 @@ function NavIcon({ id, size = 16 }) {
         <polyline points="14 2 14 8 20 8" />
         <line x1="7" y1="13" x2="17" y2="13" />
         <line x1="9" y1="17" x2="15" y2="17" />
+      </svg>`;
+    case "comptrace":
+      return html`<svg ...${props}>
+        <rect x="3" y="3" width="18" height="18" rx="2" />
+        <line x1="3" y1="9" x2="21" y2="9" />
+        <line x1="3" y1="15" x2="21" y2="15" />
+        <line x1="9" y1="3" x2="9" y2="21" />
+        <line x1="15" y1="3" x2="15" y2="21" />
+        <circle cx="15" cy="9" r="2.2" fill="currentColor" stroke="none" />
       </svg>`;
     case "copy-move":
       return html`<svg ...${props}>
@@ -130,6 +140,7 @@ function NavIcon({ id, size = 16 }) {
 const NAV_ITEMS = [
   { id: "overview", label: "Command & Ledger", tag: "Prexit" },
   { id: "forensics", label: "Document Forensics", tag: "ELA+SRM" },
+  { id: "comptrace", label: "Splicing & DCT", tag: "CompTrace" },
   { id: "copy-move", label: "Copy-Move Forgery", tag: "ORB+Clust" },
   { id: "signature", label: "Signature Verify", tag: "Siamese" },
   { id: "ai-detect", label: "AI Media Detector", tag: "VerifAI" },
@@ -139,8 +150,9 @@ const NAV_ITEMS = [
 ];
 
 const TITLES = {
-  overview: ["Unified Forensics Command Center", "Live scan ledger, KPI telemetry, and combined capabilities across all 6 repositories"],
+  overview: ["Unified Forensics Command Center", "Live scan ledger, KPI telemetry, and combined capabilities across all 7 repositories"],
   forensics: ["Document Forensics & Token Attribution", "ELA compression maps, Fridrich SRM noise residuals, DWT wavelets, edges, ingest gate & typography outliers"],
+  comptrace: ["CompTrace — JPEG Compression & Splicing Localization", "Dual-stream 8x8 DCT artifact tracing, quantization table inspection, block-grid phase mismatch & JPEG ghost heatmaps"],
   "copy-move": ["Copy-Move Forgery & Self-Similarity", "Dual-tier ORB + RANSAC homography matching combined with (dx, dy) displacement clustering"],
   signature: ["Offline Signature Verification Studio", "ResNet18 Siamese embeddings + geometric ink morphology with genuine/forged writer browser"],
   "ai-detect": ["AI Media Metadata, EXIF & C2PA Detector", "VerifAI EXIF camera hardware tags, C2PA / SynthID / GenAI provenance markers, prompt chunks & Shannon entropy"],
@@ -228,7 +240,7 @@ function App() {
           <div class="brand-mark" aria-label="MeiVerify Logo"><${BrandLogo} /></div>
           <div style=${{ flex: 1, minWidth: 0 }}>
             <div class="brand-title">MeiVerify</div>
-            <div class="brand-sub">SYS_V6 // FORENSIC CORE</div>
+            <div class="brand-sub">SYS_V7 // FORENSIC CORE</div>
           </div>
           <button
             type="button"
@@ -317,7 +329,7 @@ function App() {
               ${health ? "SYS::ONLINE" : "LINKING..."}
             </span>
             <span class="pill desktop-only-pill">NODE::8050</span>
-            <span class="pill desktop-only-pill">6 REPOS ARMED</span>
+            <span class="pill desktop-only-pill">7 REPOS ARMED</span>
           </div>
         </header>
 
@@ -340,6 +352,7 @@ function App() {
         <main class="content">
           ${tab === "overview" && html`<${OverviewStudio} scansData=${scansData} health=${health} samples=${samples} onNavigate=${selectTab} onRefresh=${refreshScans} />`}
           ${tab === "forensics" && html`<${ForensicsStudio} samples=${samples} handoff=${handoffFile} onScanDone=${refreshScans} />`}
+          ${tab === "comptrace" && html`<${CompTraceStudio} samples=${samples} handoff=${handoffFile} onScanDone=${refreshScans} />`}
           ${tab === "copy-move" && html`<${CopyMoveStudio} samples=${samples} handoff=${handoffFile} onScanDone=${refreshScans} />`}
           ${tab === "signature" && html`<${SignatureStudio} samples=${samples} onScanDone=${refreshScans} />`}
           ${tab === "ai-detect" && html`<${AiDetectorStudio} samples=${samples} handoff=${handoffFile} onScanDone=${refreshScans} />`}

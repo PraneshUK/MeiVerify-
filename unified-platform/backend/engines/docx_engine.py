@@ -26,6 +26,13 @@ _NS = {
 
 _MEDIA_EXTS = {".png", ".jpg", ".jpeg", ".bmp", ".webp", ".tif", ".tiff"}
 
+# Zip-bomb & XML resource safety caps for untrusted .docx uploads
+_MAX_ZIP_ENTRIES = 1000
+_MAX_MEMBER_UNCOMPRESSED_BYTES = 25 * 1024 * 1024
+_MAX_TOTAL_UNCOMPRESSED_BYTES = 80 * 1024 * 1024
+_MAX_XML_BYTES = 10 * 1024 * 1024
+_MAX_EMBEDDED_MEDIA = 12
+
 
 def is_docx_bytes(raw_bytes: bytes, filename: str = "") -> bool:
     """Detect whether uploaded bytes represent a .docx OOXML archive."""
@@ -139,15 +146,42 @@ def analyze_docx_package(raw_bytes: bytes, filename: str = "document.docx") -> D
         raise ValueError(f"Invalid .docx archive '{filename}': {exc}") from exc
 
     with zf:
-        names = set(zf.namelist())
+        infos = zf.infolist()
+        if len(infos) > _MAX_ZIP_ENTRIES:
+            raise ValueError(f"DOCX archive '{filename}' has too many entries ({len(infos)} > {_MAX_ZIP_ENTRIES}).")
+        total_uncompressed = 0
+        for info in infos:
+            if info.file_size > _MAX_MEMBER_UNCOMPRESSED_BYTES:
+                raise ValueError(f"DOCX member '{info.filename}' exceeds the safe uncompressed size limit.")
+            total_uncompressed += int(info.file_size)
+            if total_uncompressed > _MAX_TOTAL_UNCOMPRESSED_BYTES:
+                raise ValueError(f"DOCX archive '{filename}' exceeds the total uncompressed size limit.")
+            if info.filename.startswith("/") or ".." in Path(info.filename).parts:
+                raise ValueError(f"DOCX archive '{filename}' contains an unsafe member path.")
+
+        names = set(info.filename for info in infos)
         if "word/document.xml" not in names:
             raise ValueError(f"Archive '{filename}' is not a valid Word .docx (missing word/document.xml).")
+
+        def _read_member_limited(member: str, max_bytes: int) -> bytes:
+            with zf.open(member, "r") as fh:
+                data = fh.read(max_bytes + 1)
+            if len(data) > max_bytes:
+                raise ValueError(f"DOCX member '{member}' exceeded safe read limit.")
+            return data
 
         def _read_xml(member: str) -> Optional[ET.Element]:
             if member not in names:
                 return None
             try:
-                return ET.fromstring(zf.read(member))
+                raw_xml = _read_member_limited(member, _MAX_XML_BYTES)
+                # Reject DTD/entity declarations (Billion Laughs / XXE defense-in-depth)
+                head = raw_xml[:4096].upper()
+                if b"<!DOCTYPE" in head or b"<!ENTITY" in head:
+                    return None
+                return ET.fromstring(raw_xml)
+            except ValueError:
+                raise
             except Exception:
                 return None
 
@@ -221,29 +255,33 @@ def analyze_docx_package(raw_bytes: bytes, filename: str = "document.docx") -> D
                 if rows_data:
                     tables.append(rows_data)
 
-        # External links / relationships check
+        # External links / relationships check (deduplicated)
         external_links: List[str] = []
+        seen_links = set()
         if rels_xml is not None:
-            for rel_el in rels_xml.findall("rel:Relationship", _NS) + list(rels_xml):
+            for rel_el in rels_xml.findall("rel:Relationship", _NS):
                 if rel_el.attrib.get("TargetMode") == "External":
                     tgt = rel_el.attrib.get("Target", "")
-                    if tgt:
+                    if tgt and tgt not in seen_links:
+                        seen_links.add(tgt)
                         external_links.append(tgt)
 
         has_macros = any(n.lower().endswith("vbaproject.bin") for n in names)
         has_digital_sig = any(n.startswith("_xmlsignatures/") for n in names)
         has_comments = "word/comments.xml" in names
 
-        # Extract embedded images from word/media/*
+        # Extract embedded images from word/media/* (capped & decompression-bomb checked)
         embedded_media: List[Dict[str, Any]] = []
         embedded_arrays: List[Tuple[str, np.ndarray, bytes]] = []
-        for member in sorted(n for n in names if n.startswith("word/media/")):
+        for member in sorted(n for n in names if n.startswith("word/media/"))[:_MAX_EMBEDDED_MEDIA]:
             ext = Path(member).suffix.lower()
             if ext not in _MEDIA_EXTS:
                 continue
-            m_bytes = zf.read(member)
+            m_bytes = _read_member_limited(member, _MAX_MEMBER_UNCOMPRESSED_BYTES)
             try:
                 pil_m = Image.open(io.BytesIO(m_bytes))
+                if pil_m.width * pil_m.height > 40_000_000:
+                    continue
                 rgb = np.asarray(pil_m.convert("RGB"), dtype=np.uint8)
                 bgr = cv2.cvtColor(rgb, cv2.COLOR_RGB2BGR)
             except Exception:

@@ -27,12 +27,32 @@ def _run_against_url(base_url: str) -> None:
     assert health["status"] == "ok"
     assert health["registered_detectors"] == 46
     assert health["conference_papers"] == 284
+    assert health["comptrace_indexed_rows"] > 1_000_000
 
     s = requests.get(f"{base_url}/api/samples", timeout=10)
     assert s.status_code == 200
     samples = s.json()
     assert len(samples["copy_move"]) >= 2
     assert len(samples["signature_writers"]) >= 3
+    assert len(samples["comptrace"]) >= 1
+
+    # CompTrace-DCT metadata & splicing detection tests
+    r_ct_meta = requests.get(f"{base_url}/api/comptrace/meta", timeout=10)
+    assert r_ct_meta.status_code == 200, r_ct_meta.text
+    assert r_ct_meta.json()["total_indexed_rows"] > 1_000_000
+
+    r_ct_demo = requests.post(
+        f"{base_url}/api/comptrace/analyze",
+        data={"sample_name": "comptrace_spliced_demo.jpg", "stream_mode": "full"},
+        timeout=30,
+    )
+    assert r_ct_demo.status_code == 200, r_ct_demo.text
+    ct_demo = r_ct_demo.json()
+    assert ct_demo["verdict"] in {"Authentic", "Suspicious", "Forged"}
+    assert "localization_overlay" in ct_demo["visuals"]
+    assert "jpeg_ghost" in ct_demo["visuals"]
+    assert "dct_anomaly" in ct_demo["visuals"]
+    assert ct_demo["qtables"]["is_jpeg"] is True
 
     r_for = requests.post(
         f"{base_url}/api/forensics/analyze",
@@ -173,6 +193,34 @@ def _run_against_url(base_url: str) -> None:
             assert rai.status_code == 200, rai.text
             assert rai.json()["verdict"] == "human", f"{fmt} AI detector false positive: {rai.json()}"
 
+        buf.seek(0)
+        rct = requests.post(
+            f"{base_url}/api/comptrace/analyze",
+            files={"file": (f"orig.{fmt.lower()}", buf, f"image/{fmt.lower()}")},
+            timeout=30,
+        )
+        assert rct.status_code == 200, rct.text
+        assert rct.json()["verdict"] == "Authentic", f"{fmt} CompTrace false positive: {rct.json()}"
+
+    # Synthetic JPEG quality-mismatch splice must score higher than clean photo
+    spliced_arr = photo.copy()
+    patch_buf = io.BytesIO()
+    patch = photo[120:300, 180:400].copy()
+    patch = np.clip(patch.astype(np.float32) * 0.8 + rng.normal(0, 10.0, patch.shape), 0, 255).astype(np.uint8)
+    Image.fromarray(patch).save(patch_buf, "JPEG", quality=45)
+    patch_buf.seek(0)
+    spliced_arr[123:303, 185:405] = np.asarray(Image.open(patch_buf).convert("RGB"))
+    sp_buf = io.BytesIO()
+    Image.fromarray(spliced_arr).save(sp_buf, "JPEG", quality=92)
+    sp_buf.seek(0)
+    r_ct_sp = requests.post(
+        f"{base_url}/api/comptrace/analyze",
+        files={"file": ("spliced_test.jpg", sp_buf, "image/jpeg")},
+        timeout=30,
+    )
+    assert r_ct_sp.status_code == 200, r_ct_sp.text
+    assert r_ct_sp.json()["risk_score"] >= 30.0, f"Missed splice: {r_ct_sp.json()['risk_score']} {r_ct_sp.json()['metrics']}"
+
     # Deepfake Video & Face Forensics tests
     r_df_meta = requests.get(f"{base_url}/api/deepfake/meta", timeout=10)
     assert r_df_meta.status_code == 200
@@ -247,6 +295,99 @@ def _run_against_url(base_url: str) -> None:
     finally:
         if tmp_docx.exists():
             tmp_docx.unlink()
+
+    # Security hardening & bug-fix regression checks
+    r_sec = requests.get(f"{base_url}/", timeout=10)
+    assert r_sec.headers.get("X-Content-Type-Options") == "nosniff"
+    assert r_sec.headers.get("X-Frame-Options") == "DENY"
+    assert "default-src 'self'" in (r_sec.headers.get("Content-Security-Policy") or "")
+    assert r_sec.headers.get("Access-Control-Allow-Origin") != "*"
+
+    # Path traversal guards
+    assert requests.post(
+        f"{base_url}/api/signature/verify",
+        data={"reference_sample": "test/../021/genuine-01.png", "query_sample": "test/021/genuine-02.png"},
+        timeout=10,
+    ).status_code in {400, 403, 404}
+    assert requests.get(f"{base_url}/api/artifacts/figure/docverify/../../backend/main.py", timeout=10).status_code in {400, 403, 404}
+
+    # Invalid perturbation & oversized params_json return 400 (not 500)
+    assert requests.post(
+        f"{base_url}/api/tamper-lab/perturb",
+        data={"sample_name": "cheque22.png", "perturbation": "not_real_op"},
+        timeout=10,
+    ).status_code == 400
+    assert requests.post(
+        f"{base_url}/api/tamper-lab/perturb",
+        data={"sample_name": "cheque22.png", "perturbation": "print_scan", "params_json": "{" + " " * 5000 + "}"},
+        timeout=10,
+    ).status_code == 400
+
+    # Empty upload rejection on newly guarded endpoints
+    assert requests.post(
+        f"{base_url}/api/deepfake/analyze",
+        files={"file": ("empty.mp4", io.BytesIO(b""), "video/mp4")},
+        timeout=10,
+    ).status_code == 400
+    assert requests.post(
+        f"{base_url}/api/signature/verify",
+        files={
+            "reference_file": ("empty1.png", io.BytesIO(b""), "image/png"),
+            "query_file": ("empty2.png", io.BytesIO(b""), "image/png"),
+        },
+        timeout=10,
+    ).status_code == 400
+
+    # Substring false-positive fix: "dallas" must not trigger "dall" -> DALL-E marker
+    clean_png_buf = io.BytesIO()
+    dallas_info = PngImagePlugin.PngInfo()
+    dallas_info.add_text("Location", "Dallas, Texas - photo by John")
+    Image.new("RGB", (256, 256), (120, 140, 160)).save(clean_png_buf, "PNG", pnginfo=dallas_info)
+    clean_png_buf.seek(0)
+    r_dallas = requests.post(
+        f"{base_url}/api/ai-detect/analyze",
+        files={"file": ("dallas_photo.png", clean_png_buf, "image/png")},
+        timeout=20,
+    )
+    assert r_dallas.status_code == 200
+    assert r_dallas.json()["metadata"]["explicit_ai_marker"] is False, r_dallas.json()
+
+    # Optional DOCAUTH_ADMIN_TOKEN protects DELETE /api/scans
+    prev_tok = os.environ.get("DOCAUTH_ADMIN_TOKEN")
+    os.environ["DOCAUTH_ADMIN_TOKEN"] = "test-secret-token"
+    try:
+        assert requests.delete(f"{base_url}/api/scans", timeout=10).status_code == 401
+        assert requests.delete(f"{base_url}/api/scans", headers={"X-Admin-Token": "wrong"}, timeout=10).status_code == 401
+    finally:
+        if prev_tok is None:
+            os.environ.pop("DOCAUTH_ADMIN_TOKEN", None)
+        else:
+            os.environ["DOCAUTH_ADMIN_TOKEN"] = prev_tok
+
+    # Extreme numeric params clamped cleanly without HTTP 500
+    assert requests.post(
+        f"{base_url}/api/forensics/analyze",
+        data={"sample_name": "cheque22.png", "ela_quality": "999", "ela_scale": "-5", "wavelet_level": "99", "wavelet_name": "bad"},
+        timeout=30,
+    ).status_code == 200
+    assert requests.post(
+        f"{base_url}/api/copy-move/detect",
+        data={"sample_name": "cheque22.png", "nfeatures": "9999999", "min_cluster": "0"},
+        timeout=30,
+    ).status_code == 200
+
+    # DOCX unsafe member path rejected cleanly with HTTP 400
+    import zipfile as _zf
+    bad_docx = io.BytesIO()
+    with _zf.ZipFile(bad_docx, "w") as z:
+        z.writestr("word/document.xml", "<w:document/>")
+        z.writestr("../evil.txt", "pwned")
+    bad_docx.seek(0)
+    assert requests.post(
+        f"{base_url}/api/forensics/analyze",
+        files={"file": ("evil.docx", bad_docx, "application/vnd.openxmlformats-officedocument.wordprocessingml.document")},
+        timeout=15,
+    ).status_code == 400
 
 
 def main() -> None:

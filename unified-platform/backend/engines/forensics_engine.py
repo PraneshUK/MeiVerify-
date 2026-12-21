@@ -143,16 +143,18 @@ def reencode_jpeg(image_bgr: np.ndarray, quality: int = 92) -> np.ndarray:
 
 def compute_ela(image_bgr: np.ndarray, quality: int = 95, scale: float = 15.0) -> Tuple[np.ndarray, np.ndarray, float]:
     """Compute ELA color map (BGR uint8), normalized [0,1] scalar map, and intensity score."""
+    q_safe = max(1, min(int(quality), 100))
+    scale_safe = max(0.5, min(float(scale), 50.0))
     rgb = cv2.cvtColor(image_bgr, cv2.COLOR_BGR2RGB)
     pil = Image.fromarray(rgb)
     buf = io.BytesIO()
-    pil.save(buf, "JPEG", quality=int(quality))
+    pil.save(buf, "JPEG", quality=q_safe)
     buf.seek(0)
     recompressed = np.asarray(Image.open(buf).convert("RGB"), dtype=np.float32)
     diff = np.abs(rgb.astype(np.float32) - recompressed)
-    ela_rgb = np.clip(diff * float(scale), 0.0, 255.0).astype(np.uint8)
+    ela_rgb = np.clip(diff * scale_safe, 0.0, 255.0).astype(np.uint8)
     ela_bgr = cv2.cvtColor(ela_rgb, cv2.COLOR_RGB2BGR)
-    scalar = np.clip(diff.max(axis=2) * (float(scale) / 255.0), 0.0, 1.0).astype(np.float32)
+    scalar = np.clip(diff.max(axis=2) * (scale_safe / 255.0), 0.0, 1.0).astype(np.float32)
     score = float(ela_rgb.astype(np.float32).mean() / 255.0)
     return ela_bgr, scalar, round(score, 5)
 
@@ -231,20 +233,22 @@ def compute_wavelet(image_bgr: np.ndarray, wavelet: str = "db1", level: int = 3)
     """Multi-level 2D DWT high-frequency detail reconstruction + HH energy map."""
     gray = cv2.cvtColor(image_bgr, cv2.COLOR_BGR2GRAY).astype(np.float64)
     h, w = gray.shape
+    eff_wavelet = wavelet if wavelet in _WAVELET_DEC_LO else "db1"
+    eff_level = max(1, min(int(level), 5))
 
     try:
         import pywt  # type: ignore
 
-        coeffs = pywt.wavedec2(gray, wavelet=wavelet, level=level)
+        max_lvl = max(1, min(eff_level, pywt.dwt_max_level(min(h, w), pywt.Wavelet(eff_wavelet).dec_len)))
+        coeffs = pywt.wavedec2(gray, wavelet=eff_wavelet, level=max_lvl)
         lh1, hl1, hh1 = coeffs[-1]
         coeffs_hf = [np.zeros_like(coeffs[0])] + list(coeffs[1:])
-        rec = np.abs(pywt.waverec2(coeffs_hf, wavelet=wavelet))[:h, :w]
-        engine_used = f"pywt/{wavelet}"
+        rec = np.abs(pywt.waverec2(coeffs_hf, wavelet=eff_wavelet))[:h, :w]
+        engine_used = f"pywt/{eff_wavelet}"
     except Exception:
-        lo = _WAVELET_DEC_LO.get(wavelet, _WAVELET_DEC_LO["db1"])
+        lo = _WAVELET_DEC_LO.get(eff_wavelet, _WAVELET_DEC_LO["db1"])
         cur = gray.copy()
         details: List[Tuple[np.ndarray, np.ndarray, np.ndarray]] = []
-        eff_level = max(1, min(int(level), 5))
         for _ in range(eff_level):
             if min(cur.shape) < len(lo) * 2:
                 break

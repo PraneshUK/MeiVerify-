@@ -1,8 +1,8 @@
 # MeiVerify — Unified Forensic & AI Authenticity Platform
 
-**Live Deployment:** https://docauth-studio-production.up.railway.app
+**Live Deployment:** https://meiverify.up.railway.app
 
-MeiVerify is a full-stack forensic & AI media authenticity workstation combining **6 specialized research repositories** behind a single FastAPI backend and zero-build React 18 Cyber HUD frontend.
+MeiVerify is a full-stack forensic & AI media authenticity workstation combining **7 specialized research repositories** behind a single FastAPI backend and zero-build React 18 Cyber HUD frontend.
 
 ---
 
@@ -12,6 +12,7 @@ MeiVerify is a full-stack forensic & AI media authenticity workstation combining
 |---|---|---|
 | **Command & Ledger** | `#overview` | Persistent SQLite scan ledger (`Prexit`), KPI telemetry, SVG risk trend, module activity breakdown |
 | **Document Forensics** | `#forensics` | Error Level Analysis (`ELA`), 3-kernel Fridrich `SRM` noise residuals, 2D `DWT` wavelets (`db1/db2/db4/sym4`, levels 1–5), 5 edge operators (`Canny`, `Sobel`, `Laplacian`, `Prewitt X/Y`), JPEG validity gate, typography stroke-width token outliers, and OOXML `.docx` forensics |
+| **Splicing & DCT (`CompTrace`)** | `#comptrace` | Dual-stream `8×8 DCT` artifact tracing, JPEG `Y/CbCr` quantization table inspection, block-artifact grid phase mismatch, multi-quality JPEG ghost sweep, binary splice mask & candidate bounding boxes |
 | **Copy-Move Forgery** | `#copy-move` | Dual-tier `ORB + RANSAC` homography matching + `(dx, dy)` displacement clustering + patch NCC verification |
 | **Signature Verify** | `#signature` | `ResNet18` deep cosine embeddings + Otsu ink morphology (`Ink IoU`, `Hu Moments`, stroke width) with aligned ink overlap map |
 | **AI Media Detector** | `#ai-detect` | `VerifAI` Metadata, EXIF, C2PA / SynthID / GenAI prompt marker & byte Shannon entropy analyzer |
@@ -51,7 +52,8 @@ DocAuth-master/
 ├── Document-Tampering-Detection-main/            # JPEG gate, SRM residuals, typography attribution
 ├── docverify-main/                               # Synthetic tamper generator & perturbation stress ops
 ├── SynthScope-main/                              # 46-detector registry, benchmarks & 284 papers
-└── Deepfake_detection_using_deep_learning-master/# ResNeXt50+LSTM architecture & metadata labels
+├── Deepfake_detection_using_deep_learning-master/# ResNeXt50+LSTM architecture & metadata labels
+└── CompTrace-DCT/                                # Dual-stream HRNet+DCT splicing architecture & split manifest
 ```
 
 ---
@@ -81,6 +83,7 @@ python unified-platform/tests/test_platform.py
 - `GET /api/scans?limit=50&module=...` & `DELETE /api/scans` — Scan ledger & analytics
 - `GET /api/samples` — Bundled document, copy-move, signature, and deepfake samples
 - `POST /api/forensics/analyze` — Document ELA/SRM/DWT/Edges/Token + `.docx` analysis
+- `POST /api/comptrace/analyze`, `GET /api/comptrace/meta` — CompTrace-DCT compression artifact & splicing localization
 - `POST /api/copy-move/detect` — Copy-move forgery detection
 - `POST /api/signature/verify` — Reference vs. query signature verification
 - `POST /api/ai-detect/analyze` — VerifAI metadata, EXIF & C2PA analysis

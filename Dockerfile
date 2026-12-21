@@ -29,10 +29,15 @@ COPY Document-Tampering-Detection-main /app/Document-Tampering-Detection-main
 COPY docverify-main /app/docverify-main
 COPY SynthScope-main /app/SynthScope-main
 COPY Deepfake_detection_using_deep_learning-master /app/Deepfake_detection_using_deep_learning-master
+COPY CompTrace-DCT /app/CompTrace-DCT
 
-# Ensure SQLite ledger and generated sample assets are writable under non-root UID (e.g. HF Spaces)
-RUN mkdir -p /app/unified-platform/data/samples && chmod -R 777 /app/unified-platform/data
+# Ensure SQLite ledger and generated sample assets are writable under non-root UID
+RUN useradd -m -u 10001 appuser \
+    && mkdir -p /app/unified-platform/data/samples \
+    && chown -R appuser:appuser /app/unified-platform/data \
+    && chmod -R 775 /app/unified-platform/data
 
+USER appuser
 WORKDIR /app/unified-platform
 EXPOSE 7860
 

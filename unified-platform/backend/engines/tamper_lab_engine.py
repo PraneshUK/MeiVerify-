@@ -71,8 +71,8 @@ def generate_synthetic_tamper_sample(
     else:
         res = manip_text_replace(base_rgb, rng, boxes=box_list)
 
-    tampered_rgb = synth_jpeg_recompress(res.image, quality=int(final_jpeg_quality))
-    tampered_bytes = _rgb_to_jpeg_bytes(tampered_rgb, quality=int(final_jpeg_quality))
+    safe_q = max(10, min(int(final_jpeg_quality), 100))
+    tampered_rgb = synth_jpeg_recompress(res.image, quality=safe_q)
 
     base_bgr = cv2.cvtColor(base_rgb, cv2.COLOR_RGB2BGR)
     tampered_bgr = cv2.cvtColor(tampered_rgb, cv2.COLOR_RGB2BGR)
@@ -86,7 +86,7 @@ def generate_synthetic_tamper_sample(
     return {
         "manip_type": res.manip_type,
         "region_area_pct": round(float(res.region_area_frac) * 100.0, 3),
-        "final_jpeg_quality": int(final_jpeg_quality),
+        "final_jpeg_quality": safe_q,
         "meta": res.meta,
         "fields": fields,
         "ela_score": ela_score,
@@ -101,7 +101,6 @@ def generate_synthetic_tamper_sample(
             "srm": bgr_to_data_url(gray_to_heatmap_bgr(srm_comb, cv2.COLORMAP_VIRIDIS), max_dim=1000),
         },
         "thumbnail_url": make_thumbnail_data_url(tampered_bgr),
-        "tampered_bytes_b64": None,
     }
 
 
@@ -119,12 +118,15 @@ def apply_perturbation_stress(
     perturbed_rgb = apply_perturbation(rgb, perturbation, params)
     perturbed_bgr = cv2.cvtColor(perturbed_rgb, cv2.COLOR_RGB2BGR)
 
-    # Encode perturbed image according to perturbation type (JPEG for jpeg_recompress/realistic_upload, else JPEG q92 or PNG)
+    # Encode perturbed image according to perturbation type (clamping numeric params safely)
+    safe_params = dict(params or {})
     if perturbation == "jpeg_recompress":
-        q = int(params.get("quality", 75))
+        q = max(10, min(int(safe_params.get("quality", 75)), 100))
+        safe_params["quality"] = q
         pert_bytes = _rgb_to_jpeg_bytes(perturbed_rgb, quality=q)
     elif perturbation == "realistic_upload":
-        q = int(params.get("jpeg_quality", 60))
+        q = max(10, min(int(safe_params.get("jpeg_quality", 60)), 100))
+        safe_params["jpeg_quality"] = q
         pert_bytes = _rgb_to_jpeg_bytes(perturbed_rgb, quality=q)
     else:
         pert_bytes = _rgb_to_jpeg_bytes(perturbed_rgb, quality=85)

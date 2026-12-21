@@ -4,17 +4,26 @@ from __future__ import annotations
 
 import base64
 import io
+import warnings
 from typing import Tuple
 
 import cv2
 import numpy as np
 from PIL import Image, ImageOps, UnidentifiedImageError
 
+# Guard against decompression-bomb images (e.g. tiny PNG expanding to 100M+ pixels -> OOM)
+Image.MAX_IMAGE_PIXELS = 40_000_000
+warnings.simplefilter("error", Image.DecompressionBombWarning)
+
 
 def bytes_to_bgr(data: bytes) -> Tuple[np.ndarray, dict]:
     """Decode uploaded image bytes into BGR uint8 array + file/image metadata."""
     try:
         pil = Image.open(io.BytesIO(data))
+        if pil.width * pil.height > 40_000_000:
+            raise ValueError("Image resolution exceeds the 40 megapixel safety limit.")
+    except Image.DecompressionBombError as exc:
+        raise ValueError("Image exceeds safe decompression limits.") from exc
     except UnidentifiedImageError as exc:
         if data[:12].find(b"ftypheic") != -1 or data[:12].find(b"ftypheix") != -1 or data[:12].find(b"ftypmif1") != -1:
             raise ValueError(

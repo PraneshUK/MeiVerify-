@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import io
+import re
 import time
 from typing import Any, Dict, List
 
@@ -34,7 +35,7 @@ _AI_MARKERS = [
     ("gpt-4o", "OpenAI GPT-4o marker"),
     ("openai", "OpenAI generator marker"),
     ("dall-e", "DALL-E generator marker"),
-    ("dall", "DALL-E marker"),
+    ("dalle", "DALL-E marker"),
     ("midjourney", "Midjourney generator marker"),
     ("stable diffusion", "Stable Diffusion marker"),
     ("comfyui", "ComfyUI workflow metadata"),
@@ -104,7 +105,8 @@ def analyze_image_metadata(raw_bytes: bytes) -> Dict[str, Any]:
     meta_str = (scan_bytes.decode("ascii", errors="ignore") + "\n" + "\n".join(pil_text_blobs)).lower()
 
     for marker, label in _AI_MARKERS:
-        if marker in meta_str:
+        # Word-bound short alphanumeric markers to prevent false matches (e.g. "dallas", "fluxing")
+        if re.search(rf"(?<![a-z0-9]){re.escape(marker)}(?![a-z0-9])", meta_str):
             ai_signals += 68.0
             explicit_ai = True
             details.append(f"{label} detected")
@@ -131,7 +133,7 @@ def analyze_image_metadata(raw_bytes: bytes) -> Dict[str, Any]:
 
     if 7.55 < entropy < 7.95 and not verified_camera:
         ai_signals += 6.0
-        details.append(f"Byte Shannon entropy {entropy:.2f} bits/byte")
+        details.append(f"High-uniformity byte entropy ({entropy:.2f} bits/byte, typical of compressed/synthetic exports)")
     else:
         details.append(f"Byte Shannon entropy {entropy:.2f} bits/byte")
 

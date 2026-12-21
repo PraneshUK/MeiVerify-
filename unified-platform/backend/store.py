@@ -18,12 +18,13 @@ class ScanStore:
         self._init_db()
 
     def _connect(self) -> sqlite3.Connection:
-        conn = sqlite3.connect(str(self.db_path), check_same_thread=False)
+        conn = sqlite3.connect(str(self.db_path), timeout=10.0, check_same_thread=False)
         conn.row_factory = sqlite3.Row
         return conn
 
     def _init_db(self) -> None:
         with self._connect() as conn:
+            conn.execute("PRAGMA journal_mode=WAL")
             conn.execute(
                 """
                 CREATE TABLE IF NOT EXISTS scans (
@@ -54,6 +55,9 @@ class ScanStore:
         thumbnail_url: Optional[str] = None,
     ) -> int:
         ts = datetime.now(timezone.utc).isoformat()
+        clean_name = "".join(ch for ch in str(filename) if ord(ch) >= 32)[:255] or "unnamed"
+        clean_summary = "".join(ch for ch in str(summary) if ord(ch) >= 32)[:500]
+        clean_gate = "".join(ch for ch in str(forensic_gate) if ord(ch) >= 32)[:64] if forensic_gate else None
         payload = json.dumps(details or {}, default=str)
         with self._connect() as conn:
             cur = conn.execute(
@@ -61,7 +65,7 @@ class ScanStore:
                 INSERT INTO scans (created_at, module, filename, verdict, risk_score, forensic_gate, summary, details_json, thumbnail_url)
                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
                 """,
-                (ts, module, filename, verdict, float(risk_score), forensic_gate, summary, payload, thumbnail_url),
+                (ts, str(module)[:40], clean_name, str(verdict)[:64], float(risk_score), clean_gate, clean_summary, payload, thumbnail_url),
             )
             conn.commit()
             return int(cur.lastrowid)

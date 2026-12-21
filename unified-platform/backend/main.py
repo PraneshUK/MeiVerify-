@@ -2,18 +2,21 @@
 
 from __future__ import annotations
 
+import hmac
 import json
 import os
 import socket
 from pathlib import Path
 from typing import Any, Dict, Optional
 
-from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
+from fastapi import FastAPI, File, Form, Header, HTTPException, Request, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
 from backend.config import (
+    COMPTRACE_SAMPLE_DEMO,
+    COMPTRACE_SAMPLE_REF,
     COPY_MOVE_RESULTS_DIR,
     COPY_MOVE_SAMPLES_DIR,
     DEEPFAKE_ARCH_IMAGE,
@@ -27,6 +30,7 @@ from backend.config import (
     WEBSITE_DESIGN_DIR,
 )
 from backend.engines.ai_detector_engine import run_ai_image_detection
+from backend.engines.comptrace_engine import analyze_comptrace, get_comptrace_metadata_summary
 from backend.engines.copy_move_engine import detect_copy_move_combined
 from backend.engines.deepfake_engine import (
     analyze_deepfake,
@@ -47,20 +51,41 @@ from backend.store import ScanStore
 from backend.utils import bytes_to_bgr, make_thumbnail_data_url
 
 app = FastAPI(title="MeiVerify — Unified Forensic & AI Authenticity Platform", version="1.0.0")
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=["*"],
-    allow_methods=["*"],
-    allow_headers=["*"],
+_raw_origins = os.getenv("DOCAUTH_ALLOWED_ORIGINS", "").strip()
+_ALLOWED_ORIGINS = [o.strip() for o in _raw_origins.split(",") if o.strip()]
+if _ALLOWED_ORIGINS:
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=_ALLOWED_ORIGINS,
+        allow_methods=["GET", "POST", "DELETE", "OPTIONS"],
+        allow_headers=["Content-Type", "X-Admin-Token"],
+    )
+
+_CSP_HEADER = (
+    "default-src 'self'; "
+    "script-src 'self' 'unsafe-eval'; "
+    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
+    "font-src 'self' https://fonts.gstatic.com data:; "
+    "img-src 'self' data: blob:; "
+    "media-src 'self' blob:; "
+    "connect-src 'self'; "
+    "object-src 'none'; "
+    "base-uri 'self'; "
+    "frame-ancestors 'none'"
 )
 
 
 @app.middleware("http")
-async def _no_stale_frontend_cache(request: Request, call_next):
+async def _security_and_cache_headers(request: Request, call_next):
     response = await call_next(request)
     path = request.url.path
     if path == "/" or path.endswith((".js", ".css")):
         response.headers["Cache-Control"] = "no-store, must-revalidate"
+    response.headers.setdefault("X-Content-Type-Options", "nosniff")
+    response.headers.setdefault("X-Frame-Options", "DENY")
+    response.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
+    response.headers.setdefault("Permissions-Policy", "camera=(), microphone=(), geolocation=()")
+    response.headers.setdefault("Content-Security-Policy", _CSP_HEADER)
     return response
 
 store = ScanStore()
@@ -84,6 +109,7 @@ def health() -> Dict[str, Any]:
     reg = load_synthscope_registry()
     papers = load_conference_papers()
     df_meta = get_deepfake_metadata_summary()
+    ct_meta = get_comptrace_metadata_summary()
     return {
         "status": "ok",
         "lan_url": _get_lan_url(),
@@ -92,25 +118,41 @@ def health() -> Dict[str, Any]:
         "copy_move_samples": len(list((COPY_MOVE_SAMPLES_DIR).glob("*"))) if COPY_MOVE_SAMPLES_DIR.exists() else 0,
         "signature_writers": len(list_signature_writers()),
         "deepfake_labels": df_meta.get("dataset_labels_total", 0),
+        "comptrace_indexed_rows": ct_meta.get("total_indexed_rows", 0),
     }
 
 
 # ---------------------------------------------------------------------------
 # Scan History & Analytics (WebsiteDesign Prexit dashboard + SQLite store)
 # ---------------------------------------------------------------------------
-MAX_UPLOAD_MB = int(os.getenv("DOCAUTH_MAX_UPLOAD_MB", "50"))
+MAX_UPLOAD_MB = max(1, min(int(os.getenv("DOCAUTH_MAX_UPLOAD_MB", "50")), 200))
 MAX_UPLOAD_BYTES = MAX_UPLOAD_MB * 1024 * 1024
+_READ_CHUNK_BYTES = 1024 * 1024
 
 
-def _validate_upload_bytes(raw: bytes, fname: str) -> bytes:
-    if not raw:
+def _clean_upload_name(name: Optional[str], fallback: str = "upload.png") -> str:
+    cleaned = Path(name or fallback).name
+    cleaned = "".join(ch for ch in cleaned if ord(ch) >= 32 and ch not in {"/", "\\"})
+    return cleaned[:200] or fallback
+
+
+async def _read_upload_limited(upload: UploadFile, fallback: str = "upload.png") -> tuple[bytes, str]:
+    """Read UploadFile in 1 MB chunks so oversized uploads return HTTP 413 without exhausting RAM."""
+    fname = _clean_upload_name(upload.filename, fallback)
+    buf = bytearray()
+    while True:
+        chunk = await upload.read(_READ_CHUNK_BYTES)
+        if not chunk:
+            break
+        buf.extend(chunk)
+        if len(buf) > MAX_UPLOAD_BYTES:
+            raise HTTPException(
+                status_code=413,
+                detail=f"File '{fname}' exceeds the {MAX_UPLOAD_MB} MB upload limit.",
+            )
+    if not buf:
         raise HTTPException(status_code=400, detail=f"Uploaded file '{fname}' is empty.")
-    if len(raw) > MAX_UPLOAD_BYTES:
-        raise HTTPException(
-            status_code=413,
-            detail=f"File '{fname}' exceeds the {MAX_UPLOAD_MB} MB upload limit.",
-        )
-    return raw
+    return bytes(buf), fname
 
 
 @app.get("/api/scans")
@@ -123,7 +165,10 @@ def get_scans(limit: int = 50, module: Optional[str] = None) -> Dict[str, Any]:
 
 
 @app.delete("/api/scans")
-def clear_scans() -> Dict[str, str]:
+def clear_scans(x_admin_token: Optional[str] = Header(default=None)) -> Dict[str, str]:
+    admin_token = os.getenv("DOCAUTH_ADMIN_TOKEN", "").strip()
+    if admin_token and not hmac.compare_digest(x_admin_token or "", admin_token):
+        raise HTTPException(status_code=401, detail="Valid X-Admin-Token required to clear scan ledger.")
     store.clear()
     return {"status": "cleared"}
 
@@ -138,19 +183,15 @@ def _ensure_sample_docx() -> Path:
     return DOCX_SAMPLE_PATH
 
 
-def _resolve_raw_and_name(file: Optional[UploadFile], sample_name: Optional[str]) -> tuple[bytes, str]:
-    raise RuntimeError("Use async _read_upload_or_sample instead")
-
-
 async def _read_upload_or_sample(file: Optional[UploadFile], sample_name: Optional[str]) -> tuple[bytes, str]:
     if file is not None:
-        fname = Path(file.filename or "upload.png").name
-        raw = _validate_upload_bytes(await file.read(), fname)
-        return raw, fname
+        return await _read_upload_limited(file, "upload.png")
     if sample_name:
         if sample_name == "sample_document.docx":
             p = _ensure_sample_docx()
             return p.read_bytes(), p.name
+        if sample_name == COMPTRACE_SAMPLE_DEMO.name and COMPTRACE_SAMPLE_DEMO.exists():
+            return COMPTRACE_SAMPLE_DEMO.read_bytes(), COMPTRACE_SAMPLE_DEMO.name
         p = _safe_child(COPY_MOVE_SAMPLES_DIR, sample_name)
         return p.read_bytes(), p.name
     raise HTTPException(status_code=400, detail="Provide an image or .docx file, or sample_name")
@@ -216,9 +257,21 @@ def list_all_samples() -> Dict[str, Any]:
             if p.suffix.lower() in {".png", ".jpg"}:
                 design_mockups.append({"name": p.name, "url": f"/api/samples/design/{p.name}"})
 
+    comptrace_samples = []
+    if COMPTRACE_SAMPLE_DEMO.exists():
+        comptrace_samples.append(
+            {
+                "name": COMPTRACE_SAMPLE_DEMO.name,
+                "label": "Spliced Scene Demo",
+                "url": f"/api/samples/comptrace/{COMPTRACE_SAMPLE_DEMO.name}",
+                "reference_url": f"/api/samples/comptrace/{COMPTRACE_SAMPLE_REF.name}" if COMPTRACE_SAMPLE_REF.exists() else None,
+            }
+        )
+
     return {
         "copy_move": cm_samples,
         "documents": doc_samples,
+        "comptrace": comptrace_samples,
         "deepfake_videos": deepfake_samples,
         "copy_move_results": cm_results,
         "signature_writers": list_signature_writers(),
@@ -227,6 +280,9 @@ def list_all_samples() -> Dict[str, Any]:
 
 
 def _safe_child(directory: Path, *parts: str) -> Path:
+    for part in parts:
+        if not part or part in {".", ".."} or "/" in part or "\\" in part or "\x00" in part:
+            raise HTTPException(status_code=403, detail="Invalid path")
     target = (directory.joinpath(*parts)).resolve()
     if directory.resolve() not in target.parents and target != directory.resolve():
         raise HTTPException(status_code=403, detail="Invalid path")
@@ -250,6 +306,18 @@ def get_document_sample(filename: str) -> FileResponse:
 def get_deepfake_sample(filename: str) -> FileResponse:
     ensure_demo_deepfake_videos()
     return FileResponse(_safe_child(DEEPFAKE_SAMPLE_REAL.parent, filename))
+
+
+@app.get("/api/samples/comptrace/{filename}")
+def get_comptrace_sample(filename: str) -> FileResponse:
+    if filename not in {COMPTRACE_SAMPLE_DEMO.name, COMPTRACE_SAMPLE_REF.name}:
+        raise HTTPException(status_code=404, detail="CompTrace sample not found")
+    return FileResponse(_safe_child(COMPTRACE_SAMPLE_DEMO.parent, filename))
+
+
+@app.get("/api/comptrace/meta")
+def get_comptrace_meta() -> Dict[str, Any]:
+    return get_comptrace_metadata_summary()
 
 
 @app.get("/api/deepfake/architecture")
@@ -308,13 +376,18 @@ async def api_forensics_analyze(
     raw, fname = await _read_upload_or_sample(file, sample_name)
     vis_bytes, bgr, meta, docx_report = _decode_visual_and_docx(raw, fname)
 
+    safe_ela_q = max(1, min(int(ela_quality), 100))
+    safe_ela_scale = max(0.5, min(float(ela_scale), 50.0))
+    safe_wavelet = wavelet_name if wavelet_name in {"haar", "db1", "db2", "db4", "sym4"} else "db1"
+    safe_wave_lvl = max(1, min(int(wavelet_level), 5))
+
     result = run_full_forensics(
         raw_bytes=vis_bytes,
         image_bgr=bgr,
-        ela_quality=ela_quality,
-        ela_scale=ela_scale,
-        wavelet_name=wavelet_name,
-        wavelet_level=wavelet_level,
+        ela_quality=safe_ela_q,
+        ela_scale=safe_ela_scale,
+        wavelet_name=safe_wavelet,
+        wavelet_level=safe_wave_lvl,
         normalize_jpeg=normalize_jpeg,
     )
     result["filename"] = fname
@@ -366,11 +439,15 @@ async def api_copy_move_detect(
     raw, fname = await _read_upload_or_sample(file, sample_name)
     _, bgr, meta, docx_report = _decode_visual_and_docx(raw, fname)
 
+    safe_nfeatures = max(200, min(int(nfeatures), 8000))
+    safe_min_dist = max(4.0, min(float(min_distance), 500.0))
+    safe_min_cluster = max(2, min(int(min_cluster), 50))
+
     result = detect_copy_move_combined(
         bgr,
-        nfeatures=nfeatures,
-        min_distance=min_distance,
-        min_cluster=min_cluster,
+        nfeatures=safe_nfeatures,
+        min_distance=safe_min_dist,
+        min_cluster=safe_min_cluster,
     )
     result["filename"] = fname
     result["meta"] = meta
@@ -407,8 +484,7 @@ async def api_signature_verify(
     threshold: float = Form(0.72),
 ) -> Dict[str, Any]:
     if reference_file is not None:
-        ref_raw = await reference_file.read()
-        ref_name = reference_file.filename or "reference.png"
+        ref_raw, ref_name = await _read_upload_limited(reference_file, "reference.png")
     elif reference_sample:
         parts = reference_sample.split("/")
         if len(parts) != 3 or parts[0] not in {"test", "training"}:
@@ -420,8 +496,7 @@ async def api_signature_verify(
         raise HTTPException(status_code=400, detail="Provide reference signature")
 
     if query_file is not None:
-        qry_raw = await query_file.read()
-        qry_name = query_file.filename or "query.png"
+        qry_raw, qry_name = await _read_upload_limited(query_file, "query.png")
     elif query_sample:
         parts = query_sample.split("/")
         if len(parts) != 3 or parts[0] not in {"test", "training"}:
@@ -432,9 +507,10 @@ async def api_signature_verify(
     else:
         raise HTTPException(status_code=400, detail="Provide query signature")
 
+    safe_threshold = max(0.1, min(float(threshold), 0.99))
     _, ref_bgr, _, _ = _decode_visual_and_docx(ref_raw, ref_name)
     _, qry_bgr, _, _ = _decode_visual_and_docx(qry_raw, qry_name)
-    result = verify_signatures(ref_bgr, qry_bgr, threshold=threshold)
+    result = verify_signatures(ref_bgr, qry_bgr, threshold=safe_threshold)
     result["reference_name"] = ref_name
     result["query_name"] = qry_name
 
@@ -499,18 +575,20 @@ async def api_tamper_synthesize(
     jpeg_quality: int = Form(82),
 ) -> Dict[str, Any]:
     base_rgb = None
-    fname = f"synth_{manip_type}_{seed}.jpg"
+    safe_manip = manip_type if manip_type in {"text_replace", "copy_move", "splice", "erasure"} else "text_replace"
+    safe_q = max(10, min(int(jpeg_quality), 100))
+    fname = f"synth_{safe_manip}_{int(seed)}.jpg"
     if file is not None:
-        raw = await file.read()
-        _, bgr, _, _ = _decode_visual_and_docx(raw, file.filename or "upload.png")
+        raw, clean_name = await _read_upload_limited(file, "upload.png")
+        _, bgr, _, _ = _decode_visual_and_docx(raw, clean_name)
         import cv2
         base_rgb = cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB)
-        fname = f"{file.filename}_{manip_type}.jpg"
+        fname = f"{clean_name}_{safe_manip}.jpg"
 
     res = generate_synthetic_tamper_sample(
-        seed=seed,
-        manip_type=manip_type,
-        final_jpeg_quality=jpeg_quality,
+        seed=int(seed),
+        manip_type=safe_manip,
+        final_jpeg_quality=safe_q,
         base_rgb=base_rgb,
     )
     res["filename"] = fname
@@ -519,9 +597,9 @@ async def api_tamper_synthesize(
         filename=fname,
         verdict="Synthesized",
         risk_score=round(min(100.0, res["region_area_pct"] * 12.0), 1),
-        forensic_gate=f"JPEG q{jpeg_quality}",
-        summary=f"Synthetic {manip_type}, tampered area={res['region_area_pct']}%, ELA={res['ela_score']:.4f}",
-        details={"manip_type": manip_type, "meta": res["meta"], "shortcut_probe": res["shortcut_probe"]},
+        forensic_gate=f"JPEG q{safe_q}",
+        summary=f"Synthetic {safe_manip}, tampered area={res['region_area_pct']}%, ELA={res['ela_score']:.4f}",
+        details={"manip_type": safe_manip, "meta": res["meta"], "shortcut_probe": res["shortcut_probe"]},
         thumbnail_url=res.pop("thumbnail_url", None),
     )
     return res
@@ -537,12 +615,18 @@ async def api_tamper_perturb(
     raw, fname = await _read_upload_or_sample(file, sample_name)
     vis_bytes, bgr, meta, docx_report = _decode_visual_and_docx(raw, fname)
 
+    if len(params_json or "") > 4096:
+        raise HTTPException(status_code=400, detail="params_json payload is too large.")
     try:
-        params = json.loads(params_json) if params_json else {}
-    except Exception:
-        params = {}
+        parsed_params = json.loads(params_json) if params_json else {}
+        params = parsed_params if isinstance(parsed_params, dict) else {}
+    except Exception as exc:
+        raise HTTPException(status_code=400, detail=f"Invalid params_json: {exc}") from exc
 
-    res = apply_perturbation_stress(vis_bytes, bgr, perturbation=perturbation, params=params)
+    try:
+        res = apply_perturbation_stress(vis_bytes, bgr, perturbation=perturbation, params=params)
+    except (ValueError, TypeError) as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
     res["filename"] = fname
     res["meta"] = meta
     if docx_report is not None:
@@ -561,8 +645,7 @@ async def api_deepfake_analyze(
 ) -> Dict[str, Any]:
     ensure_demo_deepfake_videos()
     if file is not None:
-        raw = await file.read()
-        fname = file.filename or "upload.mp4"
+        raw, fname = await _read_upload_limited(file, "upload.mp4")
     elif sample_name:
         if sample_name not in {DEEPFAKE_SAMPLE_REAL.name, DEEPFAKE_SAMPLE_FAKE.name}:
             raise HTTPException(status_code=404, detail="Unknown deepfake sample")
@@ -572,8 +655,9 @@ async def api_deepfake_analyze(
     else:
         raise HTTPException(status_code=400, detail="Provide a video/image file or sample_name")
 
+    safe_seq = max(1, min(int(sequence_length), 120))
     try:
-        result = analyze_deepfake(raw, filename=fname, sequence_length=sequence_length)
+        result = analyze_deepfake(raw, filename=fname, sequence_length=safe_seq)
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
 
@@ -588,6 +672,54 @@ async def api_deepfake_analyze(
         summary=f"Fake={result['fake_probability']}%, Faces={result['faces_detected']}/{result['sampled_frames']} frames",
         details={"metrics": result["metrics"], "media_kind": result["media_kind"], "fps": result["fps"]},
         thumbnail_url=thumb_url,
+    )
+    result["scan_id"] = scan_id
+    return result
+
+
+# ---------------------------------------------------------------------------
+# Module 8: CompTrace-DCT (Compression Artifact & Splicing Localization)
+# ---------------------------------------------------------------------------
+@app.post("/api/comptrace/analyze")
+async def api_comptrace_analyze(
+    file: Optional[UploadFile] = File(None),
+    sample_name: Optional[str] = Form(None),
+    stream_mode: str = Form("full"),
+    mask_threshold: float = Form(0.52),
+) -> Dict[str, Any]:
+    raw, fname = await _read_upload_or_sample(file, sample_name)
+    vis_bytes, bgr, meta, docx_report = _decode_visual_and_docx(raw, fname)
+    eff_stream = "dct_only" if stream_mode == "dct_only" else "full"
+
+    result = analyze_comptrace(
+        raw_bytes=vis_bytes,
+        image_bgr=bgr,
+        stream_mode=eff_stream,
+        mask_threshold=mask_threshold,
+    )
+    result["filename"] = fname
+    result["meta"] = meta
+    if docx_report is not None:
+        result["docx_report"] = docx_report
+
+    gate = f"DOCX+{eff_stream}" if docx_report else f"DCT:{eff_stream}"
+    scan_id = store.record_scan(
+        module="comptrace",
+        filename=fname,
+        verdict=result["verdict"],
+        risk_score=result["risk_score"],
+        forensic_gate=gate,
+        summary=(
+            f"Area={result['tamper_area_pct']}%, GhostZ={result['metrics']['ghost_peak_z']}, "
+            f"GridMismatch={result['metrics']['grid_mismatch_frac']}, Comb={result['metrics']['dct_comb_score']}"
+        ),
+        details={
+            "stream_mode": eff_stream,
+            "tamper_area_pct": result["tamper_area_pct"],
+            "metrics": result["metrics"],
+            "regions_found": len(result["detected_regions"]),
+        },
+        thumbnail_url=make_thumbnail_data_url(bgr),
     )
     result["scan_id"] = scan_id
     return result
