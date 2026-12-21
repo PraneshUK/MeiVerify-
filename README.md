@@ -6,6 +6,25 @@ MeiVerify is a full-stack forensic & AI media authenticity workstation combining
 
 ---
 
+## Demo Screenshots
+
+### Command & Ledger (`#overview`)
+![MeiVerify Command & Ledger](docs/screenshots/01_command_center.png)
+
+### Splicing & DCT (`#comptrace` — CompTrace-DCT)
+![MeiVerify Splicing & DCT](docs/screenshots/02_splicing_comptrace.png)
+
+### Document Forensics (`#forensics`)
+![MeiVerify Document Forensics](docs/screenshots/03_document_forensics.png)
+
+### Deepfake Video & Face Forensics (`#deepfake`)
+![MeiVerify Deepfake Video](docs/screenshots/04_deepfake_video.png)
+
+### Models & Research (`#research`)
+![MeiVerify Models & Research](docs/screenshots/05_models_research.png)
+
+---
+
 ## Modules & Capabilities
 
 | Module | Route | Core Capabilities |
